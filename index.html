@@ -3,25 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FarmaSousa | Farmácia no Centro de Cabaceiras – PB</title>
+    <title>FarmaSousa | Farmácia em Cabaceiras – PB · Farmácia Popular e entrega grátis</title>
     <meta
       name="description"
       content="FarmaSousa, farmácia no Centro de Cabaceiras (PB). Aqui tem Farmácia Popular, entrega gratuita e atendimento de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654."
     />
-    <meta name="theme-color" content="#0A2A5E" />
-    <meta property="og:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
-    <meta property="og:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Aberto de segunda a domingo. Peça pelo WhatsApp." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <meta name="author" content="FarmaSousa" />
+    <meta name="geo.region" content="BR-PB" />
+    <meta name="geo.placename" content="Cabaceiras" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#F6F4EE" />
+
+    <!-- Open Graph (WhatsApp, Facebook, Instagram, LinkedIn) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FarmaSousa" />
     <meta property="og:locale" content="pt_BR" />
-    <!-- Pendente: trocar por URL absoluta (https://dominio-final/og.png) quando o domínio existir -->
-    <meta property="og:image" content="/og.png" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
+    <meta property="og:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Aberto de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654." />
+    <meta property="og:image" content="%SITE_URL%og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa. Centro de Cabaceiras – PB, entrega grátis." />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
+    <meta name="twitter:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Peça pelo WhatsApp (83) 98856-8654." />
+    <meta name="twitter:image" content="%SITE_URL%og.png" />
+    <meta name="twitter:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa." />
+
+    <!-- Icons & install -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- fonts start downloading with the HTML instead of waiting for main.ts (same files main.ts registers) -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" />
     <link rel="stylesheet" href="/src/style.css" />
     <script>
-      /* Opening loader: real progress (HTML, fonts, page assets, 3D logo), then hands off to the hero intro */
+      /* Opening loader: real progress (HTML + fonts), then hands off to the hero intro */
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        var weights = { dom: 0.2, fonts: 0.25, load: 0.3, hero: 0.25 };
+        // only what the first screen needs: the 3D logo and lazy assets arrive afterwards, so text paints first
+        var weights = { dom: 0.4, fonts: 0.6 };
         var done = {};
         var shown = 0;
         var t0 = performance.now();
@@ -31,14 +61,12 @@
         var last = t0;
         var bar, pct;
         function mark(k) { done[k] = 1; }
-        window.__loader = { mark: mark };
         document.addEventListener('DOMContentLoaded', function () {
           mark('dom');
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mark('fonts'); });
           else mark('fonts');
         });
-        window.addEventListener('load', function () { mark('load'); });
-        setTimeout(function () { mark('dom'); mark('fonts'); mark('load'); mark('hero'); }, 6000); // never block the site
+        setTimeout(function () { mark('dom'); mark('fonts'); }, 6000); // never block the site
         function target() { var s = 0; for (var k in weights) if (done[k]) s += weights[k]; return s; }
         function tick(now) {
           var goal = target();
@@ -63,15 +91,50 @@
         requestAnimationFrame(tick);
       })();
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "%SITE_URL%#website",
+            "url": "%SITE_URL%",
+            "name": "FarmaSousa",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "%SITE_URL%#pharmacy" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "%SITE_URL%#webpage",
+            "url": "%SITE_URL%",
+            "name": "FarmaSousa | Farmácia em Cabaceiras – PB",
+            "inLanguage": "pt-BR",
+            "isPartOf": { "@id": "%SITE_URL%#website" },
+            "about": { "@id": "%SITE_URL%#pharmacy" },
+            "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.png", "width": 1200, "height": 630 }
+          },
+          {
         "@type": "Pharmacy",
+        "@id": "%SITE_URL%#pharmacy",
         "name": "FarmaSousa",
+        "alternateName": ["Farma Sousa", "Farma Souza"],
+        "description": "Farmácia no Centro de Cabaceiras (PB), credenciada no Programa Farmácia Popular do Brasil, com entrega gratuita, atenção farmacêutica e pedidos pelo WhatsApp.",
+        "url": "%SITE_URL%",
+        "image": "%SITE_URL%og.png",
+        "logo": "%SITE_URL%icon-512.png",
         "legalName": "M D de Fatima Sousa",
         "taxID": "70.103.494/0001-15",
         "telephone": "+55-83-98856-8654",
+        "hasMap": "https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e",
+        "areaServed": { "@type": "City", "name": "Cabaceiras, PB" },
+        "paymentAccepted": "Dinheiro, cartão de crédito, cartão de débito",
+        "currenciesAccepted": "BRL",
+        "knowsLanguage": "pt-BR",
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Programa Farmácia Popular do Brasil", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Entrega gratuita", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Atenção farmacêutica", "value": true }
+        ],
         "contactPoint": [
           { "@type": "ContactPoint", "telephone": "+55-83-98856-8654", "contactType": "customer service", "description": "WhatsApp e celular" },
           { "@type": "ContactPoint", "telephone": "+55-83-3356-1321", "contactType": "customer service", "description": "Telefone fixo" }
@@ -91,6 +154,8 @@
         "sameAs": [
           "https://www.instagram.com/farmaciafarmasousacabaceiras/",
           "https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/"
+        ]
+          }
         ]
       }
     </script>
@@ -300,24 +365,24 @@
               <span class="docs__ind" aria-hidden="true"></span>
             </div>
             <div class="docs__panels">
-              <ul role="tabpanel" id="doc-med" aria-labelledby="tab-med">
+              <div role="tabpanel" id="doc-med" aria-labelledby="tab-med" tabindex="0"><ul>
                 <li>Documento com foto e CPF do paciente</li>
                 <li>Receita médica válida (com nome, data, carimbo e assinatura do profissional)</li>
-              </ul>
-              <ul role="tabpanel" id="doc-fra" aria-labelledby="tab-fra" hidden>
+              </ul></div>
+              <div role="tabpanel" id="doc-fra" aria-labelledby="tab-fra" hidden tabindex="0"><ul>
                 <li>Documento com foto e CPF do paciente</li>
                 <li>Receita médica e indicação de uso das fraldas</li>
                 <li>Idade a partir de 60 anos</li>
-              </ul>
-              <ul role="tabpanel" id="doc-abs" aria-labelledby="tab-abs" hidden>
+              </ul></div>
+              <div role="tabpanel" id="doc-abs" aria-labelledby="tab-abs" hidden tabindex="0"><ul>
                 <li>Documento com foto e CPF da paciente</li>
                 <li>Laudo emitido pelo Meu SUS Digital (Dignidade Menstrual)</li>
-              </ul>
-              <ul role="tabpanel" id="doc-pro" aria-labelledby="tab-pro" hidden>
+              </ul></div>
+              <div role="tabpanel" id="doc-pro" aria-labelledby="tab-pro" hidden tabindex="0"><ul>
                 <li>Documento com foto e CPF do paciente</li>
                 <li>Documento com foto e CPF de quem consta na procuração</li>
                 <li>Procuração válida e assinada, autorizando a retirada</li>
-              </ul>
+              </ul></div>
             </div>
             <p class="docs__note">Lista informativa: a disponibilidade segue as regras do programa. Confirme pelo WhatsApp antes de vir.</p>
           </div>

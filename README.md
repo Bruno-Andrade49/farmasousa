@@ -103,6 +103,9 @@ Não há framework de interface: o site é HTML semântico, CSS puro e TypeScrip
 ```text
 farmasousa-site/
 ├── index.html                  # Página única: conteúdo, SEO, JSON-LD e loader
+├── 404.html                    # Página "não encontrada" (autossuficiente)
+├── vercel.json                 # Build, cache e cabeçalhos para a Vercel
+├── .github/workflows/deploy.yml # Publicação automática no GitHub Pages
 ├── src/
 │   ├── main.ts                 # Comportamentos: status, abas, menu, animações GSAP, scroll
 │   ├── style.css               # Estilos (paleta, componentes e responsivo)
@@ -151,10 +154,35 @@ Se mudar o logo, gere os vetores de novo com `node scripts/build-logo.mjs`.
 
 O build gera um site **100% estático** com caminhos relativos (`base: './'`). Por isso, a pasta `dist/` funciona em qualquer hospedagem estática, como GitHub Pages, Netlify, Vercel ou Cloudflare Pages, inclusive em subpastas.
 
-Antes de colocar no ar:
+### Endereço do site (SEO)
 
+O endereço público fica na variável de ambiente `SITE_URL`, que por padrão é `https://bruno-andrade49.github.io/farmasousa/`. No build, ela gera o link canônico, as URLs absolutas de Open Graph e JSON-LD, o `sitemap.xml` e o `robots.txt`. Para trocar de domínio, basta definir a variável, sem editar arquivos:
+
+```bash
+SITE_URL=https://www.seudominio.com.br npm run build
+```
+
+### GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` compila e publica o site a cada push na `master`. Em *Settings → Pages*, a origem deve estar em **GitHub Actions**.
+
+### Vercel
+
+O arquivo `vercel.json` já define o build, a pasta `dist/`, o cache longo dos arquivos com hash e cabeçalhos de segurança. Para publicar, importe o repositório na Vercel e crie a variável `SITE_URL` com o domínio final.
+
+### SEO incluído
+
+- Título, descrição, `robots` e link canônico.
+- Open Graph e Twitter Card com imagem 1200×630 (`public/og.png`).
+- JSON-LD com `WebSite`, `WebPage` e `Pharmacy` (endereço, telefones, horários, CNPJ, formas de pagamento e redes sociais).
+- `sitemap.xml` e `robots.txt` gerados no build.
+- Ícones (SVG, PNG 192/512, *maskable* e Apple), `site.webmanifest` e página `404.html`.
+
+### Depois de publicar
+
+- [ ] Cadastrar o site no [Google Search Console](https://search.google.com/search-console) e enviar o `sitemap.xml`.
+- [ ] Colocar o endereço do site no Perfil da Empresa no Google e no Instagram da farmácia.
 - [ ] Confirmar o horário de segunda a sexta (o Instagram informa até 20h e o Google, até 19h).
-- [ ] Definir o domínio final e trocar `og:image` no `index.html` pela URL absoluta (`https://seu-dominio/og.png`).
 
 ## Créditos
 

@@ -17,8 +17,6 @@ import { LOTTIES } from './lottie/animations';
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, SplitText, DrawSVGPlugin);
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-type LoaderApi = { mark: (k: string) => void };
-const loaderMark = (k: string) => (window as unknown as { __loader?: LoaderApi }).__loader?.mark(k);
 /** Run fn once the opening loader has left the screen (immediately if it already has). */
 const afterLoader = (fn: () => void) => {
   if (document.documentElement.classList.contains('is-loaded')) fn();
@@ -136,7 +134,7 @@ if (tabList) {
     const id = btn.getAttribute('aria-controls');
     const panel = id ? document.getElementById(id) : null;
     if (panel && !reduced) {
-      gsap.fromTo(panel.children, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.22, stagger: 0.03, ease: 'power3.out' });
+      gsap.fromTo($$('li', panel), { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.22, stagger: 0.03, ease: 'power3.out' });
     }
   };
   buttons.forEach((b, i) => {
@@ -234,19 +232,26 @@ const canvas = $<HTMLCanvasElement>('[data-hero-canvas]');
 // Plain objects let GSAP drive the scene before the Three.js chunk arrives.
 const hero = { intro: { value: reduced ? 1 : 0 }, scroll: { value: 0 } };
 if (canvas) {
-  import('./scene/heroScene')
-    .then(({ createHeroScene }) => {
-      createHeroScene(canvas, reduced, hero);
-      loaderMark('hero');
-    })
-    .catch((err) => {
-      loaderMark('hero');
-      canvas.remove(); // WebGL unavailable: show the flat SVG mark instead
-      document.documentElement.classList.add('no-webgl');
-      console.warn('WebGL indisponível', err);
-    });
-} else {
-  loaderMark('hero');
+  // Download the chunk right away, but build the scene only after the loader is gone and the main
+  // thread is idle: the headline paints first (LCP) and the WebGL setup no longer blocks it.
+  const scene = import('./scene/heroScene');
+  scene.catch(() => undefined); // a failed download is handled in build(); avoid an early unhandledrejection
+  const build = () =>
+    scene
+      .then(({ createHeroScene }) => {
+        createHeroScene(canvas, reduced, hero);
+        canvas.classList.add('is-on');
+        if (!reduced) gsap.fromTo(hero.intro, { value: 0 }, { value: 1, duration: 1.4, ease: 'power3.out' });
+      })
+      .catch((err) => {
+        canvas.remove(); // WebGL unavailable: show the flat SVG mark instead
+        document.documentElement.classList.add('no-webgl');
+        console.warn('WebGL indisponível', err);
+      });
+  afterLoader(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(build, { timeout: 900 });
+    else setTimeout(build, 150);
+  });
 }
 
 /* ---------- Scroll progress: top bar + ring around the back-to-top button ---------- */
@@ -410,7 +415,6 @@ mm.add(
     intro
       .set('.hero__copy', { autoAlpha: 1 })
       .from('.hero__seal', { scale: 0.88, rotate: -6, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.3)' }, 0.75)
-      .to(hero.intro, { value: 1, duration: 1.4, ease: 'power3.out' }, 0.1)
       .from('[data-hero-fade]', { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 0.3);
     if (heroTitle) {
       SplitText.create(heroTitle, {

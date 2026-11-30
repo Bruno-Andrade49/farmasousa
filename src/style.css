@@ -110,6 +110,10 @@ h2 em {
 .footer :focus-visible {
   outline-color: var(--green);
 }
+/* the white documents card inside the navy section goes back to the dark ring */
+.docs :focus-visible {
+  outline-color: var(--green-ink);
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -494,6 +498,11 @@ html::-webkit-scrollbar-thumb:hover {
   display: block;
   pointer-events: none;
   z-index: 1;
+  opacity: 0; /* built after the headline paints, then fades in */
+  transition: opacity 600ms ease;
+}
+.hero__canvas.is-on {
+  opacity: 1;
 }
 .hero__fallback {
   position: absolute;

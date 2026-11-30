@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada | FarmaSousa</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F6F4EE" />
+    <link rel="icon" href="%SITE_URL%favicon.svg" type="image/svg+xml" />
+    <!-- Self-contained on purpose: this page can be served at any path, so it uses only absolute links and inline styles -->
+    <style>
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #f6f4ee;
+        color: #45506a;
+        font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      main { max-width: 30rem; }
+      img { width: 96px; height: auto; }
+      h1 { margin: 20px 0 8px; color: #0a2a5e; font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.1; }
+      p { margin: 0 0 28px; }
+      .ctas { display: grid; gap: 10px; }
+      a {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 52px; padding: 0 20px; border-radius: 12px;
+        font-weight: 600; text-decoration: none;
+      }
+      .primary { background: #0b6b47; color: #fff; }
+      .ghost { background: #fff; color: #0a2a5e; box-shadow: inset 0 0 0 1.5px rgba(10, 42, 94, 0.14); }
+      a:focus-visible { outline: 3px solid #0b6b47; outline-offset: 3px; }
+      @media (min-width: 520px) { .ctas { grid-template-columns: 1fr 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="%SITE_URL%favicon.svg" alt="FarmaSousa" width="121" height="102" />
+      <h1>Página não encontrada</h1>
+      <p>O endereço que você abriu não existe. Volte para o início ou fale com a gente pelo WhatsApp.</p>
+      <div class="ctas">
+        <a class="primary" href="%SITE_URL%">Ir para o início</a>
+        <a class="ghost" href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento.">Falar no WhatsApp</a>
+      </div>
+    </main>
+  </body>
+</html>
