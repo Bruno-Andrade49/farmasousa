@@ -1,0 +1,21 @@
+# dependências e build
+node_modules/
+dist/
+
+# material bruto de referência (fotos do Instagram da farmácia, não usadas no site)
+raw/
+
+# cache do TypeScript
+*.tsbuildinfo
+
+# logs e arquivos do sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editores e ambiente
+.vscode/
+.idea/
+.env
+.env.*

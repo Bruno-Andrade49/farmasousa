@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FarmaSousa | Farmácia no Centro de Cabaceiras – PB</title>
+    <meta
+      name="description"
+      content="FarmaSousa, farmácia no Centro de Cabaceiras (PB). Aqui tem Farmácia Popular, entrega gratuita e atendimento de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654."
+    />
+    <meta name="theme-color" content="#0A2A5E" />
+    <meta property="og:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
+    <meta property="og:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Aberto de segunda a domingo. Peça pelo WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <!-- Pendente: trocar por URL absoluta (https://dominio-final/og.png) quando o domínio existir -->
+    <meta property="og:image" content="/og.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      /* Opening loader: real progress (HTML, fonts, page assets, 3D logo), then hands off to the hero intro */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var weights = { dom: 0.2, fonts: 0.25, load: 0.3, hero: 0.25 };
+        var done = {};
+        var shown = 0;
+        var t0 = performance.now();
+        var finished = false;
+        var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var minTime = rm ? 0 : 650;
+        var last = t0;
+        var bar, pct;
+        function mark(k) { done[k] = 1; }
+        window.__loader = { mark: mark };
+        document.addEventListener('DOMContentLoaded', function () {
+          mark('dom');
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mark('fonts'); });
+          else mark('fonts');
+        });
+        window.addEventListener('load', function () { mark('load'); });
+        setTimeout(function () { mark('dom'); mark('fonts'); mark('load'); mark('hero'); }, 6000); // never block the site
+        function target() { var s = 0; for (var k in weights) if (done[k]) s += weights[k]; return s; }
+        function tick(now) {
+          var goal = target();
+          var dt = Math.min((now - last) / 1000, 0.1);
+          last = now;
+          shown = rm ? goal : shown + (goal - shown) * (1 - Math.exp(-dt * 8)); // same speed on 60/120/144 Hz
+          if (goal - shown < 0.003) shown = goal;
+          bar = bar || document.querySelector('[data-loader-bar]');
+          pct = pct || document.querySelector('[data-loader-pct]');
+          if (bar) bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
+          if (pct) pct.textContent = Math.round(shown * 100) + '%';
+          if (shown >= 0.999 && now - t0 >= minTime) {
+            if (!finished) {
+              finished = true;
+              d.classList.add('is-loaded', 'is-ready');
+              window.dispatchEvent(new Event('loader:done'));
+            }
+            return;
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Pharmacy",
+        "name": "FarmaSousa",
+        "legalName": "M D de Fatima Sousa",
+        "taxID": "70.103.494/0001-15",
+        "telephone": "+55-83-98856-8654",
+        "contactPoint": [
+          { "@type": "ContactPoint", "telephone": "+55-83-98856-8654", "contactType": "customer service", "description": "WhatsApp e celular" },
+          { "@type": "ContactPoint", "telephone": "+55-83-3356-1321", "contactType": "customer service", "description": "Telefone fixo" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. 04 de Junho, 237 - Centro",
+          "addressLocality": "Cabaceiras",
+          "addressRegion": "PB",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "19:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "12:00" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/farmaciafarmasousacabaceiras/",
+          "https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" role="status">
+      <span class="sr-only">Carregando o site da FarmaSousa</span>
+      <div class="loader__inner">
+        <svg class="loader__mark" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="-1 -1 121 102"><rect width="100" height="100" rx="22" fill="#1DBA80"/><path d="M12 25L45.9 25L45.9 36.06L25.9 36.06L25.9 44.86L40.65 44.86L40.65 55.43L25.9 55.43L25.9 75L12 75L12 25ZM69.23 75.5Q60.51 75.5 54.91 71.35Q49.3 67.2 48.88 59.47L48.88 59.47L63.7 59.47Q63.91 62.09 65.26 63.3Q66.61 64.5 68.74 64.5L68.74 64.5Q70.65 64.5 71.89 63.55Q73.13 62.59 73.13 60.89L73.13 60.89Q73.13 58.69 71.08 57.48Q69.02 56.28 64.41 54.79L64.41 54.79Q59.52 53.16 56.5 51.63Q53.49 50.11 51.26 47.16Q49.02 44.22 49.02 39.47L49.02 39.47Q49.02 34.65 51.43 31.21Q53.84 27.77 58.1 25.99Q62.35 24.22 67.74 24.22L67.74 24.22Q76.47 24.22 81.68 28.3Q86.89 32.38 87.25 39.75L87.25 39.75L72.14 39.75Q72.07 37.48 70.76 36.35Q69.45 35.21 67.39 35.21L67.39 35.21Q65.83 35.21 64.84 36.13Q63.84 37.06 63.84 38.76L63.84 38.76Q63.84 40.18 64.94 41.21Q66.04 42.23 67.67 42.98Q69.3 43.72 72.5 44.86L72.5 44.86Q77.25 46.49 80.33 48.09Q83.42 49.68 85.65 52.55Q87.89 55.43 87.89 59.82L87.89 59.82Q87.89 64.29 85.65 67.84Q83.42 71.38 79.2 73.44Q74.98 75.5 69.23 75.5L69.23 75.5Z" fill="#FFFFFF"/><circle cx="100" cy="50" r="18.5" fill="#FFFFFF"/><circle cx="100" cy="50" r="14.5" fill="#0A2A5E"/><path d="M100 42v16M92 50h16" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="loader__track" aria-hidden="true"><span class="loader__bar" data-loader-bar></span></div>
+        <span class="loader__pct" data-loader-pct aria-hidden="true">0%</span>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="nav" data-nav>
+      <div class="nav__inner container">
+        <a class="brand" href="#inicio">
+          <img src="/brand/farmasousa-logo.svg" alt="FarmaSousa" width="510" height="102" />
+        </a>
+        <nav class="nav__links" id="menu-secoes" aria-label="Seções">
+          <a href="#servicos">Serviços</a>
+          <a href="#farmacia-popular">Farmácia Popular</a>
+          <a href="#como-pedir">Como pedir</a>
+          <a href="#visite">Horário e endereço</a>
+        </nav>
+        <a class="btn btn--primary btn--sm" aria-label="Pedir pelo WhatsApp" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>
+          <span>Pedir no WhatsApp</span>
+        </a>
+        <button class="nav__toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-secoes" aria-label="Abrir menu"><span></span></button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- HERO -->
+      <section class="hero" id="inicio" data-hero>
+        <div class="hero__panel" data-hero-panel>
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <div class="hero__meta" data-hero-fade>
+                <p class="status hero__status" data-status aria-live="polite"><span class="status__dot"></span><span data-status-label>Consultando horário…</span></p>
+                <p class="hero__place">Centro de Cabaceiras · PB</p>
+              </div>
+              <h1 class="hero__title" data-split>Cuidado de farmácia, <em>do balcão até a sua casa.</em></h1>
+              <p class="hero__lead" data-hero-fade>
+                Remédios, Farmácia Popular e dermocosméticos no Centro de Cabaceiras.
+                Peça pelo WhatsApp e receba em casa, sem taxa de entrega.
+              </p>
+              <div class="hero__ctas" data-hero-fade>
+                <a class="btn btn--primary btn--lg hero__wa" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>
+                  <span>Pedir no WhatsApp</span>
+                </a>
+                <a class="btn btn--ghost btn--lg" href="tel:+5583988568654">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>
+                  <span>Ligar</span>
+                </a>
+                <a class="btn btn--ghost btn--lg" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+                  <span>Como chegar</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero__visual">
+              <div class="hero__stage" aria-hidden="true">
+                <!-- LED pharmacy cross, like the sign outside every Brazilian pharmacy (dots built in main.ts) -->
+                <svg class="led" data-led viewBox="0 0 13 13"></svg>
+                <canvas class="hero__canvas" data-hero-canvas></canvas>
+                <img class="hero__fallback" src="/brand/farmasousa-mark.svg" alt="" width="121" height="102" />
+              </div>
+              <img class="hero__seal" src="/brand/farmacia-popular.webp" alt="Aqui tem Farmácia Popular" width="240" height="242" />
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <ul class="facts" data-hero-fade>
+            <li>
+              <a class="facts__item" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener">
+                <span class="facts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin" /></svg></span>
+                <span class="facts__text"><span class="facts__label">Endereço · Centro</span> <span class="facts__value">Av. 04 de Junho,&nbsp;237</span></span>
+              </a>
+            </li>
+            <li>
+              <div class="facts__item">
+                <span class="facts__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-clock" /></svg></span>
+                <span class="facts__text"><span class="facts__label">Horário de hoje</span> <span class="facts__value" data-today-hours>Seg a sáb e domingo</span></span>
+              </div>
+            </li>
+            <li>
+              <a class="facts__item" href="tel:+5583988568654">
+                <span class="facts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone" /></svg></span>
+                <span class="facts__text"><span class="facts__label">WhatsApp e telefone</span> <span class="facts__value">(83) 98856-8654</span></span>
+              </a>
+            </li>
+            <li>
+              <div class="facts__item">
+                <span class="facts__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-bike" /></svg></span>
+                <span class="facts__text"><span class="facts__label">Entrega</span> <span class="facts__value">Gratuita</span></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section class="section" id="servicos">
+        <div class="container split">
+          <header class="split__aside">
+            <h2 class="section__title" data-split>O básico bem feito, <em>todo dia.</em></h2>
+            <p class="section__lead" data-reveal>
+              Atendimento de balcão de verdade: a gente confere a receita, explica como tomar e tira as dúvidas antes de você sair.
+            </p>
+          </header>
+          <ol class="rows">
+            <li class="row" data-row>
+              <span class="row__num">01</span>
+              <svg class="row__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-care" /></svg>
+              <div>
+                <h3>Atenção farmacêutica</h3>
+                <p>Dúvida sobre dose, horário ou se dois remédios podem ser tomados juntos? Pergunte no balcão ou pelo WhatsApp.</p>
+              </div>
+            </li>
+            <li class="row" data-row>
+              <span class="row__num">02</span>
+              <svg class="row__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bike" /></svg>
+              <div>
+                <h3>Entrega gratuita</h3>
+                <p>Mande a lista ou a foto da receita e receba em casa, sem pagar entrega.</p>
+              </div>
+            </li>
+            <li class="row" data-row>
+              <span class="row__num">03</span>
+              <svg class="row__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-clock" /></svg>
+              <div>
+                <h3>Aberto todos os dias</h3>
+                <p>De segunda a sábado o dia todo, e domingo pela manhã.</p>
+              </div>
+            </li>
+            <li class="row" data-row>
+              <span class="row__num">04</span>
+              <svg class="row__icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-card" /></svg>
+              <div>
+                <h3>Todos os cartões</h3>
+                <p>Crédito e débito, nas principais bandeiras.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="container">
+          <p class="shelf" data-reveal>
+            <span class="shelf__label">No balcão</span>
+            <span>Medicamentos genéricos e de referência</span>
+            <span>Vitaminas e suplementos</span>
+            <span>Dermocosméticos</span>
+            <span>Cabelo e higiene</span>
+            <span>Infantil e fraldas</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- FARMÁCIA POPULAR -->
+      <section class="section section--navy" id="farmacia-popular">
+        <div class="container fp">
+          <div class="fp__intro">
+            <div class="fp__seal">
+              <img src="/brand/farmacia-popular.webp" alt="" width="240" height="242" loading="lazy" />
+              <span>Farmácia credenciada no<br /><b>Programa Farmácia Popular do Brasil</b></span>
+            </div>
+            <h2 class="section__title section__title--light" data-split>Remédio de graça é <em>direito seu.</em></h2>
+            <p class="fp__lead" data-reveal>
+              Pelo Programa Farmácia Popular do Brasil, você retira aqui medicamentos para doenças crônicas,
+              absorventes e fraldas geriátricas sem pagar nada.
+            </p>
+            <a class="btn btn--light btn--lg" data-wa data-wa-msg-attr="Olá! Quero retirar pelo Farmácia Popular. Quais documentos preciso levar?" href="https://wa.me/5583988568654?text=Ol%C3%A1%21%20Quero%20retirar%20pelo%20Farm%C3%A1cia%20Popular.%20Quais%20documentos%20preciso%20levar%3F" target="_blank" rel="noopener" data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg><span>Tirar dúvidas</span>
+            </a>
+          </div>
+
+          <dl class="fp__list" data-list>
+            <div><dt>Hipertensão</dt><dd>Losartana, Atenolol, Captopril e outros</dd></div>
+            <div><dt>Diabetes</dt><dd>Metformina, Glibenclamida, insulinas</dd></div>
+            <div><dt>Asma</dt><dd>Salbutamol, Beclometasona, Ipratrópio</dd></div>
+            <div><dt>Colesterol</dt><dd>Sinvastatina</dd></div>
+            <div><dt>Anticoncepção</dt><dd>Medroxiprogesterona e outros</dd></div>
+            <div><dt>Parkinson</dt><dd>Carbidopa + Levodopa</dd></div>
+            <div><dt>Glaucoma</dt><dd>Maleato de Timolol</dd></div>
+            <div><dt>Rinite</dt><dd>Budesonida, Beclometasona</dd></div>
+            <div><dt>Osteoporose</dt><dd>Alendronato de sódio</dd></div>
+            <div><dt>Absorventes</dt><dd>Programa Dignidade Menstrual</dd></div>
+            <div><dt>Fraldas geriátricas</dt><dd>A partir de 60 anos</dd></div>
+          </dl>
+
+          <div class="docs" data-tabs>
+            <div class="docs__head">
+              <h3 class="docs__title">O que levar para retirar</h3>
+              <div class="docs__check" data-lottie="check" aria-hidden="true"></div>
+            </div>
+            <div class="docs__tabs" role="tablist" aria-label="Documentos necessários">
+              <button role="tab" aria-selected="true" aria-controls="doc-med" id="tab-med">Medicamentos</button>
+              <button role="tab" aria-selected="false" aria-controls="doc-fra" id="tab-fra" tabindex="-1">Fraldas</button>
+              <button role="tab" aria-selected="false" aria-controls="doc-abs" id="tab-abs" tabindex="-1">Absorventes</button>
+              <button role="tab" aria-selected="false" aria-controls="doc-pro" id="tab-pro" tabindex="-1">Procuração</button>
+              <span class="docs__ind" aria-hidden="true"></span>
+            </div>
+            <div class="docs__panels">
+              <ul role="tabpanel" id="doc-med" aria-labelledby="tab-med">
+                <li>Documento com foto e CPF do paciente</li>
+                <li>Receita médica válida (com nome, data, carimbo e assinatura do profissional)</li>
+              </ul>
+              <ul role="tabpanel" id="doc-fra" aria-labelledby="tab-fra" hidden>
+                <li>Documento com foto e CPF do paciente</li>
+                <li>Receita médica e indicação de uso das fraldas</li>
+                <li>Idade a partir de 60 anos</li>
+              </ul>
+              <ul role="tabpanel" id="doc-abs" aria-labelledby="tab-abs" hidden>
+                <li>Documento com foto e CPF da paciente</li>
+                <li>Laudo emitido pelo Meu SUS Digital (Dignidade Menstrual)</li>
+              </ul>
+              <ul role="tabpanel" id="doc-pro" aria-labelledby="tab-pro" hidden>
+                <li>Documento com foto e CPF do paciente</li>
+                <li>Documento com foto e CPF de quem consta na procuração</li>
+                <li>Procuração válida e assinada, autorizando a retirada</li>
+              </ul>
+            </div>
+            <p class="docs__note">Lista informativa: a disponibilidade segue as regras do programa. Confirme pelo WhatsApp antes de vir.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO PEDIR -->
+      <section class="section" id="como-pedir">
+        <div class="container order">
+          <div class="order__copy">
+            <h2 class="section__title" data-split>Pediu pelo WhatsApp, <em>chegou em casa.</em></h2>
+            <ol class="steps">
+              <li data-step>
+                <span class="steps__n">1</span>
+                <div><h3>Mande a lista ou a foto da receita</h3><p>Pelo WhatsApp (83) 98856-8654.</p></div>
+              </li>
+              <li data-step>
+                <span class="steps__n">2</span>
+                <div><h3>A gente confere e responde</h3><p>Dizemos o que tem e quanto fica.</p></div>
+              </li>
+              <li data-step>
+                <span class="steps__n">3</span>
+                <div><h3>Você recebe em casa</h3><p>A entrega é gratuita.</p></div>
+              </li>
+            </ol>
+            <div class="order__ctas">
+              <a class="btn btn--primary btn--lg" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg><span>Fazer um pedido</span>
+              </a>
+              <a class="link-arrow" data-ig href="https://www.instagram.com/farmaciafarmasousacabaceiras/" target="_blank" rel="noopener">Ofertas da semana no Instagram <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <figure class="chat" data-chat aria-label="Exemplo de conversa de pedido">
+            <div class="chat__head">
+              <img src="/brand/farmasousa-mark.svg" alt="" width="121" height="102" />
+              <div><b>FarmaSousa</b><span>Cabaceiras · PB</span></div>
+              <em class="chat__tag">exemplo</em>
+            </div>
+            <div class="chat__body">
+              <p class="msg msg--in" data-msg><span class="sr-only">Cliente: </span>Boa tarde! Vocês têm esse remédio? Mandei a foto da receita.</p>
+              <p class="msg msg--in msg--photo" data-msg><span class="sr-only">Cliente: </span><span class="msg__rx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>receita.jpg</p>
+              <p class="msg msg--out" data-msg><span class="sr-only">FarmaSousa: </span>Boa tarde! Temos sim. Já separamos e mandamos o valor certinho.</p>
+              <p class="msg msg--out" data-msg><span class="sr-only">FarmaSousa: </span>Quer receber em casa? A entrega é sem taxa.</p>
+              <p class="msg msg--in" data-msg><span class="sr-only">Cliente: </span>Quero sim, obrigada!</p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- VISITE: horário + endereço -->
+      <section class="section section--mint" id="visite">
+        <div class="container visit">
+          <header class="visit__head">
+            <h2 class="section__title" data-split>A fachada verde de toldo vermelho, <em>no Centro.</em></h2>
+          </header>
+
+          <div class="visit__store">
+            <svg class="facade" viewBox="0 0 640 440" role="img" aria-label="Ilustração da fachada da FarmaSousa: paredes verdes, toldo vermelho, letreiro com o logo e portas de vidro">
+              <defs>
+                <clipPath id="fc-glass"><rect x="122" y="232" width="396" height="172" /></clipPath>
+              </defs>
+              <g class="facade__fill">
+                <rect x="0" y="404" width="640" height="36" fill="#D8D2C4" />
+                <rect x="24" y="22" width="592" height="44" rx="4" fill="#FFFFFF" />
+                <rect x="42" y="66" width="556" height="338" fill="#1DBA80" />
+                <rect x="42" y="66" width="556" height="12" fill="#17A36F" />
+                <path d="M92 84H548L560 132H80Z" fill="#D7262E" />
+                <path d="M80 132H560V144H80Z" fill="#B81E25" />
+                <rect x="116" y="158" width="408" height="62" rx="6" fill="#E2F3EA" />
+                <rect x="122" y="232" width="396" height="172" fill="#BFDCE6" />
+                <g clip-path="url(#fc-glass)" fill="#FFFFFF" opacity="0.45">
+                  <path d="M150 232l60 0-120 172h-60Z" />
+                  <path d="M300 232l24 0-120 172h-24Z" />
+                  <path d="M430 232l50 0-120 172h-50Z" />
+                </g>
+                <rect x="122" y="300" width="396" height="22" fill="#1DBA80" opacity="0.9" />
+                <rect x="58" y="160" width="44" height="44" rx="9" fill="#FFFFFF" />
+                <rect x="538" y="160" width="44" height="44" rx="9" fill="#FFFFFF" />
+                <rect x="60" y="216" width="40" height="22" rx="4" fill="#0A2A5E" />
+                <rect x="136" y="378" width="64" height="18" rx="4" fill="#D7262E" />
+                <rect x="440" y="378" width="64" height="18" rx="4" fill="#D7262E" />
+              </g>
+              <image class="facade__logo" href="/brand/farmasousa-logo.svg" x="186" y="167" width="268" height="54" />
+              <image class="facade__logo" href="/brand/farmasousa-mark.svg" x="64" y="168" width="34" height="29" />
+              <image class="facade__logo" href="/brand/farmasousa-mark.svg" x="544" y="168" width="34" height="29" />
+              <g class="facade__lines" fill="none" stroke="#0A2A5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 66H616V22H24Z" />
+                <path d="M42 66V404M598 66V404" />
+                <path d="M92 84H548L560 132H80Z" />
+                <path d="M80 144H560" />
+                <path d="M116 158H524V220H116Z" />
+                <path d="M122 232H518V404M122 232V404" />
+                <path d="M221 232V404M320 232V404M419 232V404" />
+                <path d="M308 352v18M332 352v18" />
+                <path d="M0 404H640" />
+              </g>
+              <text aria-hidden="true" x="80" y="232" text-anchor="middle" fill="#FFFFFF" font-family="'Inter Variable', system-ui, sans-serif" font-weight="700" font-size="14">237</text>
+              <g fill="#FFFFFF" font-family="'Inter Variable', system-ui, sans-serif" font-weight="800" font-size="10" text-anchor="middle" aria-hidden="true">
+                <text x="168" y="391" data-door-sign>ABERTO</text>
+                <text x="472" y="391" data-door-sign>ABERTO</text>
+              </g>
+            </svg>
+            <address class="visit__address">
+              <div class="visit__pin" data-lottie="pin" aria-hidden="true"></div>
+              <div>
+                <b>Av. 04 de Junho, 237</b>
+                <span>Centro, Cabaceiras – PB</span>
+              </div>
+            </address>
+            <div class="visit__ctas">
+              <a class="btn btn--primary" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg><span>Abrir no mapa</span>
+              </a>
+              <a class="btn btn--ghost" href="tel:+5583988568654">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg><span>Ligar</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="visit__hours">
+            <div class="hours__top">
+              <div class="hours__clock" data-lottie="clock" aria-hidden="true"></div>
+              <div>
+                <h3>Horário de funcionamento</h3>
+                <p class="status status--lg" data-status><span class="status__dot"></span><span data-status-label>Consultando horário…</span></p>
+              </div>
+            </div>
+            <ul class="hours__list" data-hours></ul>
+            <p class="hours__note">Horário de Cabaceiras (PB). Feriados podem ter horário especial: confira no Instagram.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="cta" data-cta>
+        <div class="container cta__inner">
+          <div>
+            <h2 class="cta__title" data-split>Precisa de algo agora? <em>Chama a gente.</em></h2>
+            <p class="status cta__status" data-status><span class="status__dot"></span><span data-status-label>Consultando horário…</span></p>
+          </div>
+          <div class="cta__contact">
+            <a class="cta__phone" href="tel:+5583988568654">(83) 98856-8654</a>
+            <p>WhatsApp e telefone · entrega gratuita</p>
+            <div class="cta__actions">
+              <a class="btn btn--green btn--lg" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg><span>Chamar no WhatsApp</span>
+              </a>
+              <a class="btn btn--outline-light btn--lg" href="tel:+5583988568654">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg><span>Ligar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <img src="/brand/farmasousa-logo-light.svg" alt="FarmaSousa" width="510" height="102" />
+          <p>Saúde e bem-estar sempre com você.</p>
+          <img class="footer__fp" src="/brand/farmacia-popular.webp" alt="Aqui tem Farmácia Popular" width="240" height="242" loading="lazy" />
+        </div>
+        <div class="footer__col">
+          <h3>Endereço</h3>
+          <p>Av. 04 de Junho, 237<br />Centro, Cabaceiras – PB</p>
+        </div>
+        <div class="footer__col">
+          <h3>Horário</h3>
+          <p>Seg a sex · 8h às 20h<br />Sábado · 8h às 19h<br />Domingo · 8h às 12h</p>
+        </div>
+        <div class="footer__col">
+          <h3>Contato</h3>
+          <ul class="footer__links">
+            <li><a data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="tel:+558333561321"><span>Telefone fixo <span class="nowrap">(83) 3356-1321</span></span></a></li>
+            <li><a data-ig href="https://www.instagram.com/farmaciafarmasousacabaceiras/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a data-fb href="https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__legal">
+        <dl class="footer__reg" aria-label="Dados legais da farmácia">
+          <div><dt>Responsável técnico</dt><dd>Marina Sousa Pinheiro Mota · CRF-PB 03287</dd></div>
+          <div><dt>Razão social</dt><dd>M D de Fatima Sousa</dd></div>
+          <div><dt>CNPJ</dt><dd>70.103.494/0001-15</dd></div>
+          <div><dt>CNES</dt><dd>8257566</dd></div>
+        </dl>
+        <p>Ao persistirem os sintomas, um médico deverá ser consultado. Medicamentos sob prescrição são dispensados somente mediante receita.</p>
+        <p>© <span data-year>2026</span> FarmaSousa · Cabaceiras – PB</p>
+      </div>
+
+      <div class="credit">
+        <div class="container credit__inner">
+          <span class="credit__label">Desenvolvido por</span>
+          <a class="credit__logo" href="https://wa.me/5583982121351?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20FarmaSousa%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="BarrosSoftware">
+            <img src="/brand/barros-software-light.svg" alt="" width="1037" height="126" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a class="fab" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>
+    </a>
+
+    <a class="to-top" href="#inicio" data-to-top aria-label="Voltar ao topo">
+      <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="to-top__track" cx="24" cy="24" r="22.5" pathLength="100" />
+        <circle class="to-top__bar" data-to-top-ring cx="24" cy="24" r="22.5" pathLength="100" />
+      </svg>
+      <svg class="to-top__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M5.75 11.5 12 5.25l6.25 6.25" /></svg>
+    </a>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
+      <symbol id="i-care" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5A3.5 3.5 0 0 1 8.5 4h15A3.5 3.5 0 0 1 27 7.5v10a3.5 3.5 0 0 1-3.5 3.5H14l-6 5v-5h0A3.5 3.5 0 0 1 5 17.5Z"/><path d="M16 8.5v8M12 12.5h8"/></g></symbol>
+      <symbol id="i-bike" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="22" r="4"/><circle cx="24" cy="22" r="4"/><path d="M8 22h7l4-8h4l1 8M19 14l-2-5h-3M12 14h6"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></g></symbol>
+      <symbol id="i-card" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 13h24M8 19h6"/></g></symbol>
+    </svg>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
