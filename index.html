@@ -23,8 +23,9 @@
     <meta property="og:url" content="%SITE_URL%" />
     <meta property="og:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
     <meta property="og:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Aberto de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654." />
-    <meta property="og:image" content="%SITE_URL%og.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="%SITE_URL%og.jpg" />
+    <meta property="og:image:secure_url" content="%SITE_URL%og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa. Centro de Cabaceiras – PB, entrega grátis." />
@@ -33,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
     <meta name="twitter:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Peça pelo WhatsApp (83) 98856-8654." />
-    <meta name="twitter:image" content="%SITE_URL%og.png" />
+    <meta name="twitter:image" content="%SITE_URL%og.jpg" />
     <meta name="twitter:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa." />
 
     <!-- Icons & install -->
@@ -41,56 +42,10 @@
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- fonts start downloading with the HTML instead of waiting for main.ts (same files main.ts registers) -->
+    <!-- fonts start downloading with the HTML instead of waiting for CSS (same files style.css registers) -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" />
     <link rel="stylesheet" href="/src/style.css" />
-    <script>
-      /* Opening loader: real progress (HTML + fonts), then hands off to the hero intro */
-      (function () {
-        var d = document.documentElement;
-        d.classList.add('js');
-        // only what the first screen needs: the 3D logo and lazy assets arrive afterwards, so text paints first
-        var weights = { dom: 0.4, fonts: 0.6 };
-        var done = {};
-        var shown = 0;
-        var t0 = performance.now();
-        var finished = false;
-        var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var minTime = rm ? 0 : 650;
-        var last = t0;
-        var bar, pct;
-        function mark(k) { done[k] = 1; }
-        document.addEventListener('DOMContentLoaded', function () {
-          mark('dom');
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { mark('fonts'); });
-          else mark('fonts');
-        });
-        setTimeout(function () { mark('dom'); mark('fonts'); }, 6000); // never block the site
-        function target() { var s = 0; for (var k in weights) if (done[k]) s += weights[k]; return s; }
-        function tick(now) {
-          var goal = target();
-          var dt = Math.min((now - last) / 1000, 0.1);
-          last = now;
-          shown = rm ? goal : shown + (goal - shown) * (1 - Math.exp(-dt * 8)); // same speed on 60/120/144 Hz
-          if (goal - shown < 0.003) shown = goal;
-          bar = bar || document.querySelector('[data-loader-bar]');
-          pct = pct || document.querySelector('[data-loader-pct]');
-          if (bar) bar.style.transform = 'scaleX(' + shown.toFixed(4) + ')';
-          if (pct) pct.textContent = Math.round(shown * 100) + '%';
-          if (shown >= 0.999 && now - t0 >= minTime) {
-            if (!finished) {
-              finished = true;
-              d.classList.add('is-loaded', 'is-ready');
-              window.dispatchEvent(new Event('loader:done'));
-            }
-            return;
-          }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      })();
-    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -111,7 +66,7 @@
             "inLanguage": "pt-BR",
             "isPartOf": { "@id": "%SITE_URL%#website" },
             "about": { "@id": "%SITE_URL%#pharmacy" },
-            "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.png", "width": 1200, "height": 630 }
+            "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.jpg", "width": 1200, "height": 630 }
           },
           {
         "@type": "Pharmacy",
@@ -120,7 +75,7 @@
         "alternateName": ["Farma Sousa", "Farma Souza"],
         "description": "Farmácia no Centro de Cabaceiras (PB), credenciada no Programa Farmácia Popular do Brasil, com entrega gratuita, atenção farmacêutica e pedidos pelo WhatsApp.",
         "url": "%SITE_URL%",
-        "image": "%SITE_URL%og.png",
+        "image": "%SITE_URL%og.jpg",
         "logo": "%SITE_URL%icon-512.png",
         "legalName": "M D de Fatima Sousa",
         "taxID": "70.103.494/0001-15",
@@ -161,14 +116,6 @@
     </script>
   </head>
   <body>
-    <div class="loader" role="status">
-      <span class="sr-only">Carregando o site da FarmaSousa</span>
-      <div class="loader__inner">
-        <svg class="loader__mark" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="-1 -1 121 102"><rect width="100" height="100" rx="22" fill="#1DBA80"/><path d="M12 25L45.9 25L45.9 36.06L25.9 36.06L25.9 44.86L40.65 44.86L40.65 55.43L25.9 55.43L25.9 75L12 75L12 25ZM69.23 75.5Q60.51 75.5 54.91 71.35Q49.3 67.2 48.88 59.47L48.88 59.47L63.7 59.47Q63.91 62.09 65.26 63.3Q66.61 64.5 68.74 64.5L68.74 64.5Q70.65 64.5 71.89 63.55Q73.13 62.59 73.13 60.89L73.13 60.89Q73.13 58.69 71.08 57.48Q69.02 56.28 64.41 54.79L64.41 54.79Q59.52 53.16 56.5 51.63Q53.49 50.11 51.26 47.16Q49.02 44.22 49.02 39.47L49.02 39.47Q49.02 34.65 51.43 31.21Q53.84 27.77 58.1 25.99Q62.35 24.22 67.74 24.22L67.74 24.22Q76.47 24.22 81.68 28.3Q86.89 32.38 87.25 39.75L87.25 39.75L72.14 39.75Q72.07 37.48 70.76 36.35Q69.45 35.21 67.39 35.21L67.39 35.21Q65.83 35.21 64.84 36.13Q63.84 37.06 63.84 38.76L63.84 38.76Q63.84 40.18 64.94 41.21Q66.04 42.23 67.67 42.98Q69.3 43.72 72.5 44.86L72.5 44.86Q77.25 46.49 80.33 48.09Q83.42 49.68 85.65 52.55Q87.89 55.43 87.89 59.82L87.89 59.82Q87.89 64.29 85.65 67.84Q83.42 71.38 79.2 73.44Q74.98 75.5 69.23 75.5L69.23 75.5Z" fill="#FFFFFF"/><circle cx="100" cy="50" r="18.5" fill="#FFFFFF"/><circle cx="100" cy="50" r="14.5" fill="#0A2A5E"/><path d="M100 42v16M92 50h16" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg>
-        <div class="loader__track" aria-hidden="true"><span class="loader__bar" data-loader-bar></span></div>
-        <span class="loader__pct" data-loader-pct aria-hidden="true">0%</span>
-      </div>
-    </div>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -223,13 +170,12 @@
             </div>
 
             <div class="hero__visual">
-              <div class="hero__stage" aria-hidden="true">
+              <div class="hero__stage" data-hero-stage aria-hidden="true">
                 <!-- LED pharmacy cross, like the sign outside every Brazilian pharmacy (dots built in main.ts) -->
                 <svg class="led" data-led viewBox="0 0 13 13"></svg>
                 <canvas class="hero__canvas" data-hero-canvas></canvas>
-                <img class="hero__fallback" src="/brand/farmasousa-mark.svg" alt="" width="121" height="102" />
+                <img class="hero__fallback" src="/brand/farmasousa-mark.svg" alt="" width="121" height="102" fetchpriority="high" />
               </div>
-              <img class="hero__seal" src="/brand/farmacia-popular.webp" alt="Aqui tem Farmácia Popular" width="240" height="242" />
             </div>
           </div>
         </div>
@@ -321,10 +267,10 @@
       </section>
 
       <!-- FARMÁCIA POPULAR -->
-      <section class="section section--navy" id="farmacia-popular">
+      <section class="section section--navy" id="farmacia-popular" data-fp-section>
         <div class="container fp">
           <div class="fp__intro">
-            <div class="fp__seal">
+            <div class="fp__seal" data-fp-dock>
               <img src="/brand/farmacia-popular.webp" alt="" width="240" height="242" loading="lazy" />
               <span>Farmácia credenciada no<br /><b>Programa Farmácia Popular do Brasil</b></span>
             </div>
@@ -585,6 +531,13 @@
         </div>
       </div>
     </footer>
+
+    <a class="fp-badge" href="#farmacia-popular" data-fp-badge aria-label="Aqui tem Farmácia Popular — ver medicamentos gratuitos">
+      <span class="fp-badge__disc" aria-hidden="true">
+        <img src="/brand/farmacia-popular.webp" alt="" width="240" height="242" decoding="async" />
+      </span>
+      <span class="fp-badge__tip" aria-hidden="true">Farmácia Popular · Grátis</span>
+    </a>
 
     <a class="fab" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>

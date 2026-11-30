@@ -1,51 +1,17 @@
-// Fonts: latin + latin-ext only (pt-BR needs nothing else). Logos are SVG paths, no font needed.
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import interLatinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
-import bricoLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
-import bricoLatinExt from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-opsz-normal.woff2?url';
-
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { SplitText } from 'gsap/SplitText';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import type { AnimationItem } from 'lottie-web';
-
 import { BUSINESS, DAY_NAMES, fmtRange, openStatus, waLink } from './data';
 import { LOTTIES } from './lottie/animations';
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, SplitText, DrawSVGPlugin);
-
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/** Run fn once the opening loader has left the screen (immediately if it already has). */
-const afterLoader = (fn: () => void) => {
-  if (document.documentElement.classList.contains('is-loaded')) fn();
-  else window.addEventListener('loader:done', fn, { once: true });
-};
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
-
-/* ---------- Fonts ---------- */
-const LATIN_EXT =
-  'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
-const LATIN =
-  'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
-for (const [family, url, range, weight] of [
-  ['Inter Variable', interLatin, LATIN, '100 900'],
-  ['Inter Variable', interLatinExt, LATIN_EXT, '100 900'],
-  ['Bricolage Grotesque Variable', bricoLatin, LATIN, '200 800'],
-  ['Bricolage Grotesque Variable', bricoLatinExt, LATIN_EXT, '200 800'],
-] as const) {
-  const face = new FontFace(family, `url(${url}) format("woff2")`, { weight, display: 'swap', unicodeRange: range });
-  document.fonts.add(face);
-  face.load().catch(() => undefined);
-}
 
 /* ---------- Links (also hard-coded in the HTML; this keeps a single source of truth) ---------- */
 $$<HTMLAnchorElement>('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.waMsgAttr)));
 $$<HTMLAnchorElement>('[data-maps]').forEach((a) => (a.href = BUSINESS.maps));
 $$<HTMLAnchorElement>('[data-ig]').forEach((a) => (a.href = BUSINESS.instagram));
 $$<HTMLAnchorElement>('[data-fb]').forEach((a) => (a.href = BUSINESS.facebook));
+$$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
 /* ---------- Open / closed status (Cabaceiras time) ---------- */
 const hoursList = $('[data-hours]');
@@ -65,7 +31,6 @@ function renderStatus() {
   }
   if (st.day !== lastDay) {
     lastDay = st.day;
-    // today's hours depend on the date, not on the open/closed label
     $$('[data-today-hours]').forEach((el) => (el.textContent = fmtRange(st.day)));
   }
   if (hoursList && hoursList.dataset.day !== String(st.day)) {
@@ -129,12 +94,6 @@ if (tabList) {
     if (viaKeyboard) {
       btn.focus();
       btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      return; // keyboard-initiated actions are not animated
-    }
-    const id = btn.getAttribute('aria-controls');
-    const panel = id ? document.getElementById(id) : null;
-    if (panel && !reduced) {
-      gsap.fromTo($$('li', panel), { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.22, stagger: 0.03, ease: 'power3.out' });
     }
   };
   buttons.forEach((b, i) => {
@@ -170,7 +129,6 @@ const lottieIO = new IntersectionObserver(
         loadLottie().then((lottie) => {
           const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: !reduced, autoplay: false, animationData: def.data() });
           el._anim = anim;
-          // reduced motion: freeze on the frame where the drawing is complete
           if (reduced) anim.addEventListener('DOMLoaded', () => anim.goToAndStop(def.staticFrame, true));
           else anim.play();
         });
@@ -184,13 +142,12 @@ const lottieIO = new IntersectionObserver(
 );
 $$('[data-lottie]').forEach((el) => lottieIO.observe(el));
 
-/* ---------- Hero LED cross: 13×13 dot matrix (arms 5 dots wide), the ripple starts at the centre ---------- */
+/* ---------- Hero LED cross: 13×13 dot matrix (arms 5 dots wide) ---------- */
 const led = $<SVGSVGElement>('[data-led]');
 if (led) {
   const NS = 'http://www.w3.org/2000/svg';
   const N = 13;
   const mid = (N - 1) / 2;
-  // dots are grouped in concentric rings: the animation runs on ~9 <g>, not on every dot
   const rings = new Map<number, SVGGElement>();
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
@@ -214,7 +171,6 @@ if (led) {
   [...rings.keys()].sort((a, b) => a - b).forEach((k) => frag.appendChild(rings.get(k)!));
   led.appendChild(frag);
 }
-// pause the LED loop while the panel is off screen or the tab is in the background
 const heroSection = $('[data-hero]');
 const heroPanel = $('[data-hero-panel]');
 if (heroSection && heroPanel) {
@@ -227,69 +183,53 @@ if (heroSection && heroPanel) {
   document.addEventListener('visibilitychange', syncLed);
 }
 
-/* ---------- Hero 3D (img2threejs procedural FS+ model), lazy chunk ---------- */
-const canvas = $<HTMLCanvasElement>('[data-hero-canvas]');
-// Plain objects let GSAP drive the scene before the Three.js chunk arrives.
-const hero = { intro: { value: reduced ? 1 : 0 }, scroll: { value: 0 } };
-if (canvas) {
-  // Download the chunk right away, but build the scene only after the loader is gone and the main
-  // thread is idle: the headline paints first (LCP) and the WebGL setup no longer blocks it.
-  const scene = import('./scene/heroScene');
-  scene.catch(() => undefined); // a failed download is handled in build(); avoid an early unhandledrejection
-  const build = () =>
-    scene
-      .then(({ createHeroScene }) => {
-        createHeroScene(canvas, reduced, hero);
-        canvas.classList.add('is-on');
-        if (!reduced) gsap.fromTo(hero.intro, { value: 0 }, { value: 1, duration: 1.4, ease: 'power3.out' });
-      })
-      .catch((err) => {
-        canvas.remove(); // WebGL unavailable: show the flat SVG mark instead
-        document.documentElement.classList.add('no-webgl');
-        console.warn('WebGL indisponível', err);
-      });
-  afterLoader(() => {
-    if ('requestIdleCallback' in window) requestIdleCallback(build, { timeout: 900 });
-    else setTimeout(build, 150);
-  });
-}
-
-/* ---------- Scroll progress: top bar + ring around the back-to-top button ---------- */
+/* ---------- Scroll-driven UI: nav solid, progress bar, back-to-top (zero-dependency, rAF-throttled) ---------- */
 const progress = $('[data-scroll-progress]');
 const toTop = $('[data-to-top]');
 const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
-let ringOffset = '';
-if (progress || toTopRing) {
-  if (progress) gsap.set(progress, { scaleX: 0, transformOrigin: 'left center' });
-  const setScale = progress ? gsap.quickSetter(progress, 'scaleX') : null;
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate: (self) => {
-      setScale?.(self.progress); // 1:1 with the scroll, no lag
+{
+  let solid = false;
+  let shown = false;
+  let ringOffset = '';
+  let rafId = 0;
+
+  const updateScroll = () => {
+    rafId = 0;
+    const y = window.scrollY;
+    if (nav) {
+      const nextSolid = y > 60;
+      if (nextSolid !== solid) {
+        solid = nextSolid;
+        nav.classList.toggle('is-solid', nextSolid);
+      }
+    }
+    if (toTop) {
+      const nextShown = y > window.innerHeight * 0.9;
+      if (nextShown !== shown) {
+        shown = nextShown;
+        toTop.classList.toggle('is-shown', nextShown);
+      }
+    }
+    if (progress || toTopRing) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, y / max));
+      if (progress) progress.style.transform = `scaleX(${pct.toFixed(4)})`;
       if (toTopRing) {
-        const next = (100 - self.progress * 100).toFixed(1);
+        const next = (100 - pct * 100).toFixed(1);
         if (next !== ringOffset) {
           ringOffset = next;
           toTopRing.style.strokeDashoffset = next;
         }
       }
-    },
-  });
-}
-
-/* ---------- Back to top: appears after ~one screen of scrolling (click handled by the smooth anchor scroll) ---------- */
-if (toTop) {
-  let shown = false;
-  const syncToTop = () => {
-    const next = window.scrollY > window.innerHeight * 0.9;
-    if (next === shown) return;
-    shown = next;
-    toTop.classList.toggle('is-shown', next);
+    }
   };
-  window.addEventListener('scroll', syncToTop, { passive: true });
-  window.addEventListener('resize', syncToTop, { passive: true });
-  syncToTop();
+
+  const onScroll = () => {
+    if (!rafId) rafId = requestAnimationFrame(updateScroll);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateScroll();
 }
 
 /* ---------- FAB: step aside where a big WhatsApp button is already on screen ---------- */
@@ -300,208 +240,97 @@ if (fab) {
     entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
     const away = onScreen.size > 0;
     fab.classList.toggle('is-away', away);
-    toTop?.classList.toggle('is-low', away); // take the FAB's slot instead of floating over empty space
+    toTop?.classList.toggle('is-low', away);
   });
   $$('.hero__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
 }
 
-$$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
-
-/* ---------- Nav: always visible, solid surface after hero top ---------- */
-if (nav) {
-  let solid = false;
-  const syncNav = () => {
-    const next = window.scrollY > 60;
-    if (next === solid) return;
-    solid = next;
-    nav.classList.toggle('is-solid', next);
+/* ---------- Floating Farmácia Popular badge: follows user across the site, docks at #farmacia-popular ---------- */
+const fpBadge = $<HTMLAnchorElement>('[data-fp-badge]');
+const fpSection = $('[data-fp-section]');
+const fpDock = $('[data-fp-dock]');
+if (fpBadge && fpSection) {
+  let docked = false;
+  const setDocked = (next: boolean) => {
+    if (next === docked) return;
+    docked = next;
+    if (next && document.activeElement === fpBadge) fpBadge.blur();
+    fpBadge.classList.toggle('is-docked', next);
+    fpBadge.setAttribute('aria-hidden', String(next));
+    fpBadge.tabIndex = next ? -1 : 0;
+    if (fpDock) fpDock.classList.toggle('is-active', next);
   };
-  window.addEventListener('scroll', syncNav, { passive: true });
-  window.addEventListener('resize', syncNav, { passive: true });
-  syncNav();
+  new IntersectionObserver(
+    ([entry]) => setDocked(entry.isIntersecting),
+    { rootMargin: '-15% 0px -15% 0px', threshold: 0 },
+  ).observe(fpSection);
 }
 
-/* ---------- Smooth anchor scrolling ---------- */
-{
-  let scrollTween: gsap.core.Tween | null = null;
+/* ---------- Accessible focus after smooth anchor navigation ---------- */
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+  if (!link || link.target || link.hasAttribute('download')) return;
+  const href = link.getAttribute('href');
+  if (!href || href.length < 2) return;
+  let id = href.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // keep raw id
+  }
+  const target = document.getElementById(id);
+  if (!target) return;
+  const hadTabIndex = target.hasAttribute('tabindex');
+  if (!hadTabIndex) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  if (!hadTabIndex) {
+    target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+  }
+});
 
-  const focusTarget = (target: HTMLElement) => {
-    const hadTabIndex = target.hasAttribute('tabindex');
-    if (!hadTabIndex) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    if (!hadTabIndex) {
-      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
-    }
-  };
+/* ---------- Lazy enhancement: 3D FS+ hero model + GSAP scroll choreography on first interaction ---------- */
+const canvas = $<HTMLCanvasElement>('[data-hero-canvas]');
+const heroStage = $('[data-hero-stage]');
+const hero = { intro: { value: reduced ? 1 : 0 }, scroll: { value: 0 } };
+let enhanced = false;
 
-  document.addEventListener('click', (e) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
-    if (!link || link.target || link.hasAttribute('download')) return;
-    const href = link.getAttribute('href');
-    if (!href || href.length < 2) return;
-    let id = href.slice(1);
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      // keep raw id if malformed percent-encoding
-    }
-    const target = document.getElementById(id);
-    if (!target) return;
+const enhanceAC = new AbortController();
+const loadEnhancements = () => {
+  if (enhanced) return;
+  enhanced = true;
+  enhanceAC.abort();
 
-    e.preventDefault();
-    scrollTween?.kill();
+  if (canvas) {
+    import('./scene/heroScene')
+      .then(({ createHeroScene }) => {
+        createHeroScene(canvas, reduced, hero);
+        canvas.classList.add('is-on');
+        heroStage?.classList.add('is-3d');
+        if (!reduced) {
+          const start = performance.now();
+          const dur = 950;
+          const step = (now: number) => {
+            const t = Math.min(1, (now - start) / dur);
+            hero.intro.value = 1 - Math.pow(1 - t, 3);
+            if (t < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      })
+      .catch((err) => {
+        canvas.remove();
+        console.warn('WebGL indisponível', err);
+      });
+  }
 
-    const offsetY = id === 'inicio' ? 0 : (nav?.offsetHeight ?? 72);
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const rawY = id === 'inicio' ? 0 : target.getBoundingClientRect().top + window.scrollY - offsetY;
-    const destY = Math.min(maxScroll, Math.max(0, rawY));
-    const dist = Math.abs(destY - window.scrollY);
+  if (!reduced) {
+    import('./motion')
+      .then(({ initMotion }) => initMotion(hero))
+      .catch(() => undefined);
+  }
+};
 
-    if (window.location.hash !== href) {
-      history.pushState(null, '', href);
-    }
-
-    if (dist < 4) {
-      focusTarget(target);
-      return;
-    }
-
-    const duration = gsap.utils.clamp(0.45, 1.1, 0.35 + dist / 3200);
-    scrollTween = gsap.to(window, {
-      duration,
-      scrollTo: {
-        y: destY,
-        autoKill: true,
-        onAutoKill: () => {
-          scrollTween = null;
-        },
-      },
-      ease: 'power3.inOut',
-      onComplete: () => {
-        scrollTween = null;
-        focusTarget(target);
-      },
-    });
-  });
+for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'] as const) {
+  window.addEventListener(ev, loadEnhancements, { passive: true, once: true, signal: enhanceAC.signal });
 }
-
-/* ---------- Motion (GSAP) ---------- */
-const mm = gsap.matchMedia();
-
-mm.add(
-  { motion: '(prefers-reduced-motion: no-preference)' },
-  (ctx) => {
-    const { motion } = ctx.conditions as { motion: boolean };
-
-    if (!motion) {
-      gsap.set('.hero__copy', { autoAlpha: 1 });
-      hero.intro.value = 1;
-      return;
-    }
-
-    /* HERO entrance — hero element first, total choreography ~1.2s, stagger < 600ms */
-    const heroTitle = $('.hero__title');
-    const intro = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
-    // The loader may re-split the title (font load) before it leaves; always play the *current* tween, once.
-    let titleTween: gsap.core.Tween | null = null;
-    let heroStarted = false;
-    afterLoader(() => {
-      heroStarted = true;
-      gsap.delayedCall(0.15, () => intro.play());
-      gsap.delayedCall(0.2, () => titleTween?.play());
-    });
-    intro
-      .set('.hero__copy', { autoAlpha: 1 })
-      .from('.hero__seal', { scale: 0.88, rotate: -6, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.3)' }, 0.75)
-      .from('[data-hero-fade]', { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 0.3);
-    if (heroTitle) {
-      SplitText.create(heroTitle, {
-        type: 'lines,words',
-        mask: 'lines',
-        linesClass: 'split-line',
-        autoSplit: true,
-        onSplit(self) {
-          // standalone tween: re-splits (resize / font load) never touch the finished intro timeline
-          const tween = gsap.from(self.words, { yPercent: 110, duration: 0.9, stagger: 0.04, ease: 'power4.out', paused: true });
-          if (heroStarted) tween.progress(1); // re-split after the intro (resize): show final state
-          titleTween = tween;
-          return tween;
-        },
-      });
-    }
-
-    // Everything below is created in DOM order (top → bottom); ScrollTrigger.sort() guards the rest.
-
-    // #inicio — hero scroll-out (scrub) drives the 3D model
-    gsap
-      .timeline({ scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-      .to(hero.scroll, { value: 1, ease: 'none' }, 0);
-
-    const splitReveal = (el: HTMLElement) =>
-      SplitText.create(el, {
-        type: 'lines',
-        mask: 'lines',
-        linesClass: 'split-line',
-        autoSplit: true,
-        onSplit(self) {
-          return gsap.from(self.lines, {
-            yPercent: 105,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-          });
-        },
-      });
-    const fadeReveal = (el: HTMLElement) =>
-      gsap.from(el, { y: 16, autoAlpha: 0, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
-    const groupReveal = (trigger: Element, items: Element[], opts: gsap.TweenVars = {}) =>
-      gsap.from(items, {
-        y: 20,
-        autoAlpha: 0,
-        duration: 0.6,
-        stagger: 0.07,
-        ease: 'power3.out',
-        scrollTrigger: { trigger, start: 'top 82%', once: true },
-        ...opts,
-      });
-
-    // chat: messages arrive one by one, like a real conversation (stagger budget ~1s is narrative, not UI)
-    const chatReveal = (el: Element) => {
-      const msgs = $$('[data-msg]', el);
-      gsap
-        .timeline({ scrollTrigger: { trigger: el, start: 'top 75%', once: true } })
-        .from(el, { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power3.out' })
-        .from(msgs, { y: 10, scale: 0.96, autoAlpha: 0, duration: 0.35, ease: 'power3.out', stagger: 0.28, transformOrigin: (_i: number, el: Element) => (el.classList.contains('msg--out') ? 'bottom right' : 'bottom left') }, 0.3);
-    };
-
-    // facade: the line drawing is traced, then the colour fills in (DrawSVG)
-    const facadeReveal = (el: Element) => {
-      const lines = $$('.facade__lines path', el);
-      gsap
-        .timeline({ scrollTrigger: { trigger: el, start: 'top 80%', once: true } })
-        .from(lines, { drawSVG: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.06 })
-        .from($$('.facade__fill > *, .facade__logo, .facade text', el), { autoAlpha: 0, duration: 0.5, ease: 'power1.out', stagger: 0.03 }, 0.6);
-    };
-
-    const nodes = $$('[data-split], [data-reveal], .rows, .fp__list, .steps, [data-chat], .facade, .visit__hours');
-    for (const el of nodes) {
-      if (el === heroTitle) continue;
-      if (el.matches('[data-split]')) splitReveal(el);
-      else if (el.matches('[data-reveal]')) fadeReveal(el);
-      else if (el.matches('.rows')) groupReveal(el, $$('[data-row]', el));
-      else if (el.matches('.fp__list')) groupReveal(el, [...el.children], { stagger: 0.04, y: 12 });
-      else if (el.matches('.steps')) groupReveal(el, $$('[data-step]', el), { stagger: 0.1 });
-      else if (el.matches('[data-chat]')) chatReveal(el);
-      else if (el.matches('.facade')) facadeReveal(el);
-      else if (el.matches('.visit__hours')) fadeReveal(el);
-    }
-
-    ScrollTrigger.sort(); // refresh order = page order
-  },
-);
-
-window.addEventListener('load', () => ScrollTrigger.refresh());
-document.fonts.ready.then(() => ScrollTrigger.refresh());

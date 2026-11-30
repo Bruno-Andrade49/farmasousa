@@ -47,13 +47,14 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ## Destaques
 
-- **Hero com logo 3D:** o logo FS+ é modelado em código com Three.js e reage ao mouse e à rolagem. Atrás dele, uma **cruz de LED animada** lembra o letreiro das farmácias. Ao lado fica o selo oficial **"Aqui tem Farmácia Popular"**.
+- **Hero com logo 3D:** o logo FS+ é modelado em código com Three.js, carregado sob demanda após a pintura inicial e reage ao mouse e à rolagem. Atrás dele, uma **cruz de LED animada** lembra o letreiro das farmácias.
+- **Badge flutuante Farmácia Popular:** o selo oficial **"Aqui tem Farmácia Popular"** acompanha a navegação no canto inferior esquerdo em formato circular, recolhe ao chegar na seção Farmácia Popular e volta a acompanhar quando o usuário sai dela.
 - **Aberto/fechado ao vivo:** o status e o horário do dia são calculados no fuso de Cabaceiras (`America/Fortaleza`), qualquer que seja o fuso de quem acessa. A tabela de horários destaca o dia atual.
 - **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, um botão flutuante que se esconde quando já existe um botão grande na tela e uma simulação de conversa mostrando como funciona o pedido.
 - **Farmácia Popular explicado:** lista do que pode ser retirado e abas com os documentos necessários (medicamentos, fraldas, absorventes e procuração).
 - **Fachada ilustrada:** uma ilustração em SVG da loja se desenha durante a rolagem, e a placa da porta mostra "ABERTO" ou "FECHADO" conforme o horário real.
 - **Mobile first de verdade:** no celular, o título e os botões principais aparecem sem rolar. Todos os alvos de toque têm no mínimo 44 px, e o layout respeita a área segura dos iPhones.
-- **Detalhes de acabamento:** tela de carregamento com progresso real, barra de progresso da rolagem, rolagem suave até as seções, cabeçalho fixo e botão de voltar ao topo com anel de progresso.
+- **Detalhes de acabamento:** carregamento imediato sem tela de bloqueio, barra de progresso da rolagem, rolagem suave até as seções, cabeçalho fixo e botão de voltar ao topo com anel de progresso.
 - **Dados legais e SEO:** o rodapé traz responsável técnico com CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` (Schema.org) para o Google.
 
 ## Capturas de tela
@@ -83,7 +84,7 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 | --- | --- | --- |
 | Build | [Vite 6](https://vitejs.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Desenvolvimento, build estático e checagem de tipos |
 | 3D | [Three.js](https://threejs.org/) | Logo FS+ procedural, cápsulas e comprimidos em órbita |
-| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger, SplitText, DrawSVG e ScrollTo |
+| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger, SplitText e DrawSVG (carregados sob demanda) |
 | Ícones animados | [lottie-web](https://github.com/airbnb/lottie-web) | Check, relógio e pin, com as animações escritas em código |
 | Tipografia | [Fontsource](https://fontsource.org/) | Bricolage Grotesque (títulos) e Inter (texto), servidas pelo próprio site |
 | Logos | [opentype.js](https://opentype.js.org/) | Converte as letras reais do logo em vetores SVG |
@@ -102,12 +103,13 @@ Não há framework de interface: o site é HTML semântico, CSS puro e TypeScrip
 
 ```text
 farmasousa-site/
-├── index.html                  # Página única: conteúdo, SEO, JSON-LD e loader
+├── index.html                  # Página única: conteúdo, SEO e JSON-LD
 ├── 404.html                    # Página "não encontrada" (autossuficiente)
 ├── vercel.json                 # Build, cache e cabeçalhos para a Vercel
 ├── .github/workflows/deploy.yml # Publicação automática no GitHub Pages
 ├── src/
-│   ├── main.ts                 # Comportamentos: status, abas, menu, animações GSAP, scroll
+│   ├── main.ts                 # Núcleo leve: status, abas, menu, badge Farmácia Popular, scroll
+│   ├── motion.ts               # Animações de rolagem (GSAP, carregado sob demanda)
 │   ├── style.css               # Estilos (paleta, componentes e responsivo)
 │   ├── data.ts                 # Telefone, links e horários (fonte única)
 │   ├── scene/
@@ -118,7 +120,7 @@ farmasousa-site/
 ├── public/
 │   ├── brand/                  # Logos SVG, crédito BarrosSoftware, selo Farmácia Popular
 │   ├── favicon.svg
-│   └── og.png                  # Imagem de compartilhamento (redes sociais)
+│   └── og.jpg                  # Imagem de compartilhamento (WhatsApp e redes sociais)
 ├── scripts/build-logo.mjs      # Gera os logos SVG a partir das fontes reais
 ├── img2threejs/                # Registro do processo de modelagem do logo 3D
 └── docs/screenshots/           # Imagens deste README
@@ -173,7 +175,7 @@ O arquivo `vercel.json` já define o build, a pasta `dist/`, o cache longo dos a
 ### SEO incluído
 
 - Título, descrição, `robots` e link canônico.
-- Open Graph e Twitter Card com imagem 1200×630 (`public/og.png`).
+- Open Graph e Twitter Card com imagem 1200×630 (`public/og.jpg`).
 - JSON-LD com `WebSite`, `WebPage` e `Pharmacy` (endereço, telefones, horários, CNPJ, formas de pagamento e redes sociais).
 - `sitemap.xml` e `robots.txt` gerados no build.
 - Ícones (SVG, PNG 192/512, *maskable* e Apple), `site.webmanifest` e página `404.html`.

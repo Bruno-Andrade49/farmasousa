@@ -71,8 +71,8 @@ export function createFsLogoModel(): THREE.Group {
     bevelEnabled: true,
     bevelThickness: bevel,
     bevelSize: bevel,
-    bevelSegments: 6,
-    curveSegments: 28,
+    bevelSegments: 4,
+    curveSegments: 16,
   });
   tileGeo.translate(0, 0, -depth / 2);
   const tile = new THREE.Mesh(tileGeo, tileMat);
@@ -98,9 +98,9 @@ export function createFsLogoModel(): THREE.Group {
   badge.name = 'glyph-plus';
   const c = toScene(100, 50);
   badge.position.set(c.x, c.y, zFront + 0.03);
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(18.5 * U, 18.5 * U, 0.12, 48), whiteMat);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(18.5 * U, 18.5 * U, 0.12, 32), whiteMat);
   ring.rotation.x = Math.PI / 2;
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(14.5 * U, 14.5 * U, 0.13, 48), navyMat);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(14.5 * U, 14.5 * U, 0.13, 32), navyMat);
   disc.rotation.x = Math.PI / 2;
   disc.position.z = 0.006;
   const plus = new THREE.Mesh(

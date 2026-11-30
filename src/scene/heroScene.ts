@@ -35,36 +35,46 @@ export function createHeroScene(
   reducedMotion: boolean,
   state?: { intro: { value: number }; scroll: { value: number } },
 ): HeroScene {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const isCompact = window.innerWidth <= 640;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isCompact, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCompact ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.95;
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  const envTarget = pmrem.fromScene(room, 0.04);
-  room.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (m.isMesh) {
-      m.geometry.dispose();
-      (m.material as THREE.Material).dispose();
-    }
-  });
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = 0.45;
+  let pmrem: THREE.PMREMGenerator | null = null;
+  let envTarget: THREE.WebGLRenderTarget | null = null;
+  if (!isCompact) {
+    pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    envTarget = pmrem.fromScene(room, 0.04);
+    room.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.geometry.dispose();
+        (m.material as THREE.Material).dispose();
+      }
+    });
+    scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.45;
+  }
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, 9);
 
-  scene.add(new THREE.HemisphereLight('#e8fff1', '#0A2A5E', 0.35));
-  const key = new THREE.DirectionalLight('#ffffff', 1.6);
+  scene.add(new THREE.HemisphereLight('#e8fff1', '#0A2A5E', isCompact ? 0.85 : 0.35));
+  const key = new THREE.DirectionalLight('#ffffff', isCompact ? 1.9 : 1.6);
   key.position.set(3, 4, 6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#9fe9c8', 1.2);
+  const rim = new THREE.DirectionalLight('#9fe9c8', isCompact ? 1.4 : 1.2);
   rim.position.set(-5, 2, -4);
   scene.add(rim);
+  if (isCompact) {
+    const fill = new THREE.DirectionalLight('#ffffff', 0.65);
+    fill.position.set(-3, -2, 5);
+    scene.add(fill);
+  }
 
   const stage = new THREE.Group();
   scene.add(stage);
@@ -245,8 +255,8 @@ export function createHeroScene(
       materials.forEach((mat) => mat.dispose());
       clearPropCache();
       shadowTex.dispose();
-      envTarget.dispose();
-      pmrem.dispose();
+      envTarget?.dispose();
+      pmrem?.dispose();
       renderer.dispose();
     },
   };
