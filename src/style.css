@@ -3348,9 +3348,18 @@ html.is-menu-open .fp-badge {
 
 /* phones: only the WhatsApp button floats (the back-to-top and the Farmácia Popular badge are hidden below 768px) */
 @media (max-width: 767px) {
-  .to-top,
-  .fp-badge {
+  .to-top {
     display: none;
+  }
+  /* the badge stays on phones as a 52px disc, vertically centred on the 58px WhatsApp FAB */
+  .fp-badge {
+    --size: 52px;
+    left: 16px;
+    bottom: calc(19px + env(safe-area-inset-bottom, 0px));
+  }
+  .fab {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
 
