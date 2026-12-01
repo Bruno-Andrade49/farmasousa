@@ -99,3 +99,26 @@ export function initMotion() {
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
+
+/** Scrubs the hero: the 3D mark follows the scroll progress and the text block rises and fades out in the first half. */
+export function bindHeroScroll(setScroll: (v: number) => void) {
+  const hero = $('[data-hero]');
+  const copy = $('[data-hero-copy]');
+  if (!hero) return;
+  const span = () => Math.max(1, hero.offsetHeight - window.innerHeight);
+  ScrollTrigger.create({
+    trigger: hero,
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: true,
+    onUpdate: (self) => setScroll(self.progress),
+  });
+  if (copy) {
+    gsap.to(copy, {
+      y: -60,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${span() * 0.5}`, scrub: true, invalidateOnRefresh: true },
+    });
+  }
+}

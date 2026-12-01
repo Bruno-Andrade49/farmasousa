@@ -7,7 +7,7 @@
 
 ### Site institucional da FarmaSousa, farmácia no Centro de Cabaceiras (PB)
 
-Landing page mobile first com identidade de farmácia (menta, azul-marinho e verde), cruz de LED em 3D, fotos reais da loja, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
+Landing page mobile first com identidade de farmácia (menta, azul-marinho e verde), hero com o logo FS+ montado por cápsulas em 3D, fotos reais da loja, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
 
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -46,8 +46,9 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ## Destaques
 
-- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Bricolage Grotesque e Figtree. Faixa de utilidade no topo (status, entrega, telefone e endereço), menu em pílula e hero com atalhos para WhatsApp, Farmácia Popular, ligação e mapa.
-- **Cruz de LED em 3D:** um letreiro de farmácia modelado em código com Three.js (matriz 13x13 de LEDs, cápsulas e comprimidos flutuando, inclinação suave seguindo o ponteiro). Ele só é montado quando o aparelho tem GPU de verdade, detectada em um Web Worker; sem GPU, com WebGL indisponível ou com economia de dados, aparece no mesmo lugar uma cruz de LED em SVG, sem salto de layout.
+- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Bricolage Grotesque e Figtree. Faixa de utilidade no topo (status, entrega, telefone e endereço) e menu em pílula que fica escura enquanto o hero está na tela.
+- **Hero com o logo de cápsulas:** o logo FS+ é remontado em 3D por cerca de mil cápsulas e comprimidos (Three.js, malha instanciada, tudo gerado em código). Cada cápsula cai com uma mola até o seu lugar, o cursor as afasta (só com mouse), o "+" é desenhado por uma fileira de LEDs que acende em onda, e ao rolar o logo se desfaz enquanto o texto sobe e some. Os 4 atalhos (WhatsApp, Farmácia Popular, ligar e como chegar) ficam numa faixa que sobe sobre a borda do hero.
+- **3D só com GPU de verdade:** a cena só monta depois da primeira pintura e quando um Web Worker (OffscreenCanvas) confirma que o WebGL não é renderização por software. Sem GPU, com economia de dados ou com movimento reduzido, fica no lugar uma imagem do logo já formado (`public/hero/pill-logo.webp`, renderizada com GPU), na mesma posição e escala, sem salto de layout.
 - **Serviços em bento:** atenção farmacêutica com conversa de exemplo, entrega gratuita com a moto indo até a casa, semana de funcionamento com o dia de hoje em destaque e cartões que abrem no hover.
 - **Farmácia Popular como blíster:** as indicações viram uma cartela de cápsulas brancas que "encaixam" ao entrar na tela, e as abas de documentos (medicamentos, fraldas, absorventes e procuração) usam um controle segmentado.
 - **Fotos reais da loja:** carrossel com filtros por categoria, botões de seta e arrastar com o mouse, em WebP com `srcset` (560 e 900 px).
@@ -56,7 +57,7 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 - **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, botão flutuante que se esconde quando já existe um botão grande na tela e um celular de exemplo em que a conversa aparece com o indicador "digitando…".
 - **Badge flutuante Farmácia Popular:** o selo acompanha a navegação, fica escondido sobre o hero, recolhe na seção Farmácia Popular e sai da frente dos botões principais.
 - **Perguntas frequentes:** seis dúvidas na própria página e também no JSON-LD `FAQPage`, para o Google.
-- **Mobile first de verdade:** no celular, o título e o atalho do WhatsApp aparecem sem rolar, o menu é uma folha que desce do topo e todos os alvos de toque têm no mínimo 44 px.
+- **Mobile first de verdade:** no celular, o título e o botão do WhatsApp aparecem sem rolar, o menu é uma folha que desce do topo e todos os alvos de toque têm no mínimo 44 px.
 - **Dados legais e SEO:** o rodapé traz farmacêutica responsável com CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` e `FAQPage` (Schema.org).
 
 ## Capturas de tela
@@ -84,15 +85,15 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 </details>
 
-> **Nota sobre as imagens:** as capturas são feitas com Chrome headless. O hero mostra a cruz de LED em 3D quando a máquina tem GPU; em ambientes sem GPU (renderização por software, como alguns servidores de CI) o site mostra no lugar a versão em SVG, que é o comportamento esperado.
+> **Nota sobre as imagens:** as capturas são feitas com Chrome headless. O hero mostra o logo de cápsulas em 3D quando a máquina tem GPU; em ambientes sem GPU (renderização por software, como alguns servidores de CI) o site mostra no lugar a imagem do logo já formado, que é o comportamento esperado.
 
 ## Tecnologias
 
 | Área | Ferramenta | Uso no projeto |
 | --- | --- | --- |
 | Build | [Vite 6](https://vitejs.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Desenvolvimento, build estático e checagem de tipos |
-| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (revelações em lote, conectores dos passos, conversa de exemplo), carregado sob demanda |
-| 3D | [Three.js](https://threejs.org/) | Letreiro de LED procedural, cápsulas e comprimidos flutuando (carregado sob demanda) |
+| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (efeito de scroll do hero, revelações em lote, conectores dos passos, conversa de exemplo), carregado sob demanda |
+| 3D | [Three.js](https://threejs.org/) | Logo FS+ montado por cápsulas instanciadas, com molas, repulsão do cursor e LEDs no "+" (carregado sob demanda) |
 | Tipografia | [Fontsource](https://fontsource.org/) | Bricolage Grotesque (títulos) e Figtree (texto), servidas pelo próprio site |
 | Logos | [opentype.js](https://opentype.js.org/) | Script que converte as letras reais do logo em vetores SVG |
 
@@ -100,11 +101,11 @@ Não há framework de interface: o site é HTML semântico, CSS puro e TypeScrip
 
 ## Desempenho e acessibilidade
 
-- **Carregamento sob demanda:** o GSAP (cerca de 46 kB comprimidos) só é baixado na primeira interação e o Three.js só depois da primeira pintura e da checagem de GPU. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
+- **Carregamento sob demanda:** o GSAP (cerca de 46 kB comprimidos) só é baixado na primeira interação e o Three.js (cerca de 126 kB comprimidos) só depois da primeira pintura e da checagem de GPU. O H1 e o botão do WhatsApp do hero entram só com CSS. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
 - **Imagens:** WebP em duas larguras com `srcset`/`sizes`, `width` e `height` reais (sem salto de layout), `loading="lazy"` em tudo, exceto a fachada do hero.
-- **Economia de processamento:** a cena 3D e as cruzes de LED pausam quando saem da tela ou quando a aba fica em segundo plano; a resolução da cena é limitada (1,5x no celular, 2x no resto). Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados.
+- **Economia de processamento:** a cena 3D e as cruzes de LED pausam quando saem da tela ou quando a aba fica em segundo plano; a resolução da cena é limitada (1,5x no celular, 2x no resto), a quantidade de cápsulas cai no celular e o laço de animação não aloca objetos. Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados.
 - **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Bricolage e Figtree têm `preload`.
-- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, ficam só fades curtos de opacidade; a cena 3D renderiza um único quadro parado, a fachada aparece pronta e todo o conteúdo já está visível.
+- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, ficam só fades curtos de opacidade; o hero mostra só a imagem do logo formado (sem cena 3D nem efeito de scroll), a fachada aparece pronta e todo o conteúdo já está visível.
 - **Acessibilidade:** contraste WCAG AA nos textos, foco visível em todos os controles, abas no padrão WAI-ARIA com navegação por setas, menu em folha com foco preso e fechamento por Esc, link "Pular para o conteúdo", status com `aria-live` e elementos decorativos ocultos dos leitores de tela.
 
 ## Estrutura do projeto
@@ -118,11 +119,12 @@ farmasousa-site/
 ├── src/
 │   ├── main.ts                 # Núcleo leve: status, menu, abas, carrossel, LED, nav ativa, badge Farmácia Popular, 3D
 │   ├── motion.ts               # GSAP (revelações, conectores dos passos, conversa), carregado sob demanda
-│   ├── scene/                  # Cena 3D do letreiro de LED (ledSign.ts) e detecção de GPU em Web Worker
+│   ├── scene/                  # Logo de cápsulas em 3D (pillLogo.ts) e detecção de GPU em Web Worker
 │   ├── style.css               # Estilos (tokens, componentes e responsivo)
 │   └── data.ts                 # Telefone, links e horários (fonte única)
 ├── public/
 │   ├── photos/                 # Fotos reais da loja (WebP, 560 e 900 px)
+│   ├── hero/                   # Imagem do logo de cápsulas (pôster do hero, 800 e 1600 px)
 │   ├── brand/                  # Logos SVG, crédito BarrosSoftware, selo Farmácia Popular
 │   ├── favicon.svg
 │   └── og.jpg                  # Imagem de compartilhamento (WhatsApp e redes sociais)

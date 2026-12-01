@@ -4,6 +4,10 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 
+/** Set by the FAB block below; the scroll handler calls it when the hero text fades away. */
+let syncFab: () => void = () => {};
+let heroGone = false;
+
 /* ---------- Links (also hard-coded in the HTML; this keeps a single source of truth) ---------- */
 $$<HTMLAnchorElement>('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.waMsgAttr)));
 $$<HTMLAnchorElement>('[data-maps]').forEach((a) => (a.href = BUSINESS.maps));
@@ -181,6 +185,7 @@ if (facadeLed) {
 
 /* ---------- Scroll-driven UI: progress bar and back-to-top ring (zero-dependency, rAF-throttled) ---------- */
 const progress = $('[data-scroll-progress]');
+const heroEl = $('[data-hero]');
 const toTop = $('[data-to-top]');
 const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
 {
@@ -191,6 +196,16 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
   const updateScroll = () => {
     rafId = 0;
     const y = window.scrollY;
+    if (heroEl) {
+      // the hero text fades out in the first half of the hero scroll: from then on the hero button no longer counts
+      const r = heroEl.getBoundingClientRect();
+      const p = (-r.top) / Math.max(1, r.height - window.innerHeight);
+      const gone = p > 0.5 || r.bottom <= 0;
+      if (gone !== heroGone) {
+        heroGone = gone;
+        syncFab();
+      }
+    }
     if (toTop) {
       const nextShown = y > window.innerHeight * 0.9;
       if (nextShown !== shown) {
@@ -365,15 +380,21 @@ const fab = $('.fab');
 const fpBadge = $<HTMLAnchorElement>('[data-fp-badge]');
 if (fab) {
   const onScreen = new Set<Element>();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
-    const away = onScreen.size > 0;
+  syncFab = () => {
+    let away = false;
+    onScreen.forEach((el) => {
+      if (!(heroGone && el.matches('.cta-pill'))) away = true;
+    });
     fab.classList.toggle('is-away', away);
     toTop?.classList.toggle('is-low', away);
     // the Farmácia Popular badge also steps aside so it never covers a main button
     fpBadge?.classList.toggle('is-away', away);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+    syncFab();
   });
-  $$('.act--main, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
+  $$('.cta-pill, .act--main, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
 }
 
 /* ---------- Floating Farmácia Popular badge: hidden over the hero, docks at #farmacia-popular ---------- */
@@ -399,6 +420,11 @@ if (fpBadge && fpSection) {
   }
 }
 
+/* ---------- Nav: dark pill while the hero is on screen ---------- */
+if (nav && heroEl) {
+  new IntersectionObserver(([entry]) => nav.classList.toggle('is-dark', entry.isIntersecting), { rootMargin: '-88px 0px 0px 0px' }).observe(heroEl);
+}
+
 /* ---------- Anchors: native smooth scroll (CSS) plus accessible focus on the target ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -422,7 +448,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------- 3D LED sign: only with a real GPU, only after the first paint ---------- */
+/* ---------- Hero 3D: the FS+ mark from capsules, only with a real GPU and after the first paint ---------- */
 const idle = (cb: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(cb, { timeout: 2500 }) : globalThis.setTimeout(cb, 400));
 
 /** Asks a Web Worker (OffscreenCanvas) whether WebGL is backed by a real GPU; software renderers count as "no GPU". */
@@ -446,17 +472,24 @@ function detectGpu(): Promise<boolean> {
   });
 }
 
-const stage = $('[data-stage]');
-const canvas = $<HTMLCanvasElement>('[data-scene]');
-if (stage && canvas) {
+type HeroApi = { setScroll: (v: number) => void };
+let heroApi: HeroApi | null = null;
+let motionMod: typeof import('./motion') | null = null;
+/** Hooks the hero scroll (ScrollTrigger scrub) to the 3D scene once both modules are loaded. */
+const wireHeroScroll = () => {
+  if (heroApi && motionMod && !reduced) motionMod.bindHeroScroll(heroApi.setScroll);
+};
+
+const canvas = $<HTMLCanvasElement>('[data-pills]');
+if (canvas && heroEl && !reduced) {
   requestAnimationFrame(() =>
     requestAnimationFrame(() =>
       idle(async () => {
-        if (!(await detectGpu())) return; // keeps the SVG fallback
+        if (!(await detectGpu())) return; // keeps the poster image
         try {
-          const { mountLedSign } = await import('./scene/ledSign');
-          mountLedSign(canvas, reduced);
-          stage.classList.add('is-3d');
+          const { mountPillLogo } = await import('./scene/pillLogo');
+          heroApi = await mountPillLogo(canvas, { onFirstFrame: () => heroEl.classList.add('is-3d') });
+          wireHeroScroll();
         } catch (err) {
           console.warn('WebGL indisponível', err);
         }
@@ -473,7 +506,11 @@ const loadEnhancements = () => {
   enhanced = true;
   enhanceAC.abort();
   import('./motion')
-    .then(({ initMotion }) => initMotion())
+    .then((mod) => {
+      mod.initMotion();
+      motionMod = mod;
+      wireHeroScroll();
+    })
     .catch(() => undefined);
 };
 for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'] as const) {

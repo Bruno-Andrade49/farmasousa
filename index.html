@@ -166,10 +166,10 @@
       </div>
     </div>
 
-    <header class="nav" data-nav>
+    <header class="nav is-dark" data-nav>
       <div class="wrap">
         <div class="nav__bar">
-          <a class="nav__logo" href="#inicio"><img src="/brand/farmasousa-logo.svg" alt="FarmaSousa" width="150" height="30" /></a>
+          <a class="nav__logo" href="#inicio" aria-label="FarmaSousa"><img class="logo-light" src="/brand/farmasousa-logo.svg" alt="" width="150" height="30" /><img class="logo-dark" src="/brand/farmasousa-logo-light.svg" alt="" width="150" height="30" /></a>
           <nav class="nav__links" aria-label="Seções">
             <a href="#servicos">Serviços</a>
             <a href="#farmacia-popular">Farmácia Popular</a>
@@ -206,40 +206,41 @@
     <main id="conteudo">
       <!-- HERO -->
       <section class="hero" id="inicio" data-hero>
-        <div class="wrap hero__grid">
-          <div class="hero__copy">
-            <a class="chip" href="#farmacia-popular"><img src="/brand/farmacia-popular-icon.png" alt="" width="30" height="30" />Aqui tem Farmácia Popular</a>
-            <h1>Cuidado de farmácia, do balcão <span class="hl">até a sua casa.</span></h1>
-            <p class="lead">Remédios, Farmácia Popular e dermocosméticos no Centro de Cabaceiras. Mande a receita pelo WhatsApp e receba em casa, sem taxa de entrega.</p>
-            <div class="actions">
-              <a class="act act--main" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
-                <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg></span>
-                <span><b>Pedir pelo WhatsApp</b><span>Mande a receita ou a lista</span></span>
-              </a>
-              <a class="act" href="#farmacia-popular">
-                <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pill" /></svg></span>
-                <span><b>Farmácia Popular</b><span>Remédios sem custo</span></span>
-              </a>
-              <a class="act" href="tel:+5583988568654">
-                <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg></span>
-                <span><b>Ligar agora</b><span>(83) 98856-8654</span></span>
-              </a>
-              <a class="act" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener">
-                <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></span>
-                <span><b>Como chegar</b><span>Av. 04 de Junho, 237</span></span>
-              </a>
+        <div class="hero__sticky">
+          <img class="hero__poster" src="/hero/pill-logo.webp" srcset="/hero/pill-logo-800.webp 800w, /hero/pill-logo.webp 1600w" sizes="(max-width: 767px) 80vw, 45vw" width="1600" height="1378" fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
+          <canvas class="hero__canvas" data-pills aria-hidden="true"></canvas>
+          <p class="hero__count" aria-hidden="true">Centro de Cabaceiras · PB</p>
+          <div class="hero__copy" data-hero-copy>
+            <h1 aria-label="Cuidado de farmácia, do balcão até a sua casa."><span class="w" aria-hidden="true"><span style="--i:0">Cuidado</span></span> <span class="w" aria-hidden="true"><span style="--i:1">de</span></span> <span class="w" aria-hidden="true"><span style="--i:2">farmácia,</span></span> <span class="w" aria-hidden="true"><span style="--i:3">do</span></span> <span class="w" aria-hidden="true"><span style="--i:4">balcão</span></span> <span class="w" aria-hidden="true"><span style="--i:5"><em>até</em></span></span> <span class="w" aria-hidden="true"><span style="--i:6"><em>a</em></span></span> <span class="w" aria-hidden="true"><span style="--i:7"><em>sua</em></span></span> <span class="w" aria-hidden="true"><span style="--i:8"><em>casa.</em></span></span></h1>
+            <div class="hero__side">
+              <p>Remédios, Farmácia Popular e entrega grátis. Mande a receita pelo WhatsApp.</p>
+              <a class="cta-pill" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">Pedir no WhatsApp<i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg></i></a>
+              <a class="hero__alt" href="tel:+5583988568654">ou ligue (83) 98856-8654</a>
             </div>
           </div>
+          <span class="hero__cue" aria-hidden="true"></span>
+        </div>
+      </section>
 
-          <div class="stage" data-stage>
-            <div class="stage__fallback" aria-hidden="true"><div class="ledcard"><svg viewBox="0 0 13 13" data-led></svg></div></div>
-            <canvas data-scene aria-hidden="true"></canvas>
-            <div class="deliv"><svg class="i" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bike" /></svg>Entrega grátis</div>
-            <a class="rating" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener" aria-label="Nota 5,0 no Google, 2 avaliações">
-              <strong aria-hidden="true">5,0</strong>
-              <div aria-hidden="true"><b><em>★★★★★</em> no Google</b>“Preço justo. Atendimento nota 10. Recomendo.”<small>2 avaliações</small></div>
-            </a>
-          </div>
+      <!-- ATALHOS -->
+      <section class="quick" aria-label="Atalhos">
+        <div class="wrap quick__grid">
+          <a class="act act--main" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
+            <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg></span>
+            <span><b>Pedir pelo WhatsApp</b><span>Mande a receita ou a lista</span></span>
+          </a>
+          <a class="act" href="#farmacia-popular">
+            <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pill" /></svg></span>
+            <span><b>Farmácia Popular</b><span>Remédios sem custo</span></span>
+          </a>
+          <a class="act" href="tel:+5583988568654">
+            <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg></span>
+            <span><b>Ligar agora</b><span>(83) 98856-8654</span></span>
+          </a>
+          <a class="act" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener">
+            <span class="act__ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></span>
+            <span><b>Como chegar</b><span>Av. 04 de Junho, 237</span></span>
+          </a>
         </div>
       </section>
 
