@@ -98,6 +98,12 @@ if (tabList) {
   const buttons = $$<HTMLButtonElement>('[role="tab"]', tabList);
   const ind = $('.docs__ind', tabList);
   const current = () => buttons.find((b) => b.getAttribute('aria-selected') === 'true') ?? buttons[0];
+  // equal-width tabs keep the indicator size fixed, so only its transform ever animates
+  const measure = () => {
+    buttons.forEach((b) => (b.style.minWidth = ''));
+    const w = Math.max(...buttons.map((b) => b.offsetWidth));
+    buttons.forEach((b) => (b.style.minWidth = `${w}px`));
+  };
   const place = (btn: HTMLElement) => {
     if (!ind) return;
     ind.style.width = `${btn.offsetWidth}px`;
@@ -129,7 +135,10 @@ if (tabList) {
       select(buttons[next], true);
     });
   });
-  const replace = () => place(current());
+  const replace = () => {
+    measure();
+    place(current());
+  };
   new ResizeObserver(replace).observe(tabList);
   document.fonts.ready.then(replace);
 }

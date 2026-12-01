@@ -189,13 +189,13 @@ svg.i--sm {
   display: flex;
   gap: 24px;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
 }
 .util a {
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
 }
 .util .sp {
   margin-left: auto;
@@ -691,6 +691,7 @@ h1 .hl::before {
   position: absolute;
   z-index: 2;
   left: 6%;
+  max-width: 94%;
   bottom: 8%;
   display: flex;
   gap: 12px;
@@ -1136,10 +1137,7 @@ h2 {
   border-radius: 999px;
   background: #fff;
   pointer-events: none;
-  transition:
-    transform 0.3s var(--ease),
-    width 0.3s var(--ease),
-    height 0.3s var(--ease);
+  transition: transform 0.3s var(--ease);
 }
 .docs__panels {
   margin-top: 22px;
@@ -2432,7 +2430,7 @@ html.is-menu-open .fp-badge {
   .cards i,
   .drawer,
   .docs__ind {
-    transition-property: background-color, color, box-shadow, opacity !important;
+    transition: none;
   }
   .shot.is-out {
     transform: none;
