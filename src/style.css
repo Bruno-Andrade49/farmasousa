@@ -591,12 +591,12 @@ svg.i--sm {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.14em 0.1em 0.16em;
+  margin: -0.14em -0.1em -0.16em;
 }
 .hero h1 .w > span {
   display: inline-block;
-  transform: translateY(110%);
+  transform: translateY(130%);
   animation: rise 0.9s var(--ease) forwards;
   animation-delay: calc(0.2s + var(--i) * 55ms);
 }
@@ -1027,12 +1027,12 @@ h2.is-split .w {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding: 0.14em 0.1em 0.16em;
+  margin: -0.14em -0.1em -0.16em;
 }
 h2.is-split .w > span {
   display: inline-block;
-  transform: translateY(110%);
+  transform: translateY(130%);
   transition: transform 0.9s var(--ease) calc(var(--i) * 45ms);
 }
 h2.is-split.is-in .w > span {
