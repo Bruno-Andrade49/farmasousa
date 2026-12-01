@@ -1,12 +1,8 @@
-import type Lenis from 'lenis';
 import { BUSINESS, DAY_NAMES, fmtRange, openStatus, waLink } from './data';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
-
-/** Smooth-scroll engine, set once motion.ts has loaded (stays null with reduced motion). */
-let lenis: Lenis | null = null;
 
 /* ---------- Links (also hard-coded in the HTML; this keeps a single source of truth) ---------- */
 $$<HTMLAnchorElement>('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.waMsgAttr)));
@@ -15,8 +11,9 @@ $$<HTMLAnchorElement>('[data-ig]').forEach((a) => (a.href = BUSINESS.instagram))
 $$<HTMLAnchorElement>('[data-fb]').forEach((a) => (a.href = BUSINESS.facebook));
 $$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
-/* ---------- Open / closed status (Cabaceiras time) ---------- */
+/* ---------- Open / closed status (Cabaceiras time) drives the labels, the hours list, the week and the facade ---------- */
 const hoursList = $('[data-hours]');
+const where = $('[data-where]');
 let lastLabel = '';
 let lastDay = -1;
 function renderStatus() {
@@ -28,11 +25,14 @@ function renderStatus() {
       el.classList.toggle('is-closed', !st.open);
     });
     $$('[data-status-label]').forEach((el) => (el.textContent = st.label));
-    $$('[data-status-short]').forEach((el) => (el.textContent = st.short));
+    // the facade follows the real status: open = day, closed = night
+    where?.classList.toggle('night', !st.open);
+    $$('[data-sign]').forEach((el) => (el.textContent = st.open ? 'ABERTO' : 'FECHADO'));
   }
   if (st.day !== lastDay) {
     lastDay = st.day;
-    $$('[data-today-hours]').forEach((el) => (el.textContent = fmtRange(st.day)));
+    const week = $$('[data-week] span');
+    week.forEach((d, i) => d.classList.toggle('today', i === (st.day === 0 ? 6 : st.day - 1)));
   }
   if (hoursList && hoursList.dataset.day !== String(st.day)) {
     hoursList.dataset.day = String(st.day);
@@ -48,25 +48,26 @@ function renderStatus() {
 renderStatus();
 setInterval(renderStatus, 60_000);
 
-/* ---------- Mobile menu: full screen, scroll locked, focus trapped ---------- */
+/* ---------- Mobile menu: a sheet that drops from the top; scroll locked, focus trapped ---------- */
 const root = document.documentElement;
 const nav = $('[data-nav]');
 const menuBtn = $<HTMLButtonElement>('[data-menu-toggle]');
 const menu = $('[data-menu]');
+const scrim = $('[data-scrim]');
 if (nav && menuBtn && menu) {
   const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
+    if (open) root.style.setProperty('--drawer-top', `${Math.round(nav.getBoundingClientRect().bottom)}px`);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     root.classList.toggle('is-menu-open', open);
     menu.toggleAttribute('inert', !open);
-    if (open) lenis?.stop();
-    else lenis?.start();
   };
   menuBtn.addEventListener('click', () => setOpen(!isOpen()));
+  scrim?.addEventListener('click', () => setOpen(false));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  // the menu is only a thing below 1080px: close it if the window grows past that
-  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+  // the drawer only exists below 960px: close it if the window grows past that
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
     if (e.matches && isOpen()) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
@@ -113,10 +114,7 @@ if (tabList) {
       if (panel) panel.hidden = !on;
     });
     place(btn);
-    if (viaKeyboard) {
-      btn.focus();
-      btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    if (viaKeyboard) btn.focus();
   };
   buttons.forEach((b, i) => {
     b.addEventListener('click', () => select(b));
@@ -136,7 +134,7 @@ if (tabList) {
   document.fonts.ready.then(replace);
 }
 
-/* ---------- LED cross: 13x13 dot matrix (arms 5 dots wide), used in the hero and in the final CTA ---------- */
+/* ---------- LED crosses: 13x13 SVG fallback (hero, CTA) and the 7x7 sign on the facade ---------- */
 $$<SVGSVGElement>('[data-led]').forEach((svg) => {
   let dots = '';
   for (let y = 0; y < 13; y++) {
@@ -148,9 +146,20 @@ $$<SVGSVGElement>('[data-led]').forEach((svg) => {
   }
   svg.innerHTML = dots;
 });
+const facadeLed = $('[data-facade-led]');
+if (facadeLed) {
+  let dots = '';
+  for (let y = 0; y < 7; y++) {
+    for (let x = 0; x < 7; x++) {
+      const on = (x >= 2 && x <= 4) || (y >= 2 && y <= 4);
+      dots += `<circle class="led-dot${on ? ' on' : ''}" style="--d:${(Math.hypot(x - 3, y - 3) * 0.15).toFixed(2)}s" cx="${58 + x * 7 + 3.5}" cy="${172 + y * 7 + 3.5}" r="2.6"/>`;
+    }
+  }
+  facadeLed.innerHTML = dots;
+}
 {
-  // pause the blink while the sign is off screen or the tab is in the background
-  const boxes = $$('[data-led-box]');
+  // pause the blinking while a sign is off screen or the tab is in the background
+  const boxes = $$('.ledcard');
   const visible = new Set<Element>();
   const sync = () => boxes.forEach((b) => b.classList.toggle('is-off', document.hidden || !visible.has(b)));
   const io = new IntersectionObserver((entries) => {
@@ -204,8 +213,8 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
 
 /* ---------- Nav: highlight the section being read ---------- */
 {
-  const links = $$<HTMLAnchorElement>('.nav__links a');
-  const sections: (Element | null)[] = [...links.map((a) => document.getElementById(a.hash.slice(1))), $('#duvidas')];
+  const links = $$<HTMLAnchorElement>('.nav__links a, .drawer__list a');
+  const ids = ['servicos', 'farmacia-popular', 'a-loja', 'como-pedir', 'horario', 'duvidas'];
   let currentId: string | null = null;
   const apply = () => links.forEach((a) => a.classList.toggle('is-active', a.hash === `#${currentId}`));
   const io = new IntersectionObserver(
@@ -218,28 +227,133 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     },
     { rootMargin: '-40% 0px -55% 0px' },
   );
-  sections.forEach((s) => s && io.observe(s));
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
 }
 
-/* ---------- Steps (04): the outlined numbers fill in once on screen ---------- */
+/* ---------- One-shot triggers: the delivery bike and the facade drawing start when they enter the viewport ---------- */
 {
-  const steps = $$('[data-step]');
-  if (steps.length) {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }),
-      { rootMargin: '0px 0px -20% 0px' },
+  const roads = $$('[data-road]');
+  const scene = $('.scene', where ?? document);
+  if (scene && !reduced) scene.classList.add('draw-ready');
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add(e.target.matches('.scene') ? 'is-drawn' : 'is-in');
+        io.unobserve(e.target);
+      }),
+    { threshold: 0.35 },
+  );
+  roads.forEach((r) => io.observe(r));
+  if (scene) io.observe(scene);
+}
+
+/* ---------- A loja: filters, arrows and mouse drag over a native scroll-snap carousel ---------- */
+{
+  const gallery = $<HTMLElement>('[data-gallery]');
+  const track = $('[data-track]');
+  const prev = $<HTMLButtonElement>('[data-prev]');
+  const next = $<HTMLButtonElement>('[data-next]');
+  if (gallery && track && prev && next) {
+    const shots = $$<HTMLElement>('.shot', track);
+    const updateArrows = () => {
+      prev.disabled = gallery.scrollLeft <= 2;
+      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+    };
+    gallery.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+    const stepBy = () => (shots.find((s) => !s.hidden)?.offsetWidth ?? 320) + 16;
+    prev.addEventListener('click', () => gallery.scrollBy({ left: -stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => gallery.scrollBy({ left: stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
+
+    const timers = new Map<HTMLElement, number>();
+    const applyFilter = (f: string) => {
+      shots.forEach((s) => {
+        const cat = s.dataset.cat;
+        const show = f === 'all' || cat === f || cat === 'rate';
+        window.clearTimeout(timers.get(s));
+        if (show && s.hidden) {
+          s.hidden = false;
+          s.classList.add('is-out');
+          void s.offsetWidth;
+          s.classList.remove('is-out');
+        } else if (show) {
+          s.classList.remove('is-out');
+        } else if (!s.hidden) {
+          s.classList.add('is-out');
+          timers.set(
+            s,
+            window.setTimeout(
+              () => {
+                s.hidden = true;
+                updateArrows();
+              },
+              reduced ? 0 : 220,
+            ),
+          );
+        }
+      });
+      gallery.scrollTo({ left: 0 });
+      window.setTimeout(updateArrows, reduced ? 0 : 240);
+    };
+    const filters = $$<HTMLButtonElement>('[data-filter]');
+    filters.forEach((b) =>
+      b.addEventListener('click', () => {
+        filters.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        applyFilter(b.dataset.filter ?? 'all');
+      }),
     );
-    steps.forEach((s) => io.observe(s));
+
+    // mouse drag (touch and trackpads already scroll natively)
+    let startX = 0;
+    let startLeft = 0;
+    let dragging = false;
+    let moved = false;
+    gallery.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = gallery.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        gallery.classList.add('is-drag');
+      }
+      if (moved) gallery.scrollLeft = startLeft - dx;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      gallery.classList.remove('is-drag');
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    gallery.addEventListener(
+      'click',
+      (e) => {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true,
+    );
+    updateArrows();
   }
 }
 
 /* ---------- FAB: step aside where a big WhatsApp button is already on screen ---------- */
 const fab = $('.fab');
+const fpBadge = $<HTMLAnchorElement>('[data-fp-badge]');
 if (fab) {
   const onScreen = new Set<Element>();
   const io = new IntersectionObserver((entries) => {
@@ -248,13 +362,12 @@ if (fab) {
     fab.classList.toggle('is-away', away);
     toTop?.classList.toggle('is-low', away);
     // the Farmácia Popular badge also steps aside so it never covers a main button
-    $('[data-fp-badge]')?.classList.toggle('is-away', away);
+    fpBadge?.classList.toggle('is-away', away);
   });
-  $$('.hero__ctas, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
+  $$('.act--main, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
 }
 
-/* ---------- Floating Farmácia Popular badge: follows user across the site, docks at #farmacia-popular ---------- */
-const fpBadge = $<HTMLAnchorElement>('[data-fp-badge]');
+/* ---------- Floating Farmácia Popular badge: hidden over the hero, docks at #farmacia-popular ---------- */
 const fpSection = $('[data-fp-section]');
 const fpDock = $('[data-fp-dock]');
 if (fpBadge && fpSection) {
@@ -270,8 +383,6 @@ if (fpBadge && fpSection) {
   };
   new IntersectionObserver(([entry]) => setDocked(entry.isIntersecting), { rootMargin: '-15% 0px -15% 0px', threshold: 0 }).observe(fpSection);
 }
-
-/* ---------- Farmácia Popular badge stays hidden while the hero is on screen ---------- */
 {
   const hero = $('#inicio');
   if (hero && fpBadge) {
@@ -279,7 +390,7 @@ if (fpBadge && fpSection) {
   }
 }
 
-/* ---------- Anchors: Lenis scroll (when running) and accessible focus on the target ---------- */
+/* ---------- Anchors: native smooth scroll (CSS) plus accessible focus on the target ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
@@ -294,12 +405,6 @@ document.addEventListener('click', (e) => {
   }
   const target = document.getElementById(id);
   if (!target) return;
-  if (lenis) {
-    e.preventDefault();
-    history.pushState(null, '', href);
-    // Lenis honours the html scroll-padding-top, which already clears the sticky nav
-    lenis.scrollTo(target);
-  }
   const hadTabIndex = target.hasAttribute('tabindex');
   if (!hadTabIndex) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
@@ -308,19 +413,58 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------- Lazy enhancement: Lenis + GSAP choreography on first interaction ---------- */
+/* ---------- 3D LED sign: only with a real GPU, only after the first paint ---------- */
+const idle = (cb: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(cb, { timeout: 2500 }) : globalThis.setTimeout(cb, 400));
+
+/** Asks a Web Worker (OffscreenCanvas) whether WebGL is backed by a real GPU; software renderers count as "no GPU". */
+function detectGpu(): Promise<boolean> {
+  return new Promise((resolve) => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData || !('Worker' in window) || typeof OffscreenCanvas === 'undefined') return resolve(false);
+    let done = false;
+    const worker = new Worker(new URL('./scene/gpuProbe.worker.ts', import.meta.url), { type: 'module' });
+    const finish = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      worker.terminate();
+      resolve(ok);
+    };
+    const timer = window.setTimeout(() => finish(false), 2000);
+    worker.onmessage = (e) => finish(e.data === true);
+    worker.onerror = () => finish(false);
+    worker.postMessage(null);
+  });
+}
+
+const stage = $('[data-stage]');
+const canvas = $<HTMLCanvasElement>('[data-scene]');
+if (stage && canvas) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() =>
+      idle(async () => {
+        if (!(await detectGpu())) return; // keeps the SVG fallback
+        try {
+          const { mountLedSign } = await import('./scene/ledSign');
+          mountLedSign(canvas, reduced);
+          stage.classList.add('is-3d');
+        } catch (err) {
+          console.warn('WebGL indisponível', err);
+        }
+      }),
+    ),
+  );
+}
+
+/* ---------- Lazy enhancement: GSAP choreography on first interaction ---------- */
 let enhanced = false;
 const enhanceAC = new AbortController();
 const loadEnhancements = () => {
   if (enhanced) return;
   enhanced = true;
   enhanceAC.abort();
-  if (reduced) return;
   import('./motion')
-    .then(({ initMotion }) => {
-      lenis = initMotion();
-      if (menuBtn?.getAttribute('aria-expanded') === 'true') lenis?.stop();
-    })
+    .then(({ initMotion }) => initMotion())
     .catch(() => undefined);
 };
 for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'] as const) {

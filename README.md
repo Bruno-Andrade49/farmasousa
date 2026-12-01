@@ -7,12 +7,12 @@
 
 ### Site institucional da FarmaSousa, farmácia no Centro de Cabaceiras (PB)
 
-Landing page mobile first com direção visual editorial inspirada em bula de remédio, fotos reais da loja, rolagem suave, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
+Landing page mobile first com identidade de farmácia (menta, azul-marinho e verde), cruz de LED em 3D, fotos reais da loja, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
 
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-3.13-0AE448?logo=greensock&logoColor=black)
-![Lenis](https://img.shields.io/badge/Lenis-1.x-111111)
+![Three.js](https://img.shields.io/badge/Three.js-r170-000000?logo=threedotjs&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pronto%20para%20publicar-0B6B47)
 
 <img src="docs/screenshots/desktop-hero.webp" alt="Primeira tela do site da FarmaSousa no computador" width="100%" />
@@ -46,15 +46,18 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ## Destaques
 
-- **Direção visual "Bula":** papel, azul-marinho, verde de farmácia e rótulos em fonte monoespaçada, como numa bula de remédio. As seções são numeradas (01 a 06), a faixa "Composição" resume a loja logo na primeira tela e uma tarja verde em movimento fecha o hero. Uma **cruz de LED animada** lembra o letreiro das farmácias (no hero e no chamado final).
-- **Fotos reais da loja:** fachada, balcão, medicamentos, gôndolas, mamãe e bebê e fraldas, em WebP com `srcset` (560 e 900 px). A seção "Na loja" fixa na tela e a galeria corre na horizontal com a rolagem (no celular, rolagem lateral com encaixe).
-- **Badge flutuante Farmácia Popular:** o selo oficial **"Aqui tem Farmácia Popular"** acompanha a navegação no canto inferior esquerdo, recolhe ao chegar na seção Farmácia Popular e sai da frente dos botões principais.
-- **Aberto/fechado ao vivo:** o status curto no menu ("Aberto · fecha 20h"), o status completo e o horário do dia são calculados no fuso de Cabaceiras (`America/Fortaleza`), qualquer que seja o fuso de quem acessa. A tabela de horários destaca o dia atual.
-- **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, um botão flutuante que se esconde quando já existe um botão grande na tela e uma simulação de conversa mostrando como funciona o pedido.
-- **Farmácia Popular explicado:** tabela estilo bula com o que pode ser retirado e abas com os documentos necessários (medicamentos, fraldas, absorventes e procuração).
-- **Perguntas frequentes:** seis dúvidas respondidas na própria página e também no JSON-LD `FAQPage`, para o Google.
-- **Mobile first de verdade:** no celular, o título e o botão do WhatsApp aparecem sem rolar, o menu ocupa a tela inteira e todos os alvos de toque têm no mínimo 44 px.
-- **Dados legais e SEO:** o rodapé fecha como uma bula, com farmacêutica responsável e CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` e `FAQPage` (Schema.org).
+- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Bricolage Grotesque e Figtree. Faixa de utilidade no topo (status, entrega, telefone e endereço), menu em pílula e hero com atalhos para WhatsApp, Farmácia Popular, ligação e mapa.
+- **Cruz de LED em 3D:** um letreiro de farmácia modelado em código com Three.js (matriz 13x13 de LEDs, cápsulas e comprimidos flutuando, inclinação suave seguindo o ponteiro). Ele só é montado quando o aparelho tem GPU de verdade, detectada em um Web Worker; sem GPU, com WebGL indisponível ou com economia de dados, aparece no mesmo lugar uma cruz de LED em SVG, sem salto de layout.
+- **Serviços em bento:** atenção farmacêutica com conversa de exemplo, entrega gratuita com a moto indo até a casa, semana de funcionamento com o dia de hoje em destaque e cartões que abrem no hover.
+- **Farmácia Popular como blíster:** as indicações viram uma cartela de cápsulas brancas que "encaixam" ao entrar na tela, e as abas de documentos (medicamentos, fraldas, absorventes e procuração) usam um controle segmentado.
+- **Fotos reais da loja:** carrossel com filtros por categoria, botões de seta e arrastar com o mouse, em WebP com `srcset` (560 e 900 px).
+- **Fachada dia e noite:** a ilustração da loja se desenha ao entrar na tela e muda sozinha conforme o horário real: aberto é dia, com sol, e fechado é noite, com lua, estrelas e a vitrine acesa.
+- **Aberto/fechado ao vivo:** o status e o horário do dia são calculados no fuso de Cabaceiras (`America/Fortaleza`), qualquer que seja o fuso de quem acessa. A tabela de horários destaca o dia atual.
+- **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, botão flutuante que se esconde quando já existe um botão grande na tela e um celular de exemplo em que a conversa aparece com o indicador "digitando…".
+- **Badge flutuante Farmácia Popular:** o selo acompanha a navegação, fica escondido sobre o hero, recolhe na seção Farmácia Popular e sai da frente dos botões principais.
+- **Perguntas frequentes:** seis dúvidas na própria página e também no JSON-LD `FAQPage`, para o Google.
+- **Mobile first de verdade:** no celular, o título e o atalho do WhatsApp aparecem sem rolar, o menu é uma folha que desce do topo e todos os alvos de toque têm no mínimo 44 px.
+- **Dados legais e SEO:** o rodapé traz farmacêutica responsável com CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` e `FAQPage` (Schema.org).
 
 ## Capturas de tela
 
@@ -64,15 +67,15 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ### Computador
 
-| Indicações | Farmácia Popular |
+| Serviços | Farmácia Popular |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-indicacoes.webp" alt="Seção de indicações, com a foto do balcão" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular, com a tabela estilo bula" /> |
-| **Na loja** | **Como pedir** |
-| <img src="docs/screenshots/desktop-na-loja.webp" alt="Galeria horizontal com as fotos reais da loja e o cartão de avaliação" /> | <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com passos e conversa de exemplo no WhatsApp" /> |
+| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços em bento" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular, com as indicações em cartela" /> |
+| **A loja** | **Como pedir** |
+| <img src="docs/screenshots/desktop-a-loja.webp" alt="Carrossel com as fotos reais da loja e filtros" /> | <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com passos e celular de exemplo" /> |
 
-**Onde e quando**
+**Horário e endereço**
 
-<img src="docs/screenshots/desktop-onde-e-quando.webp" alt="Seção com a fachada da loja, o endereço e o horário de funcionamento" width="100%" />
+<img src="docs/screenshots/desktop-horario.webp" alt="Fachada da loja ilustrada, de dia, com o horário de funcionamento" width="100%" />
 
 <details>
 <summary>Ver o chamado final e o rodapé</summary>
@@ -81,26 +84,28 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 </details>
 
+> **Nota sobre as imagens:** as capturas são feitas com Chrome headless. O hero mostra a cruz de LED em 3D quando a máquina tem GPU; em ambientes sem GPU (renderização por software, como alguns servidores de CI) o site mostra no lugar a versão em SVG, que é o comportamento esperado.
+
 ## Tecnologias
 
 | Área | Ferramenta | Uso no projeto |
 | --- | --- | --- |
 | Build | [Vite 6](https://vitejs.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Desenvolvimento, build estático e checagem de tipos |
-| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (pin da galeria, parallax, revelações) e SplitText nos títulos, carregados sob demanda |
-| Rolagem | [Lenis](https://lenis.darkroom.engineering/) | Rolagem suave, integrada ao ScrollTrigger e ligada só quando há movimento permitido |
-| Tipografia | [Fontsource](https://fontsource.org/) | Bricolage Grotesque (títulos), Geist (texto) e Geist Mono (rótulos), servidas pelo próprio site |
+| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (revelações em lote, conectores dos passos, conversa de exemplo), carregado sob demanda |
+| 3D | [Three.js](https://threejs.org/) | Letreiro de LED procedural, cápsulas e comprimidos flutuando (carregado sob demanda) |
+| Tipografia | [Fontsource](https://fontsource.org/) | Bricolage Grotesque (títulos) e Figtree (texto), servidas pelo próprio site |
 | Logos | [opentype.js](https://opentype.js.org/) | Script que converte as letras reais do logo em vetores SVG |
 
 Não há framework de interface: o site é HTML semântico, CSS puro e TypeScript.
 
 ## Desempenho e acessibilidade
 
-- **Carregamento sob demanda:** o GSAP e o Lenis (cerca de 56 kB comprimidos) só são baixados na primeira interação. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
+- **Carregamento sob demanda:** o GSAP (cerca de 46 kB comprimidos) só é baixado na primeira interação e o Three.js só depois da primeira pintura e da checagem de GPU. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
 - **Imagens:** WebP em duas larguras com `srcset`/`sizes`, `width` e `height` reais (sem salto de layout), `loading="lazy"` em tudo, exceto a fachada do hero.
-- **Economia de processamento:** a cruz de LED pausa quando sai da tela ou quando a aba fica em segundo plano. Só `transform`, `opacity` e `clip-path` são animados.
-- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Bricolage e Geist têm `preload`.
-- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, não há tarja em movimento, pin, parallax, divisão de títulos nem rolagem suave; a cruz de LED fica acesa e parada e todo o conteúdo já aparece.
-- **Acessibilidade:** contraste WCAG AA nos textos, foco visível em todos os controles, abas no padrão WAI-ARIA com navegação por setas, menu em tela cheia com foco preso e fechamento por Esc, link "Pular para o conteúdo", status com `aria-live` e elementos decorativos ocultos dos leitores de tela.
+- **Economia de processamento:** a cena 3D e as cruzes de LED pausam quando saem da tela ou quando a aba fica em segundo plano; a resolução da cena é limitada (1,5x no celular, 2x no resto). Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados.
+- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Bricolage e Figtree têm `preload`.
+- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, ficam só fades curtos de opacidade; a cena 3D renderiza um único quadro parado, a fachada aparece pronta e todo o conteúdo já está visível.
+- **Acessibilidade:** contraste WCAG AA nos textos, foco visível em todos os controles, abas no padrão WAI-ARIA com navegação por setas, menu em folha com foco preso e fechamento por Esc, link "Pular para o conteúdo", status com `aria-live` e elementos decorativos ocultos dos leitores de tela.
 
 ## Estrutura do projeto
 
@@ -111,8 +116,9 @@ farmasousa-site/
 ├── vercel.json                 # Build, cache e cabeçalhos para a Vercel
 ├── .github/workflows/deploy.yml # Publicação automática no GitHub Pages
 ├── src/
-│   ├── main.ts                 # Núcleo leve: status, menu, abas, LED, nav ativa, badge Farmácia Popular, scroll
-│   ├── motion.ts               # Lenis + GSAP (pin da galeria, parallax, revelações), carregado sob demanda
+│   ├── main.ts                 # Núcleo leve: status, menu, abas, carrossel, LED, nav ativa, badge Farmácia Popular, 3D
+│   ├── motion.ts               # GSAP (revelações, conectores dos passos, conversa), carregado sob demanda
+│   ├── scene/                  # Cena 3D do letreiro de LED (ledSign.ts) e detecção de GPU em Web Worker
 │   ├── style.css               # Estilos (tokens, componentes e responsivo)
 │   └── data.ts                 # Telefone, links e horários (fonte única)
 ├── public/
@@ -121,7 +127,7 @@ farmasousa-site/
 │   ├── favicon.svg
 │   └── og.jpg                  # Imagem de compartilhamento (WhatsApp e redes sociais)
 ├── scripts/build-logo.mjs      # Gera os logos SVG a partir das fontes reais
-├── img2threejs/                # Registro histórico da modelagem do logo 3D (não usado no site)
+├── img2threejs/                # Registro do processo de modelagem do logo 3D
 └── docs/screenshots/           # Imagens deste README
 ```
 
