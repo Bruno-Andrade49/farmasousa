@@ -107,6 +107,7 @@ if (tabList) {
   // equal-width tabs keep the indicator size fixed, so only its transform ever animates
   const measure = () => {
     buttons.forEach((b) => (b.style.minWidth = ''));
+    if (!window.matchMedia('(min-width: 768px)').matches) return; // phones: 2x2 grid, columns size the tabs
     const w = Math.max(...buttons.map((b) => b.offsetWidth));
     buttons.forEach((b) => (b.style.minWidth = `${w}px`));
   };

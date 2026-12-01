@@ -1090,7 +1090,6 @@ h2.is-split.is-in .w > span {
   flex-direction: column;
   padding: 20px;
   overflow: hidden;
-  min-height: 220px;
   transform-origin: 50% 0;
   box-shadow:
     0 -10px 28px -14px rgba(10, 42, 94, 0.28),
@@ -1490,14 +1489,13 @@ h2.is-split.is-in .w > span {
 }
 .pill strong {
   display: block;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
   font: 650 14px/1.15 var(--display);
   letter-spacing: -0.03em;
   color: var(--navy);
 }
 .pill span {
-  overflow-wrap: anywhere;
+  hyphens: manual;
   font-size: 13.5px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1545,14 +1543,12 @@ h2.is-split.is-in .w > span {
 /* segmented control: a single row that scrolls sideways when it does not fit */
 .docs__tabs {
   position: relative;
-  display: flex;
-  width: max-content;
-  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   margin-top: 18px;
   padding: 5px;
-  overflow-x: auto;
-  border-radius: 999px;
+  border-radius: 28px;
   background: rgba(255, 255, 255, 0.09);
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -1563,16 +1559,32 @@ h2.is-split.is-in .w > span {
 .docs__tabs [role='tab'] {
   position: relative;
   z-index: 1;
-  flex: none;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 8px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #fff;
-  font: 700 15px var(--body);
+  font: 700 14.5px var(--body);
   cursor: pointer;
   transition: color 0.2s var(--ease);
+}
+/* phones: the active tab paints its own white pill (opacity fade); the sliding indicator takes over from 768px */
+.docs__tabs [role='tab']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.docs__tabs [role='tab'][aria-selected='true']::before {
+  opacity: 1;
+}
+.docs__ind {
+  display: none;
 }
 .docs__tabs [role='tab'][aria-selected='true'] {
   color: var(--navy);
@@ -1675,10 +1687,23 @@ h2.is-split.is-in .w > span {
     font-size: clamp(28px, 3vw, 36px);
   }
   .docs__tabs {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
     margin-top: 22px;
+    overflow-x: auto;
+    border-radius: 999px;
   }
   .docs__tabs [role='tab'] {
+    flex: none;
     padding: 0 20px;
+    font-size: 15px;
+  }
+  .docs__tabs [role='tab']::before {
+    display: none;
+  }
+  .docs__ind {
+    display: block;
   }
   .docs__panels {
     margin-top: 22px;
@@ -2486,7 +2511,6 @@ h2.is-split.is-in .w > span {
   color: var(--text-2);
 }
 .hours__list li.is-today {
-  background: var(--mint);
   font-weight: 750;
 }
 .hours__list li.is-today b::before {
@@ -2571,6 +2595,9 @@ h2.is-split.is-in .w > span {
   .hours__list li {
     padding: 9px 12px;
     font-size: inherit;
+  }
+  .hours__list li.is-today {
+    background: var(--mint);
   }
   .hours__list li.is-today b::before {
     display: none;
