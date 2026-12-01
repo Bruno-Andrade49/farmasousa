@@ -7,13 +7,12 @@
 
 ### Site institucional da FarmaSousa, farmácia no Centro de Cabaceiras (PB)
 
-Landing page mobile first com logo 3D em tempo real, animações de scroll, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
+Landing page mobile first com identidade de farmácia (menta, azul-marinho e verde), hero com o logo FS+ montado por cápsulas em 3D, fotos reais da loja, status de aberto/fechado ao vivo e pedidos pelo WhatsApp.
 
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-r170-000000?logo=threedotjs&logoColor=white)
 ![GSAP](https://img.shields.io/badge/GSAP-3.13-0AE448?logo=greensock&logoColor=black)
-![Lottie](https://img.shields.io/badge/Lottie-web-00DDB3)
+![Three.js](https://img.shields.io/badge/Three.js-r170-000000?logo=threedotjs&logoColor=white)
 ![Status](https://img.shields.io/badge/status-pronto%20para%20publicar-0B6B47)
 
 <img src="docs/screenshots/desktop-hero.webp" alt="Primeira tela do site da FarmaSousa no computador" width="100%" />
@@ -47,29 +46,37 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ## Destaques
 
-- **Hero com logo 3D:** o logo FS+ é modelado em código com Three.js, carregado sob demanda após a pintura inicial e reage ao mouse e à rolagem. Atrás dele, uma **cruz de LED animada** lembra o letreiro das farmácias.
-- **Badge flutuante Farmácia Popular:** o selo oficial **"Aqui tem Farmácia Popular"** acompanha a navegação no canto inferior esquerdo em formato circular, recolhe ao chegar na seção Farmácia Popular e volta a acompanhar quando o usuário sai dela.
+- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Fraunces (títulos, serifa suave) e Figtree (texto e rótulos). Faixa de utilidade no topo (status, entrega, telefone e endereço) e menu em pílula que fica escura enquanto o hero está na tela.
+- **Hero com o logo de cápsulas, centralizado:** o logo FS+ é remontado em 3D por cerca de mil cápsulas e comprimidos (Three.js, malha instanciada, tudo gerado em código). Ele fica centrado na metade de cima do quadro, sem encostar nas laterais nem no menu (no celular ocupa no máximo 86% da largura; no computador, cerca de 42% da altura), e o texto fica centrado embaixo: título, frase curta, botão do WhatsApp e o link para ligar. Cada cápsula cai com uma mola até o seu lugar, o cursor as afasta (só com mouse), o "+" é desenhado por uma fileira de LEDs que acende em onda, e ao rolar o logo se desfaz enquanto o texto sobe e some. Os 4 atalhos (WhatsApp, Farmácia Popular, ligar e como chegar) ficam numa faixa que sobe sobre a borda do hero: grade 2x2 no celular e 4 colunas no computador.
+- **3D só com GPU de verdade:** a cena só monta depois da primeira pintura e quando um Web Worker (OffscreenCanvas) confirma que o WebGL não é renderização por software. Sem GPU, com economia de dados ou com movimento reduzido, fica no lugar uma imagem do logo já formado (`public/hero/pill-logo.webp`, renderizada com GPU), na mesma posição e escala, sem salto de layout.
+- **Serviços:** no computador, um bento com atenção farmacêutica e conversa de exemplo, entrega gratuita com a moto indo até a casa, semana de funcionamento com o dia de hoje em destaque e cartões que abrem no hover. No celular e no tablet, os quatro cartões viram uma pilha: cada um gruda no topo e o próximo sobe e cobre o anterior, que encolhe e escurece um pouco. "Também no balcão" vira uma fileira rolável de lado.
+- **Farmácia Popular como blíster:** as indicações viram uma cartela de cápsulas brancas que "encaixam" ao entrar na tela. No celular a cartela tem 2 colunas compactas; tocar numa pílula faz ela "saltar" e abre os exemplos completos (botão com `aria-expanded`; o texto completo fica sempre no HTML para leitores de tela). As abas de documentos (medicamentos, fraldas, absorventes e procuração) usam um controle segmentado que rola de lado quando não cabe.
+- **Fotos reais da loja:** carrossel com filtros por categoria (uma linha rolável no celular), botões de seta (só a partir de 768 px), arrastar com o mouse ou o dedo e uma leve paralaxe da foto dentro de cada cartão, em WebP com `srcset` (560 e 900 px).
+- **Fachada dia e noite:** a ilustração da loja se desenha ao entrar na tela e muda sozinha conforme o horário real: aberto é dia, com sol, e fechado é noite, com lua, estrelas e a vitrine acesa.
 - **Aberto/fechado ao vivo:** o status e o horário do dia são calculados no fuso de Cabaceiras (`America/Fortaleza`), qualquer que seja o fuso de quem acessa. A tabela de horários destaca o dia atual.
-- **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, um botão flutuante que se esconde quando já existe um botão grande na tela e uma simulação de conversa mostrando como funciona o pedido.
-- **Farmácia Popular explicado:** lista do que pode ser retirado e abas com os documentos necessários (medicamentos, fraldas, absorventes e procuração).
-- **Fachada ilustrada:** uma ilustração em SVG da loja se desenha durante a rolagem, e a placa da porta mostra "ABERTO" ou "FECHADO" conforme o horário real.
-- **Mobile first de verdade:** no celular, o título e os botões principais aparecem sem rolar. Todos os alvos de toque têm no mínimo 44 px, e o layout respeita a área segura dos iPhones.
-- **Detalhes de acabamento:** carregamento imediato sem tela de bloqueio, barra de progresso da rolagem, rolagem suave até as seções, cabeçalho fixo e botão de voltar ao topo com anel de progresso.
-- **Dados legais e SEO:** o rodapé traz responsável técnico com CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` (Schema.org) para o Google.
+- **Pedido pelo WhatsApp em um toque:** botões com mensagem pronta, botão flutuante que se esconde quando já existe um botão grande na tela (no celular ficam só ele e o selo Farmácia Popular) e, em "Como pedir", um celular de exemplo. No computador é um "scrollytelling": o celular fica fixo enquanto os 3 passos rolam ao lado, o passo no meio da tela fica em destaque e a conversa avança junto (com o "digitando…"), e rolar de volta rebobina; no celular os passos ficam em cima e a conversa toca uma vez ao entrar na tela.
+- **Badge flutuante Farmácia Popular:** o selo acompanha a navegação, fica escondido sobre o hero, recolhe na seção Farmácia Popular e sai da frente dos botões principais. No celular ele é um disco de 52 px alinhado ao botão do WhatsApp; o botão "voltar ao topo" só aparece a partir de 768 px.
+- **Perguntas frequentes:** seis dúvidas na própria página e também no JSON-LD `FAQPage`, para o Google. No celular é um acordeão acessível (`details`/`summary`, primeiro item aberto, ícone "+" que gira ao abrir); a partir de 1080 px é uma grade de 2 colunas já aberta.
+- **Mobile first de verdade:** o CSS parte de 375 px e cresce em 768 e 1080 px. No celular, o logo, o título e o botão do WhatsApp aparecem inteiros sem rolar, os títulos de seção entram palavra por palavra (como o do hero), o horário mostra "Hoje" em destaque sob a fachada que sangra até as bordas, o menu é uma folha que desce do topo e todos os alvos de toque têm no mínimo 44 px.
+- **Dados legais e SEO:** o rodapé traz farmacêutica responsável com CRF, razão social, CNPJ e CNES, e o site tem dados estruturados `Pharmacy` e `FAQPage` (Schema.org).
 
 ## Capturas de tela
 
 ### Celular
 
-<img src="docs/screenshots/mobile-showcase.webp" alt="Quatro telas do site no celular: início, Farmácia Popular, como pedir e horários" width="100%" />
+<img src="docs/screenshots/mobile-showcase.webp" alt="Quatro telas do site no celular: início, pilha de serviços, Farmácia Popular e horários" width="100%" />
 
 ### Computador
 
 | Serviços | Farmácia Popular |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular" /> |
-| **Como pedir** | **Horário e endereço** |
-| <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com conversa de exemplo no WhatsApp" /> | <img src="docs/screenshots/desktop-visite.webp" alt="Seção com a fachada ilustrada e o horário de funcionamento" /> |
+| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços em bento" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular, com as indicações em cartela" /> |
+| **A loja** | **Como pedir** |
+| <img src="docs/screenshots/desktop-a-loja.webp" alt="Carrossel com as fotos reais da loja e filtros" /> | <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com passos e celular de exemplo" /> |
+
+**Horário e endereço**
+
+<img src="docs/screenshots/desktop-horario.webp" alt="Fachada da loja ilustrada, de dia, com o horário de funcionamento" width="100%" />
 
 <details>
 <summary>Ver o chamado final e o rodapé</summary>
@@ -78,46 +85,46 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 </details>
 
+> **Nota sobre as imagens:** as capturas são feitas com Chrome headless. O hero mostra o logo de cápsulas em 3D quando a máquina tem GPU; em ambientes sem GPU (renderização por software, como alguns servidores de CI) o site mostra no lugar a imagem do logo já formado, que é o comportamento esperado.
+
 ## Tecnologias
 
 | Área | Ferramenta | Uso no projeto |
 | --- | --- | --- |
 | Build | [Vite 6](https://vitejs.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Desenvolvimento, build estático e checagem de tipos |
-| 3D | [Three.js](https://threejs.org/) | Logo FS+ procedural, cápsulas e comprimidos em órbita |
-| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger, SplitText e DrawSVG (carregados sob demanda) |
-| Ícones animados | [lottie-web](https://github.com/airbnb/lottie-web) | Check, relógio e pin, com as animações escritas em código |
-| Tipografia | [Fontsource](https://fontsource.org/) | Bricolage Grotesque (títulos) e Inter (texto), servidas pelo próprio site |
-| Logos | [opentype.js](https://opentype.js.org/) | Converte as letras reais do logo em vetores SVG |
+| Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (efeito de scroll do hero, revelações em lote, conectores dos passos, conversa de exemplo), carregado sob demanda |
+| 3D | [Three.js](https://threejs.org/) | Logo FS+ montado por cápsulas instanciadas, com molas, repulsão do cursor e LEDs no "+" (carregado sob demanda) |
+| Tipografia | [Fontsource](https://fontsource.org/) | Fraunces (títulos) e Figtree (texto e rótulos), servidas pelo próprio site |
+| Logos | [opentype.js](https://opentype.js.org/) | Script que converte as letras reais do logo em vetores SVG |
 
 Não há framework de interface: o site é HTML semântico, CSS puro e TypeScript.
 
 ## Desempenho e acessibilidade
 
-- **Carregamento sob demanda:** a cena 3D e o player Lottie são baixados à parte, só quando são usados. Se o navegador não tiver WebGL, aparece o logo em SVG no lugar.
-- **Economia de processamento:** a cena 3D e a cruz de LED pausam quando saem da tela ou quando a aba fica em segundo plano.
-- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`. O CSS bloqueia a renderização de propósito, para a página não aparecer sem estilo por um instante.
-- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, o site tira os deslocamentos, a rolagem passa a ser instantânea e a cruz de LED fica acesa e parada.
-- **Acessibilidade:** contraste WCAG AA nos textos e 3:1 nos contornos de foco, inclusive sobre fundos escuros. Abas seguem o padrão WAI-ARIA com navegação por setas, há link "Pular para o conteúdo", o status usa `aria-live` e os elementos decorativos ficam ocultos dos leitores de tela.
+- **Carregamento sob demanda:** o GSAP (cerca de 46 kB comprimidos) só é baixado na primeira interação e o Three.js (cerca de 126 kB comprimidos) só depois da primeira pintura e da checagem de GPU. O H1 e o botão do WhatsApp do hero entram só com CSS. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
+- **Imagens:** WebP em duas larguras com `srcset`/`sizes`, `width` e `height` reais (sem salto de layout), `loading="lazy"` em tudo, exceto a fachada do hero.
+- **Economia de processamento:** a cena 3D e as cruzes de LED pausam quando saem da tela ou quando a aba fica em segundo plano; a resolução da cena é limitada (1,5x no celular, 2x no resto), a quantidade de cápsulas cai no celular e o laço de animação não aloca objetos. Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados (a única exceção é a abertura do acordeão, que anima `grid-template-rows`).
+- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Fraunces e Figtree têm `preload`.
+- **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, ficam só fades curtos de opacidade; o hero mostra só a imagem do logo formado (sem cena 3D nem efeito de scroll), os títulos não se animam, a pilha de serviços não encolhe os cartões, a fachada aparece pronta e todo o conteúdo já está visível.
+- **Acessibilidade:** contraste WCAG AA nos textos, foco visível em todos os controles, abas no padrão WAI-ARIA com navegação por setas, menu em folha com foco preso e fechamento por Esc, link "Pular para o conteúdo", status com `aria-live` e elementos decorativos ocultos dos leitores de tela.
 
 ## Estrutura do projeto
 
 ```text
 farmasousa-site/
-├── index.html                  # Página única: conteúdo, SEO e JSON-LD
+├── index.html                  # Página única: conteúdo, SEO e JSON-LD (Pharmacy e FAQPage)
 ├── 404.html                    # Página "não encontrada" (autossuficiente)
 ├── vercel.json                 # Build, cache e cabeçalhos para a Vercel
 ├── .github/workflows/deploy.yml # Publicação automática no GitHub Pages
 ├── src/
-│   ├── main.ts                 # Núcleo leve: status, abas, menu, badge Farmácia Popular, scroll
-│   ├── motion.ts               # Animações de rolagem (GSAP, carregado sob demanda)
-│   ├── style.css               # Estilos (paleta, componentes e responsivo)
-│   ├── data.ts                 # Telefone, links e horários (fonte única)
-│   ├── scene/
-│   │   ├── heroScene.ts        # Cena Three.js da hero (luz, órbita, pausa fora da tela)
-│   │   └── createFsLogoModel.ts  # Modelo 3D do logo FS+ e dos comprimidos
-│   ├── lottie/animations.ts    # Animações Lottie geradas em código
-│   └── brand/paths.ts          # Contornos vetoriais do logo (gerado por script)
+│   ├── main.ts                 # Núcleo leve: status, menu, abas, pílulas, títulos, acordeão, passos, carrossel, LED, nav ativa, badge Farmácia Popular, 3D
+│   ├── motion.ts               # GSAP (revelações, pilha de serviços, conectores dos passos, conversa), carregado sob demanda
+│   ├── scene/                  # Logo de cápsulas em 3D (pillLogo.ts) e detecção de GPU em Web Worker
+│   ├── style.css               # Estilos mobile first (tokens, componentes e breakpoints 768 e 1080 px)
+│   └── data.ts                 # Telefone, links e horários (fonte única)
 ├── public/
+│   ├── photos/                 # Fotos reais da loja (WebP, 560 e 900 px)
+│   ├── hero/                   # Imagem do logo de cápsulas (pôster do hero, 800 e 1600 px)
 │   ├── brand/                  # Logos SVG, crédito BarrosSoftware, selo Farmácia Popular
 │   ├── favicon.svg
 │   └── og.jpg                  # Imagem de compartilhamento (WhatsApp e redes sociais)
@@ -137,18 +144,26 @@ npm run build     # checa os tipos e gera o site estático em dist/
 npm run preview   # abre o build de produção em http://localhost:4173
 ```
 
-Se mudar o logo, gere os vetores de novo com `node scripts/build-logo.mjs`.
+Se mudar o logo de cápsulas do hero, gere o pôster de novo (precisa de uma máquina com GPU de verdade):
+
+```bash
+npm i --no-save puppeteer-core
+CHROME_PATH="caminho/do/chrome" node scripts/render-hero-poster.mjs
+```
+
+Se mudar o logo, gere os vetores de novo com `node scripts/build-logo.mjs` (o script usa as fontes Poppins e Space Grotesk, mantidas como dependências de desenvolvimento).
 
 ## Como atualizar as informações
 
 | O que mudar | Onde |
 | --- | --- |
 | Telefone/WhatsApp, links e horários usados no status e na tabela | `src/data.ts` |
-| Textos das seções, horário do rodapé e dados legais | `index.html` |
-| Horários e telefones lidos pelo Google (JSON-LD) | bloco `application/ld+json` no `<head>` do `index.html` |
+| Textos das seções, perguntas frequentes, horário do rodapé e dados legais | `index.html` |
+| Horários, telefones e perguntas lidos pelo Google (JSON-LD) | bloco `application/ld+json` no `<head>` do `index.html` |
+| Fotos da loja | arquivos em `public/photos/` (mantenha as duas larguras, `-560` e `-900`) e as tags `<img>` no `index.html` |
 | Cores e fontes | variáveis em `:root`, no início de `src/style.css` |
 
-> Ao mudar um horário, atualize os três lugares: `src/data.ts`, o rodapé e o JSON-LD.
+> Ao mudar um horário, atualize os quatro lugares: `src/data.ts`, o rodapé, a pergunta "Abre no domingo?" nas perguntas frequentes (e no JSON-LD `FAQPage`) e o JSON-LD `Pharmacy`.
 >
 > Ao mudar um telefone, além de `src/data.ts`, troque no `index.html` o número exibido, os links `tel:` e o JSON-LD. O `data.ts` só atualiza sozinho os links de WhatsApp, mapa, Instagram e Facebook.
 
@@ -176,7 +191,7 @@ O arquivo `vercel.json` já define o build, a pasta `dist/`, o cache longo dos a
 
 - Título, descrição, `robots` e link canônico.
 - Open Graph e Twitter Card com imagem 1200×630 (`public/og.jpg`).
-- JSON-LD com `WebSite`, `WebPage` e `Pharmacy` (endereço, telefones, horários, CNPJ, formas de pagamento e redes sociais).
+- JSON-LD com `WebSite`, `WebPage`, `Pharmacy` e `FAQPage` (endereço, telefones, horários, CNPJ, formas de pagamento e redes sociais).
 - `sitemap.xml` e `robots.txt` gerados no build.
 - Ícones (SVG, PNG 192/512, *maskable* e Apple), `site.webmanifest` e página `404.html`.
 
