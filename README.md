@@ -64,11 +64,15 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ### Computador
 
-| Serviços | Farmácia Popular |
+| Indicações | Farmácia Popular |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular" /> |
-| **Como pedir** | **Horário e endereço** |
-| <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com conversa de exemplo no WhatsApp" /> | <img src="docs/screenshots/desktop-visite.webp" alt="Seção com a fachada e o horário de funcionamento" /> |
+| <img src="docs/screenshots/desktop-indicacoes.webp" alt="Seção de indicações, com a foto do balcão" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Seção Farmácia Popular, com a tabela estilo bula" /> |
+| **Na loja** | **Como pedir** |
+| <img src="docs/screenshots/desktop-na-loja.webp" alt="Galeria horizontal com as fotos reais da loja e o cartão de avaliação" /> | <img src="docs/screenshots/desktop-como-pedir.webp" alt="Seção como pedir, com passos e conversa de exemplo no WhatsApp" /> |
+
+**Onde e quando**
+
+<img src="docs/screenshots/desktop-onde-e-quando.webp" alt="Seção com a fachada da loja, o endereço e o horário de funcionamento" width="100%" />
 
 <details>
 <summary>Ver o chamado final e o rodapé</summary>

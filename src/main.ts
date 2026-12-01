@@ -271,6 +271,14 @@ if (fpBadge && fpSection) {
   new IntersectionObserver(([entry]) => setDocked(entry.isIntersecting), { rootMargin: '-15% 0px -15% 0px', threshold: 0 }).observe(fpSection);
 }
 
+/* ---------- Farmácia Popular badge stays hidden while the hero is on screen ---------- */
+{
+  const hero = $('#inicio');
+  if (hero && fpBadge) {
+    new IntersectionObserver(([entry]) => fpBadge.classList.toggle('is-hero', entry.isIntersecting)).observe(hero);
+  }
+}
+
 /* ---------- Anchors: Lenis scroll (when running) and accessible focus on the target ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

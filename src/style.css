@@ -1804,7 +1804,8 @@ h2 .g {
   transform: scale(0.94);
 }
 .fp-badge.is-docked,
-.fp-badge.is-away {
+.fp-badge.is-away,
+.fp-badge.is-hero {
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px) scale(0.76);
@@ -1980,6 +1981,18 @@ h2 .g {
   .to-top:hover {
     color: var(--green-ink);
   }
+}
+
+/* open mobile menu: the floating controls step out of the way */
+html.is-menu-open .fab,
+html.is-menu-open .to-top,
+html.is-menu-open .fp-badge {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s !important;
 }
 
 /* ---------- Responsive ---------- */
