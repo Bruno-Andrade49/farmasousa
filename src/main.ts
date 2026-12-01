@@ -17,6 +17,7 @@ $$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYea
 
 /* ---------- Open / closed status (Cabaceiras time) drives the labels, the hours list, the week and the facade ---------- */
 const hoursList = $('[data-hours]');
+const hoursToday = $('[data-hours-today]');
 const where = $('[data-where]');
 let lastLabel = '';
 let lastDay = -1;
@@ -47,6 +48,7 @@ function renderStatus() {
           `<li class="${d === st.day ? 'is-today' : ''}"${d === st.day ? ' aria-current="date"' : ''}><b>${DAY_NAMES[d]}</b><span>${fmtRange(d)}</span></li>`,
       )
       .join('');
+    if (hoursToday) hoursToday.innerHTML = `<small>Hoje</small><b>${DAY_NAMES[st.day]}</b><span>${fmtRange(st.day)}</span>`;
   }
 }
 renderStatus();
@@ -124,6 +126,9 @@ if (tabList) {
       if (panel) panel.hidden = !on;
     });
     place(btn);
+    if (tabList.scrollWidth > tabList.clientWidth) {
+      tabList.scrollTo({ left: btn.offsetLeft - (tabList.clientWidth - btn.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    }
     if (viaKeyboard) btn.focus();
   };
   buttons.forEach((b, i) => {
@@ -145,6 +150,156 @@ if (tabList) {
   };
   new ResizeObserver(replace).observe(tabList);
   document.fonts.ready.then(replace);
+}
+
+/* ---------- Farmácia Popular pills: on phones a tap hops the pill and opens its full examples ---------- */
+{
+  const cells = $$('[data-pill]');
+  const setCell = (cell: HTMLElement, open: boolean) => {
+    cell.classList.toggle('is-open', open);
+    $('.pill__tap', cell)?.setAttribute('aria-expanded', String(open));
+  };
+  cells.forEach((cell) => {
+    const tap = $<HTMLButtonElement>('.pill__tap', cell);
+    const pill = $('.pill', cell);
+    if (!tap || !pill) return;
+    tap.addEventListener('click', () => {
+      const open = tap.getAttribute('aria-expanded') !== 'true';
+      cells.forEach((c) => c !== cell && setCell(c, false));
+      setCell(cell, open);
+      if (!reduced) {
+        pill.classList.remove('is-hop');
+        void pill.offsetWidth;
+        pill.classList.add('is-hop');
+      }
+    });
+    pill.addEventListener('animationend', () => pill.classList.remove('is-hop'));
+  });
+}
+
+/* ---------- Section headings: words rise out of a mask, like the hero H1 (once, when they enter the screen) ---------- */
+if (!reduced) {
+  const heads = $$('[data-split]');
+  let n = 0;
+  const walk = (node: Node) => {
+    for (const ch of [...node.childNodes]) {
+      if (ch.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        for (const part of (ch.textContent ?? '').split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            frag.append(' ');
+            continue;
+          }
+          const w = document.createElement('span');
+          w.className = 'w';
+          w.setAttribute('aria-hidden', 'true');
+          const inner = document.createElement('span');
+          inner.style.setProperty('--i', String(n++));
+          inner.textContent = part;
+          w.append(inner);
+          frag.append(w);
+        }
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === Node.ELEMENT_NODE) walk(ch);
+    }
+  };
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }),
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  heads.forEach((h) => {
+    h.setAttribute('aria-label', (h.textContent ?? '').replace(/\s+/g, ' ').trim());
+    n = 0;
+    walk(h);
+    h.classList.add('is-split');
+    io.observe(h);
+  });
+}
+
+/* ---------- Dúvidas: accordion below 1080px (animated rows 0fr -> 1fr), plain open grid above ---------- */
+{
+  const faq = $('[data-faq]');
+  if (faq) {
+    const items = $$<HTMLDetailsElement>('details.qa', faq);
+    const wide = window.matchMedia('(min-width: 1080px)');
+    const timers = new WeakMap<HTMLDetailsElement, number>();
+    const openItem = (d: HTMLDetailsElement) => {
+      window.clearTimeout(timers.get(d));
+      d.open = true;
+      void d.offsetHeight;
+      if (reduced) d.classList.add('is-open');
+      else requestAnimationFrame(() => d.classList.add('is-open'));
+    };
+    const closeItem = (d: HTMLDetailsElement) => {
+      d.classList.remove('is-open');
+      timers.set(
+        d,
+        window.setTimeout(() => (d.open = false), reduced ? 0 : 300),
+      );
+    };
+    const apply = () => {
+      faq.classList.toggle('is-acc', !wide.matches);
+      items.forEach((d, i) => {
+        window.clearTimeout(timers.get(d));
+        const sum = $<HTMLElement>('summary', d);
+        if (sum) sum.tabIndex = wide.matches ? -1 : 0;
+        const on = wide.matches || i === 0;
+        d.open = on;
+        d.classList.toggle('is-open', on);
+      });
+    };
+    items.forEach((d) =>
+      $('summary', d)?.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (wide.matches) return;
+        if (d.classList.contains('is-open')) closeItem(d);
+        else openItem(d);
+      }),
+    );
+    apply();
+    wide.addEventListener('change', apply);
+  }
+}
+
+/* ---------- Como pedir: from 1080px the scrolled step drives the phone (state, so scrolling back rewinds) ---------- */
+{
+  const order = $('[data-order]');
+  if (order) {
+    const steps = $$('[data-step]', order);
+    const msgs = $$('[data-msg]', order);
+    const setStep = (n: number) => {
+      order.dataset.stage = String(n);
+      steps.forEach((s, i) => s.classList.toggle('is-active', i === n - 1));
+      msgs.forEach((m) => m.classList.toggle('is-on', Number(m.dataset.from) <= n));
+    };
+    setStep(1);
+    // the active step is the last one whose top has passed the middle of the screen (so fast scrolling never skips one)
+    const wide = window.matchMedia('(min-width: 1080px)');
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!wide.matches) return;
+      const mid = window.innerHeight * 0.5;
+      let n = 1;
+      steps.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= mid) n = i + 1;
+      });
+      setStep(n);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    wide.addEventListener('change', queue);
+    queue();
+  }
 }
 
 /* ---------- LED crosses: 13x13 SVG fallback (hero, CTA) and the 7x7 sign on the facade ---------- */
@@ -287,6 +442,26 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
       prev.disabled = gallery.scrollLeft <= 2;
       next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
     };
+    // the photo inside each card drifts up to 6% sideways with the card's place in the carousel (rAF, transform only)
+    let pxRaf = 0;
+    const parallax = () => {
+      pxRaf = 0;
+      const g = gallery.getBoundingClientRect();
+      const gc = g.left + g.width / 2;
+      for (const s of shots) {
+        const img = $<HTMLElement>('img', s);
+        if (!img || s.hidden) continue;
+        const r = s.getBoundingClientRect();
+        const p = Math.max(-1, Math.min(1, (r.left + r.width / 2 - gc) / (g.width / 2 + r.width / 2)));
+        img.style.transform = `translate3d(${(p * 6).toFixed(2)}%,0,0)`;
+      }
+    };
+    const queueParallax = () => {
+      if (!reduced && !pxRaf) pxRaf = requestAnimationFrame(parallax);
+    };
+    gallery.addEventListener('scroll', queueParallax, { passive: true });
+    window.addEventListener('resize', queueParallax, { passive: true });
+    queueParallax();
     gallery.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows, { passive: true });
     new ResizeObserver(updateArrows).observe(track);
@@ -322,7 +497,13 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
         }
       });
       gallery.scrollTo({ left: 0 });
-      window.setTimeout(updateArrows, reduced ? 0 : 240);
+      window.setTimeout(
+        () => {
+          updateArrows();
+          queueParallax();
+        },
+        reduced ? 0 : 240,
+      );
     };
     const filters = $$<HTMLButtonElement>('[data-filter]');
     filters.forEach((b) =>
@@ -488,7 +669,7 @@ if (canvas && heroEl && !reduced) {
         if (!(await detectGpu())) return; // keeps the poster image
         try {
           const { mountPillLogo } = await import('./scene/pillLogo');
-          heroApi = await mountPillLogo(canvas, { onFirstFrame: () => heroEl.classList.add('is-3d') });
+          heroApi = await mountPillLogo(canvas, { anchor: $<HTMLElement>('.hero__poster'), onFirstFrame: () => heroEl.classList.add('is-3d') });
           wireHeroScroll();
         } catch (err) {
           console.warn('WebGL indisponível', err);

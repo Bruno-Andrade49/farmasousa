@@ -10,8 +10,8 @@ const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docum
 export function initMotion() {
   const mm = gsap.matchMedia();
 
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)' }, (ctx) => {
-    const { motion } = ctx.conditions as { motion: boolean; still: boolean };
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)', wide: '(min-width: 1080px)' }, (ctx) => {
+    const { motion, wide } = ctx.conditions as { motion: boolean; still: boolean; wide: boolean };
 
     // Only animate elements still below the fold so nothing already visible flickers when this loads lazily
     const isBelowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
@@ -40,15 +40,50 @@ export function initMotion() {
     };
 
     reveal('[data-reveal]');
-    reveal('[data-item]');
+    // below 1080px the four service cards are a sticky stack: they slide over each other instead of fading in
+    reveal(wide ? '[data-item]' : '[data-item]:not(.card)');
     reveal('[data-pill]', { scale: true, stagger: 0.04 });
-    reveal('[data-step]');
-    reveal('.qa');
+    // from 1080px the steps are driven by the scroll position (main.ts), so they stay put
+    if (!wide) reveal('[data-step]');
     reveal('.hours');
 
     if (!motion) {
       ScrollTrigger.refresh();
       return;
+    }
+
+    // services stack: every card that gets covered shrinks 4% and darkens a little per card on top of it
+    let unstack = () => {};
+    if (!wide) {
+      const cards = $$('.bento .card');
+      const topOf = (i: number) => 84 + i * 14;
+      const covered = cards.map(() => 0);
+      const paint = () =>
+        cards.forEach((c, i) => {
+          let depth = 0;
+          for (let j = i + 1; j < cards.length; j++) depth += covered[j];
+          c.style.transform = depth ? `scale(${(1 - 0.04 * depth).toFixed(4)})` : '';
+          c.style.setProperty('--shade', Math.min(0.4, depth * 0.1).toFixed(3));
+        });
+      cards.forEach((c, j) => {
+        if (!j) return;
+        ScrollTrigger.create({
+          trigger: c,
+          start: () => `top ${topOf(j) + Math.min(c.offsetHeight, 420)}px`,
+          end: () => `top ${topOf(j)}px`,
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            covered[j] = self.progress;
+            paint();
+          },
+        });
+      });
+      unstack = () =>
+        cards.forEach((c) => {
+          c.style.transform = '';
+          c.style.removeProperty('--shade');
+        });
     }
 
     // services: the two chat bubbles arrive one after the other
@@ -77,7 +112,8 @@ export function initMotion() {
     }
 
     // the phone: card first, then each message; the pharmacy "types" before answering
-    for (const phone of $$('[data-chat]')) {
+    // (from 1080px the conversation follows the scrolled step instead: see main.ts)
+    for (const phone of wide ? [] : $$('[data-chat]')) {
       if (!isBelowFold(phone)) continue;
       const msgs = $$('[data-msg]', phone);
       const tl = gsap.timeline({ paused: true });
@@ -94,6 +130,7 @@ export function initMotion() {
     }
 
     ScrollTrigger.refresh();
+    return unstack;
   });
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

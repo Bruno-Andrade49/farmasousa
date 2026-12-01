@@ -19,11 +19,16 @@ export interface PillLogoOptions {
   poster?: boolean;
   /** Overrides the pixel ratio (poster render). */
   dpr?: number;
+  /** The element (the hero poster) whose box says where the mark sits on the canvas; its width is the 2.6 world-unit frame. */
+  anchor?: HTMLElement | null;
   /** Called right after the first frame has been drawn. */
   onFirstFrame?: () => void;
 }
 
 const MARK_URL = new URL('brand/farmasousa-mark.svg', document.baseURI).href;
+/** The poster frame holds the mark plus a small margin: 2.6 x 2.24 world units (see scripts/render-hero-poster.mjs). */
+const FRAME_W = 2.6;
+const CAM_Z = 7.2;
 const KIND_GREEN = 0;
 const KIND_WHITE = 1;
 const KIND_NAVY = 2;
@@ -99,7 +104,7 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0, 7.2);
+  camera.position.set(0, 0, CAM_Z);
 
   // studio light
   scene.add(new THREE.HemisphereLight(0xeafff4, 0x0a2a5e, 1.1));
@@ -223,7 +228,8 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
     root.addEventListener('pointerleave', onPointer);
   }
 
-  const base = { x: 0.95, y: 0.22 };
+  // the mark always sits at the origin: the camera frustum is shifted so it lands on the poster's box
+  const base = { x: 0, y: 0 };
   let scroll = 0;
   const api: PillLogoApi = {
     setScroll: (v) => {
@@ -237,11 +243,21 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
     if (!r.width || !r.height) return;
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
-    // portrait screens: the mark moves to the upper third and the camera pulls back
-    const mob = !poster && camera.aspect < 0.8;
-    camera.position.z = mob ? 10.5 : 7.2;
-    base.x = poster ? 0 : mob ? 0 : 0.95;
-    base.y = poster ? 0 : mob ? 1.15 : 0.22;
+    if (poster || !opts.anchor) {
+      // poster render: logo centred, fixed desktop camera
+      camera.fov = 30;
+      camera.clearViewOffset();
+    } else {
+      // same maths as the CSS poster: the frame is as wide as the poster box and centred on it. Pixels per world unit
+      // follow from the box width, the vertical field of view from the canvas height, and an off-axis frustum
+      // (a pure translation of the image) puts the mark on the box centre.
+      const a = opts.anchor.getBoundingClientRect();
+      const pxPerUnit = a.width / FRAME_W;
+      camera.fov = (2 * Math.atan(r.height / pxPerUnit / 2 / CAM_Z) * 180) / Math.PI;
+      const cx = a.left - r.left + a.width / 2;
+      const cy = a.top - r.top + a.height / 2;
+      camera.setViewOffset(r.width, r.height, r.width / 2 - cx, r.height / 2 - cy, r.width, r.height);
+    }
     camera.updateProjectionMatrix();
     if (still) frame(5);
   }

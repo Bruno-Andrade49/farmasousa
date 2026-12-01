@@ -207,9 +207,8 @@
       <!-- HERO -->
       <section class="hero" id="inicio" data-hero>
         <div class="hero__sticky">
-          <img class="hero__poster" src="/hero/pill-logo.webp" srcset="/hero/pill-logo-800.webp 800w, /hero/pill-logo.webp 1600w" sizes="(max-width: 767px) 80vw, 45vw" width="1600" height="1378" fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
+          <img class="hero__poster" src="/hero/pill-logo.webp" srcset="/hero/pill-logo-800.webp 800w, /hero/pill-logo.webp 1600w" sizes="(max-width: 767px) 90vw, 54vh" width="1600" height="1378" fetchpriority="high" decoding="async" alt="" aria-hidden="true" />
           <canvas class="hero__canvas" data-pills aria-hidden="true"></canvas>
-          <p class="hero__count" aria-hidden="true">Centro de Cabaceiras · PB</p>
           <div class="hero__copy" data-hero-copy>
             <h1 aria-label="Cuidado de farmácia, do balcão até a sua casa."><span class="w" aria-hidden="true"><span style="--i:0">Cuidado</span></span> <span class="w" aria-hidden="true"><span style="--i:1">de</span></span> <span class="w" aria-hidden="true"><span style="--i:2">farmácia,</span></span> <span class="w" aria-hidden="true"><span style="--i:3">do</span></span> <span class="w" aria-hidden="true"><span style="--i:4">balcão</span></span> <span class="w" aria-hidden="true"><span style="--i:5"><em>até</em></span></span> <span class="w" aria-hidden="true"><span style="--i:6"><em>a</em></span></span> <span class="w" aria-hidden="true"><span style="--i:7"><em>sua</em></span></span> <span class="w" aria-hidden="true"><span style="--i:8"><em>casa.</em></span></span></h1>
             <div class="hero__side">
@@ -248,7 +247,7 @@
       <section class="sec" id="servicos">
         <div class="wrap">
           <span class="eyebrow" data-reveal>Serviços</span>
-          <h2 data-reveal>Como a gente cuida de você</h2>
+          <h2 data-split>Como a gente cuida de você</h2>
           <div class="bento">
             <article class="card card--big" data-item>
               <h3>Atenção farmacêutica</h3>
@@ -297,7 +296,7 @@
             <div class="fp">
               <div class="fp__intro">
                 <span class="eyebrow eyebrow--light" data-reveal>Farmácia Popular</span>
-                <h2 data-reveal>Remédio de graça é <span class="g">direito seu.</span></h2>
+                <h2 data-split>Remédio de graça é <span class="g">direito seu.</span></h2>
                 <p class="fp__lead" data-reveal>Pelo Programa Farmácia Popular do Brasil, você retira aqui medicamentos para doenças crônicas, absorventes e fraldas geriátricas sem pagar nada.</p>
                 <div class="fp__seal" data-fp-dock>
                   <img src="/brand/farmacia-popular.webp" alt="" width="240" height="242" loading="lazy" decoding="async" />
@@ -309,17 +308,17 @@
               </div>
 
               <ul class="blister">
-                <li class="cell" data-pill><div class="pill"><strong>Hipertensão</strong><span>Losartana, Atenolol, Captopril e outros</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Diabetes</strong><span>Metformina, Glibenclamida, insulinas</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Asma</strong><span>Salbutamol, Beclometasona, Ipratrópio</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Colesterol</strong><span>Sinvastatina</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Anticoncepção</strong><span>Medroxiprogesterona e outros</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Parkinson</strong><span>Carbidopa + Levodopa</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Glaucoma</strong><span>Maleato de Timolol</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Rinite</strong><span>Budesonida, Beclometasona</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Osteoporose</strong><span>Alendronato de sódio</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Absorventes</strong><span>Programa Dignidade Menstrual</span></div></li>
-                <li class="cell" data-pill><div class="pill"><strong>Fraldas geriátricas</strong><span>A partir de 60 anos</span></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Hipertensão</strong><span id="ex-1">Losartana, Atenolol, Captopril e outros</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-1" aria-label="Hipertensão: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Diabetes</strong><span id="ex-2">Metformina, Glibenclamida, insulinas</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-2" aria-label="Diabetes: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Asma</strong><span id="ex-3">Salbutamol, Beclometasona, Ipratrópio</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-3" aria-label="Asma: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Colesterol</strong><span id="ex-4">Sinvastatina</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-4" aria-label="Colesterol: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Anticoncepção</strong><span id="ex-5">Medroxiprogesterona e outros</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-5" aria-label="Anticoncepção: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Parkinson</strong><span id="ex-6">Carbidopa + Levodopa</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-6" aria-label="Parkinson: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Glaucoma</strong><span id="ex-7">Maleato de Timolol</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-7" aria-label="Glaucoma: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Rinite</strong><span id="ex-8">Budesonida, Beclometasona</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-8" aria-label="Rinite: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Osteoporose</strong><span id="ex-9">Alendronato de sódio</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-9" aria-label="Osteoporose: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Absorventes</strong><span id="ex-10">Programa Dignidade Menstrual</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-10" aria-label="Absorventes: ver exemplos"></button></div></li>
+                <li class="cell" data-pill><div class="pill"><strong>Fraldas geriátricas</strong><span id="ex-11">A partir de 60 anos</span><button class="pill__tap" type="button" aria-expanded="false" aria-controls="ex-11" aria-label="Fraldas geriátricas: ver exemplos"></button></div></li>
               </ul>
             </div>
 
@@ -362,7 +361,7 @@
       <section class="sec" id="a-loja" data-store>
         <div class="wrap">
           <span class="eyebrow" data-reveal>A loja</span>
-          <h2 data-reveal>Tudo num balcão só, no Centro de Cabaceiras.</h2>
+          <h2 data-split>Tudo num balcão só, no Centro de Cabaceiras.</h2>
           <p class="sec__lead" data-reveal>Medicamentos, higiene, mamãe e bebê e fraldas. As fotos são da própria loja.</p>
           <div class="store__bar" data-reveal>
             <div class="filters" role="group" aria-label="Filtrar fotos">
@@ -427,8 +426,8 @@
       <section class="sec" id="como-pedir">
         <div class="wrap">
           <span class="eyebrow" data-reveal>Como pedir</span>
-          <h2 data-reveal>Pediu pelo WhatsApp, chegou em casa.</h2>
-          <div class="order">
+          <h2 data-split>Pediu pelo WhatsApp, chegou em casa.</h2>
+          <div class="order" data-order data-stage="1">
             <div class="order__copy">
               <ol class="steps" data-steps>
                 <li data-step><span class="steps__seg" aria-hidden="true"><i data-seg></i></span><span class="steps__n" aria-hidden="true">1</span><div><h3>Mande a lista ou a foto da receita</h3><p>Pelo WhatsApp (83) 98856-8654.</p></div></li>
@@ -452,11 +451,11 @@
                   <em class="chat__tag">exemplo</em>
                 </div>
                 <div class="chat__body">
-                  <p class="msg msg--in" data-msg><span class="sr-only">Cliente: </span>Boa tarde! Vocês têm esse remédio? Mandei a foto da receita.</p>
-                  <p class="msg msg--in msg--photo" data-msg><span class="sr-only">Cliente: </span><span class="msg__rx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>receita.jpg</p>
-                  <p class="msg msg--out" data-msg><span class="sr-only">FarmaSousa: </span>Boa tarde! Temos sim. Já separamos e mandamos o valor certinho.<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
-                  <p class="msg msg--out" data-msg><span class="sr-only">FarmaSousa: </span>Quer receber em casa? A entrega é sem taxa.<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
-                  <p class="msg msg--in" data-msg><span class="sr-only">Cliente: </span>Quero sim, obrigada!</p>
+                  <p class="msg msg--in" data-msg data-from="1"><span class="sr-only">Cliente: </span>Boa tarde! Vocês têm esse remédio? Mandei a foto da receita.</p>
+                  <p class="msg msg--in msg--photo" data-msg data-from="1"><span class="sr-only">Cliente: </span><span class="msg__rx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>receita.jpg</p>
+                  <p class="msg msg--out" data-msg data-from="2"><span class="sr-only">FarmaSousa: </span>Boa tarde! Temos sim. Já separamos e mandamos o valor certinho.<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
+                  <p class="msg msg--out" data-msg data-from="2"><span class="sr-only">FarmaSousa: </span>Quer receber em casa? A entrega é sem taxa.<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
+                  <p class="msg msg--in" data-msg data-from="3"><span class="sr-only">Cliente: </span>Quero sim, obrigada!</p>
                 </div>
               </div>
             </figure>
@@ -473,7 +472,7 @@
         </div>
         <div class="wrap">
           <span class="eyebrow">Horário e endereço</span>
-          <h2>A fachada verde de toldo vermelho, no Centro.</h2>
+          <h2 data-split>A fachada verde de toldo vermelho, no Centro.</h2>
           <div class="where__grid">
             <div class="scene">
               <div class="sun" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
@@ -518,6 +517,7 @@
             </div>
             <div class="hours">
               <h3>Horário de funcionamento</h3>
+              <div class="hours__today" data-hours-today aria-hidden="true"></div>
               <p class="st st--lg" data-status><b aria-hidden="true"></b><span data-status-label>Consultando horário…</span></p>
               <ul class="hours__list" data-hours></ul>
               <address class="hours__addr">
@@ -542,14 +542,14 @@
       <section class="sec" id="duvidas">
         <div class="wrap">
           <span class="eyebrow" data-reveal>Dúvidas</span>
-          <h2 data-reveal>Antes de vir, vale saber.</h2>
-          <div class="faq">
-            <article class="qa" data-item><h3>A entrega tem taxa?</h3><p>Não. A entrega é gratuita: peça pelo WhatsApp e combine o endereço.</p></article>
-            <article class="qa" data-item><h3>Preciso de receita?</h3><p>Medicamentos sob prescrição só são dispensados mediante receita válida. Mande a foto pelo WhatsApp para a gente conferir o que tem antes de você vir.</p></article>
-            <article class="qa" data-item><h3>Abre no domingo?</h3><p>Abre, das 8h às 12h. De segunda a sexta, das 8h às 20h; no sábado, das 8h às 19h.</p></article>
-            <article class="qa" data-item><h3>Quais formas de pagamento vocês aceitam?</h3><p>Dinheiro e cartões de crédito e débito, nas principais bandeiras.</p></article>
-            <article class="qa" data-item><h3>O que preciso para retirar pelo Farmácia Popular?</h3><p>Documento com foto e CPF do paciente e a receita médica válida. Para fraldas, absorventes e retirada por procuração, veja a lista completa em <a class="ulink" href="#farmacia-popular">Farmácia Popular</a>.</p></article>
-            <article class="qa" data-item><h3>Posso tirar dúvida sobre um remédio?</h3><p>Pode. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287).</p></article>
+          <h2 data-split>Antes de vir, vale saber.</h2>
+          <div class="faq" data-faq>
+            <details class="qa" data-item open><summary><h3>A entrega tem taxa?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Não. A entrega é gratuita: peça pelo WhatsApp e combine o endereço.</p></div></div></details>
+            <details class="qa" data-item open><summary><h3>Preciso de receita?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Medicamentos sob prescrição só são dispensados mediante receita válida. Mande a foto pelo WhatsApp para a gente conferir o que tem antes de você vir.</p></div></div></details>
+            <details class="qa" data-item open><summary><h3>Abre no domingo?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Abre, das 8h às 12h. De segunda a sexta, das 8h às 20h; no sábado, das 8h às 19h.</p></div></div></details>
+            <details class="qa" data-item open><summary><h3>Quais formas de pagamento vocês aceitam?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Dinheiro e cartões de crédito e débito, nas principais bandeiras.</p></div></div></details>
+            <details class="qa" data-item open><summary><h3>O que preciso para retirar pelo Farmácia Popular?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Documento com foto e CPF do paciente e a receita médica válida. Para fraldas, absorventes e retirada por procuração, veja a lista completa em <a class="ulink" href="#farmacia-popular">Farmácia Popular</a>.</p></div></div></details>
+            <details class="qa" data-item open><summary><h3>Posso tirar dúvida sobre um remédio?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Pode. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287).</p></div></div></details>
           </div>
         </div>
       </section>
@@ -559,7 +559,7 @@
         <div class="wrap">
           <div class="cta" data-cta>
             <div class="cta__copy">
-              <h2>Precisa de algo agora? <span>Chama a gente.</span></h2>
+              <h2 data-split>Precisa de algo agora? <span>Chama a gente.</span></h2>
               <p class="st st--light" data-status><b aria-hidden="true"></b><span data-status-label>Consultando horário…</span></p>
               <div class="cta__actions">
                 <a class="btn btn--white" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener">
