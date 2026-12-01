@@ -86,8 +86,9 @@ function plusLeds(spacing: number): { x: number; y: number }[] {
 }
 
 export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOptions = {}): Promise<PillLogoApi> {
-  const still = !!opts.still;
-  const poster = !!opts.poster;
+  // still/poster exist only for scripts/render-hero-poster.mjs (dev server): they are compiled out of the production bundle
+  const still = import.meta.env.DEV && !!opts.still;
+  const poster = import.meta.env.DEV && !!opts.poster;
   const small = window.innerWidth < 768;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: poster });
@@ -209,18 +210,17 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
   const hit = new THREE.Vector3();
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   if (!still && !poster) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = canvas.getBoundingClientRect();
-        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-        tilt.tx = ndc.x;
-        tilt.ty = ndc.y;
-      },
-      { passive: true },
-    );
-    document.documentElement.addEventListener('pointerleave', () => ndc.set(9, 9));
+    const onPointer = (e: PointerEvent) => {
+      if (e.type === 'pointerleave') return void ndc.set(9, 9);
+      if (e.pointerType !== 'mouse') return;
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      tilt.tx = ndc.x;
+      tilt.ty = ndc.y;
+    };
+    const root = document.documentElement;
+    root.addEventListener('pointermove', onPointer, { passive: true });
+    root.addEventListener('pointerleave', onPointer);
   }
 
   const base = { x: 0.95, y: 0.22 };

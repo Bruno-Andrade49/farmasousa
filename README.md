@@ -144,6 +144,13 @@ npm run build     # checa os tipos e gera o site estático em dist/
 npm run preview   # abre o build de produção em http://localhost:4173
 ```
 
+Se mudar o logo de cápsulas do hero, gere o pôster de novo (precisa de uma máquina com GPU de verdade):
+
+```bash
+npm i --no-save puppeteer-core
+CHROME_PATH="caminho/do/chrome" node scripts/render-hero-poster.mjs
+```
+
 Se mudar o logo, gere os vetores de novo com `node scripts/build-logo.mjs` (o script usa as fontes Poppins e Space Grotesk, mantidas como dependências de desenvolvimento).
 
 ## Como atualizar as informações

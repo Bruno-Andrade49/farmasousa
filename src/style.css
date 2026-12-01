@@ -2548,6 +2548,9 @@ html.is-menu-open .fp-badge {
   .hero h1 .w > span {
     transform: none;
   }
+  .hero {
+    height: 100svh;
+  }
   .hero__side,
   .hero__cue {
     opacity: 1;

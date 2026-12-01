@@ -200,7 +200,7 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
       // the hero text fades out in the first half of the hero scroll: from then on the hero button no longer counts
       const r = heroEl.getBoundingClientRect();
       const p = (-r.top) / Math.max(1, r.height - window.innerHeight);
-      const gone = p > 0.5 || r.bottom <= 0;
+      const gone = !reduced && (p > 0.5 || r.bottom <= 0);
       if (gone !== heroGone) {
         heroGone = gone;
         syncFab();

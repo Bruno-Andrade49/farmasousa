@@ -116,7 +116,7 @@ export function bindHeroScroll(setScroll: (v: number) => void) {
   if (copy) {
     gsap.to(copy, {
       y: -60,
-      opacity: 0,
+      autoAlpha: 0,
       ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: () => `+=${span() * 0.5}`, scrub: true, invalidateOnRefresh: true },
     });
