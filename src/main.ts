@@ -295,10 +295,27 @@ if (!reduced) {
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue, { passive: true });
-    wide.addEventListener('change', queue);
-    queue();
+    // only listen while the block is on screen and wide enough
+    let visible = false;
+    const sync = () => {
+      const on = visible && wide.matches;
+      if (on === listening) return;
+      listening = on;
+      if (on) {
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue, { passive: true });
+        queue();
+      } else {
+        window.removeEventListener('scroll', queue);
+        window.removeEventListener('resize', queue);
+      }
+    };
+    let listening = false;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    }).observe(order);
+    wide.addEventListener('change', sync);
   }
 }
 
@@ -444,12 +461,12 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     };
     // the photo inside each card drifts up to 6% sideways with the card's place in the carousel (rAF, transform only)
     let pxRaf = 0;
+    const shotImgs = shots.map((s) => ({ s, img: $<HTMLElement>('img', s) })).filter((x) => x.img);
     const parallax = () => {
       pxRaf = 0;
       const g = gallery.getBoundingClientRect();
       const gc = g.left + g.width / 2;
-      for (const s of shots) {
-        const img = $<HTMLElement>('img', s);
+      for (const { s, img } of shotImgs) {
         if (!img || s.hidden) continue;
         const r = s.getBoundingClientRect();
         const p = Math.max(-1, Math.min(1, (r.left + r.width / 2 - gc) / (g.width / 2 + r.width / 2)));
@@ -671,8 +688,8 @@ if (canvas && heroEl && !reduced) {
           const { mountPillLogo } = await import('./scene/pillLogo');
           heroApi = await mountPillLogo(canvas, { anchor: $<HTMLElement>('.hero__poster'), onFirstFrame: () => heroEl.classList.add('is-3d') });
           wireHeroScroll();
-        } catch (err) {
-          console.warn('WebGL indisponível', err);
+        } catch {
+          // WebGL unavailable: the poster image stays
         }
       }),
     ),
