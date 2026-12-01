@@ -28,6 +28,8 @@ export interface PillLogoOptions {
 const MARK_URL = new URL('brand/farmasousa-mark.svg', document.baseURI).href;
 /** The poster frame holds the mark plus a small margin: 2.6 x 2.24 world units (see scripts/render-hero-poster.mjs). */
 const FRAME_W = 2.6;
+/** The origin is the centre of the green square (SVG x = 50). The poster was rendered with the frame centred on the whole mark (x = 59.5): 9.5 SVG units = 0.19 world units. */
+const SQUARE_OFFSET = 0.19;
 const CAM_Z = 7.2;
 const KIND_GREEN = 0;
 const KIND_WHITE = 1;
@@ -71,7 +73,7 @@ async function sampleMark(step: number): Promise<Sample[]> {
       const cy = (jy / H) * 102 - 1;
       // white raster pixels inside the navy disc are the old "+": dropped, the LEDs draw a sharper one
       if (kind === KIND_WHITE && Math.hypot(cx - 100, cy - 50) < 14.5) continue;
-      pts.push({ x: (cx - 59.5) / 50, y: -(cy - 50) / 50, kind });
+      pts.push({ x: (cx - 50) / 50, y: -(cy - 50) / 50, kind });
     }
   }
   return pts;
@@ -87,7 +89,7 @@ function plusLeds(spacing: number): { x: number; y: number }[] {
     for (const o of [-row, row]) out.push({ x: cx + a, y: cy + o }); // horizontal bar
     if (Math.abs(a) > row + 1.1) for (const o of [-row, row]) out.push({ x: cx + o, y: cy + a }); // vertical bar, minus the crossing
   }
-  return out.map((p) => ({ x: (p.x - 59.5) / 50, y: -(p.y - 50) / 50 }));
+  return out.map((p) => ({ x: (p.x - 50) / 50, y: -(p.y - 50) / 50 }));
 }
 
 export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOptions = {}): Promise<PillLogoApi> {
@@ -190,7 +192,7 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
     sy[i] = (Math.random() - 0.5) * 6;
     sz[i] = (Math.random() - 0.5) * 6;
     delay[i] = still ? 0 : 0.15 + (1 - (p.y + 1) / 2) * 0.35 + Math.random() * 0.55;
-    dist[i] = Math.hypot(p.x - 0.81, p.y);
+    dist[i] = Math.hypot(p.x - 1.0, p.y);
     col.copy(palette[p.kind]).offsetHSL(0, 0, (Math.random() - 0.5) * 0.06);
     pills.setColorAt(i, col);
   }
@@ -200,7 +202,7 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
   for (let i = 0; i < NL; i++) {
     lx[i] = ledPts[i].x;
     ly[i] = ledPts[i].y;
-    ld[i] = Math.hypot(ledPts[i].x - 0.81, ledPts[i].y);
+    ld[i] = Math.hypot(ledPts[i].x - 1.0, ledPts[i].y);
     leds.setColorAt(i, col.setRGB(0, 0, 0));
   }
 
@@ -229,7 +231,7 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
   }
 
   // the mark always sits at the origin: the camera frustum is shifted so it lands on the poster's box
-  const base = { x: 0, y: 0 };
+  const base = { x: poster ? SQUARE_OFFSET : 0, y: 0 };
   let scroll = 0;
   const api: PillLogoApi = {
     setScroll: (v) => {
@@ -254,7 +256,8 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
       const a = opts.anchor.getBoundingClientRect();
       const pxPerUnit = a.width / FRAME_W;
       camera.fov = (2 * Math.atan(r.height / pxPerUnit / 2 / CAM_Z) * 180) / Math.PI;
-      const cx = a.left - r.left + a.width / 2;
+      // the poster image is centred on the whole mark; the green square (origin) is SQUARE_OFFSET to its left
+      const cx = a.left - r.left + a.width / 2 - (SQUARE_OFFSET / FRAME_W) * a.width;
       const cy = a.top - r.top + a.height / 2;
       camera.setViewOffset(r.width, r.height, r.width / 2 - cx, r.height / 2 - cy, r.width, r.height);
     }
@@ -303,9 +306,10 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
 
     tilt.x += (tilt.tx - tilt.x) * 0.04;
     tilt.y += (tilt.ty - tilt.y) * 0.04;
-    group.rotation.y = tilt.x * 0.28 + Math.sin(T * 0.5) * 0.04 + scroll * 0.6;
+    group.rotation.y = tilt.x * 0.28 + scroll * 0.6;
     group.rotation.x = -tilt.y * 0.18 + scroll * 0.25;
-    group.position.set(base.x - scroll * 0.4, base.y + scroll * 0.6, 0);
+    // idle sway moves the mark, it never rotates it, so the square stays on the axis
+    group.position.set(base.x - scroll * 0.4 + Math.sin(T * 0.5) * 0.01, base.y + scroll * 0.6 + Math.cos(T * 0.4) * 0.01, 0);
 
     const s = scroll * scroll;
     for (let i = 0; i < N; i++) {
