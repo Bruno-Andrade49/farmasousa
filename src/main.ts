@@ -1,10 +1,12 @@
-import type { AnimationItem } from 'lottie-web';
+import type Lenis from 'lenis';
 import { BUSINESS, DAY_NAMES, fmtRange, openStatus, waLink } from './data';
-import { LOTTIES } from './lottie/animations';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
+
+/** Smooth-scroll engine, set once motion.ts has loaded (stays null with reduced motion). */
+let lenis: Lenis | null = null;
 
 /* ---------- Links (also hard-coded in the HTML; this keeps a single source of truth) ---------- */
 $$<HTMLAnchorElement>('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.waMsgAttr)));
@@ -21,13 +23,12 @@ function renderStatus() {
   const st = openStatus();
   if (st.label !== lastLabel) {
     lastLabel = st.label;
-    $$('[data-door-sign]').forEach((el) => (el.textContent = st.open ? 'ABERTO' : 'FECHADO'));
     $$('[data-status]').forEach((el) => {
       el.classList.toggle('is-open', st.open);
       el.classList.toggle('is-closed', !st.open);
-      const label = $('[data-status-label]', el);
-      if (label) label.textContent = st.label;
     });
+    $$('[data-status-label]').forEach((el) => (el.textContent = st.label));
+    $$('[data-status-short]').forEach((el) => (el.textContent = st.short));
   }
   if (st.day !== lastDay) {
     lastDay = st.day;
@@ -37,39 +38,60 @@ function renderStatus() {
     hoursList.dataset.day = String(st.day);
     const order = [1, 2, 3, 4, 5, 6, 0];
     hoursList.innerHTML = order
-      .map((d) => `<li class="${d === st.day ? 'is-today' : ''}"><b>${DAY_NAMES[d]}</b><span>${fmtRange(d)}</span></li>`)
+      .map(
+        (d) =>
+          `<li class="${d === st.day ? 'is-today' : ''}"${d === st.day ? ' aria-current="date"' : ''}><b>${DAY_NAMES[d]}</b><span>${fmtRange(d)}</span></li>`,
+      )
       .join('');
   }
 }
 renderStatus();
 setInterval(renderStatus, 60_000);
 
-/* ---------- Mobile menu ---------- */
+/* ---------- Mobile menu: full screen, scroll locked, focus trapped ---------- */
+const root = document.documentElement;
 const nav = $('[data-nav]');
 const menuBtn = $<HTMLButtonElement>('[data-menu-toggle]');
-const menu = $('#menu-secoes');
+const menu = $('[data-menu]');
 if (nav && menuBtn && menu) {
+  const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-    nav.classList.toggle('is-menu-open', open);
+    root.classList.toggle('is-menu-open', open);
+    menu.toggleAttribute('inert', !open);
+    if (open) lenis?.stop();
+    else lenis?.start();
   };
-  menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  menuBtn.addEventListener('click', () => setOpen(!isOpen()));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('click', (e) => {
-    if (menuBtn.getAttribute('aria-expanded') === 'true' && e.target instanceof Node && !nav.contains(e.target)) {
-      setOpen(false);
-    }
+  // the menu is only a thing below 1080px: close it if the window grows past that
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') {
       setOpen(false);
       menuBtn.focus();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = [menuBtn, ...$$<HTMLElement>('a[href]', menu)];
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+    if (e.shiftKey && (active === first || !active || !items.includes(active))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (active === last || !active || !items.includes(active))) {
+      e.preventDefault();
+      first.focus();
     }
   });
 }
 
-/* ---------- Tabs (documents) — WAI-ARIA tablist ---------- */
+/* ---------- Tabs (documents): WAI-ARIA tablist ---------- */
 const tabList = $('.docs__tabs');
 if (tabList) {
   const buttons = $$<HTMLButtonElement>('[role="tab"]', tabList);
@@ -114,81 +136,36 @@ if (tabList) {
   document.fonts.ready.then(replace);
 }
 
-/* ---------- Lottie: lazy-load the player, play only while visible ---------- */
-type LottieHost = HTMLElement & { _anim?: AnimationItem };
-let lottiePlayer: Promise<typeof import('lottie-web').default> | null = null;
-const loadLottie = () => (lottiePlayer ??= import('lottie-web/build/player/lottie_light').then((m) => m.default));
-const lottieIO = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      const el = entry.target as LottieHost;
-      const def = LOTTIES[el.dataset.lottie ?? ''];
-      if (!def) continue;
-      if (entry.isIntersecting && !el._anim && !el.dataset.loading) {
-        el.dataset.loading = '1';
-        loadLottie().then((lottie) => {
-          const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: !reduced, autoplay: false, animationData: def.data() });
-          el._anim = anim;
-          if (reduced) anim.addEventListener('DOMLoaded', () => anim.goToAndStop(def.staticFrame, true));
-          else anim.play();
-        });
-      } else if (el._anim && !reduced) {
-        if (entry.isIntersecting) el._anim.play();
-        else el._anim.pause();
-      }
-    }
-  },
-  { rootMargin: '120px' },
-);
-$$('[data-lottie]').forEach((el) => lottieIO.observe(el));
-
-/* ---------- Hero LED cross: 13×13 dot matrix (arms 5 dots wide) ---------- */
-const led = $<SVGSVGElement>('[data-led]');
-if (led) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const N = 13;
-  const mid = (N - 1) / 2;
-  const rings = new Map<number, SVGGElement>();
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      const inArm = Math.abs(x - mid) <= 2 || Math.abs(y - mid) <= 2;
-      if (!inArm) continue;
-      const ring = Math.round(Math.hypot(x - mid, y - mid));
-      let g = rings.get(ring);
-      if (!g) {
-        g = document.createElementNS(NS, 'g');
-        g.style.setProperty('--d', String(ring));
-        rings.set(ring, g);
-      }
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', String(x + 0.5));
-      c.setAttribute('cy', String(y + 0.5));
-      c.setAttribute('r', '0.3');
-      g.appendChild(c);
+/* ---------- LED cross: 13x13 dot matrix (arms 5 dots wide), used in the hero and in the final CTA ---------- */
+$$<SVGSVGElement>('[data-led]').forEach((svg) => {
+  let dots = '';
+  for (let y = 0; y < 13; y++) {
+    for (let x = 0; x < 13; x++) {
+      const on = (x >= 4 && x <= 8) || (y >= 4 && y <= 8);
+      const d = (Math.hypot(x - 6, y - 6) * 0.12).toFixed(2);
+      dots += `<circle cx="${x + 0.5}" cy="${y + 0.5}" r=".36"${on ? ' class="on"' : ''} style="--d:${d}s"/>`;
     }
   }
-  const frag = document.createDocumentFragment();
-  [...rings.keys()].sort((a, b) => a - b).forEach((k) => frag.appendChild(rings.get(k)!));
-  led.appendChild(frag);
-}
-const heroSection = $('[data-hero]');
-const heroPanel = $('[data-hero-panel]');
-if (heroSection && heroPanel) {
-  let panelVisible = true;
-  const syncLed = () => heroSection.classList.toggle('is-off', !panelVisible || document.hidden);
-  new IntersectionObserver(([entry]) => {
-    panelVisible = entry.isIntersecting;
-    syncLed();
-  }).observe(heroPanel);
-  document.addEventListener('visibilitychange', syncLed);
+  svg.innerHTML = dots;
+});
+{
+  // pause the blink while the sign is off screen or the tab is in the background
+  const boxes = $$('[data-led-box]');
+  const visible = new Set<Element>();
+  const sync = () => boxes.forEach((b) => b.classList.toggle('is-off', document.hidden || !visible.has(b)));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    sync();
+  });
+  boxes.forEach((b) => io.observe(b));
+  document.addEventListener('visibilitychange', sync);
 }
 
-/* ---------- Scroll-driven UI: nav solid, progress bar, back-to-top (zero-dependency, rAF-throttled) ---------- */
+/* ---------- Scroll-driven UI: progress bar and back-to-top ring (zero-dependency, rAF-throttled) ---------- */
 const progress = $('[data-scroll-progress]');
 const toTop = $('[data-to-top]');
 const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
 {
-  let solid = false;
   let shown = false;
   let ringOffset = '';
   let rafId = 0;
@@ -196,13 +173,6 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
   const updateScroll = () => {
     rafId = 0;
     const y = window.scrollY;
-    if (nav) {
-      const nextSolid = y > 60;
-      if (nextSolid !== solid) {
-        solid = nextSolid;
-        nav.classList.toggle('is-solid', nextSolid);
-      }
-    }
     if (toTop) {
       const nextShown = y > window.innerHeight * 0.9;
       if (nextShown !== shown) {
@@ -232,6 +202,42 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
   updateScroll();
 }
 
+/* ---------- Nav: highlight the section being read ---------- */
+{
+  const links = $$<HTMLAnchorElement>('.nav__links a');
+  const sections: (Element | null)[] = [...links.map((a) => document.getElementById(a.hash.slice(1))), $('#duvidas')];
+  let currentId: string | null = null;
+  const apply = () => links.forEach((a) => a.classList.toggle('is-active', a.hash === `#${currentId}`));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) currentId = e.target.id;
+        else if (currentId === e.target.id) currentId = null;
+      }
+      apply();
+    },
+    { rootMargin: '-40% 0px -55% 0px' },
+  );
+  sections.forEach((s) => s && io.observe(s));
+}
+
+/* ---------- Steps (04): the outlined numbers fill in once on screen ---------- */
+{
+  const steps = $$('[data-step]');
+  if (steps.length) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }),
+      { rootMargin: '0px 0px -20% 0px' },
+    );
+    steps.forEach((s) => io.observe(s));
+  }
+}
+
 /* ---------- FAB: step aside where a big WhatsApp button is already on screen ---------- */
 const fab = $('.fab');
 if (fab) {
@@ -241,8 +247,10 @@ if (fab) {
     const away = onScreen.size > 0;
     fab.classList.toggle('is-away', away);
     toTop?.classList.toggle('is-low', away);
+    // the Farmácia Popular badge also steps aside so it never covers a main button
+    $('[data-fp-badge]')?.classList.toggle('is-away', away);
   });
-  $$('.hero__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
+  $$('.hero__ctas, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
 }
 
 /* ---------- Floating Farmácia Popular badge: follows user across the site, docks at #farmacia-popular ---------- */
@@ -260,13 +268,10 @@ if (fpBadge && fpSection) {
     fpBadge.tabIndex = next ? -1 : 0;
     if (fpDock) fpDock.classList.toggle('is-active', next);
   };
-  new IntersectionObserver(
-    ([entry]) => setDocked(entry.isIntersecting),
-    { rootMargin: '-15% 0px -15% 0px', threshold: 0 },
-  ).observe(fpSection);
+  new IntersectionObserver(([entry]) => setDocked(entry.isIntersecting), { rootMargin: '-15% 0px -15% 0px', threshold: 0 }).observe(fpSection);
 }
 
-/* ---------- Accessible focus after smooth anchor navigation ---------- */
+/* ---------- Anchors: Lenis scroll (when running) and accessible focus on the target ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
@@ -281,6 +286,12 @@ document.addEventListener('click', (e) => {
   }
   const target = document.getElementById(id);
   if (!target) return;
+  if (lenis) {
+    e.preventDefault();
+    history.pushState(null, '', href);
+    // Lenis honours the html scroll-padding-top, which already clears the sticky nav
+    lenis.scrollTo(target);
+  }
   const hadTabIndex = target.hasAttribute('tabindex');
   if (!hadTabIndex) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
@@ -289,48 +300,21 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------- Lazy enhancement: 3D FS+ hero model + GSAP scroll choreography on first interaction ---------- */
-const canvas = $<HTMLCanvasElement>('[data-hero-canvas]');
-const heroStage = $('[data-hero-stage]');
-const hero = { intro: { value: reduced ? 1 : 0 }, scroll: { value: 0 } };
+/* ---------- Lazy enhancement: Lenis + GSAP choreography on first interaction ---------- */
 let enhanced = false;
-
 const enhanceAC = new AbortController();
 const loadEnhancements = () => {
   if (enhanced) return;
   enhanced = true;
   enhanceAC.abort();
-
-  if (canvas) {
-    import('./scene/heroScene')
-      .then(({ createHeroScene }) => {
-        createHeroScene(canvas, reduced, hero);
-        canvas.classList.add('is-on');
-        heroStage?.classList.add('is-3d');
-        if (!reduced) {
-          const start = performance.now();
-          const dur = 950;
-          const step = (now: number) => {
-            const t = Math.min(1, (now - start) / dur);
-            hero.intro.value = 1 - Math.pow(1 - t, 3);
-            if (t < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      })
-      .catch((err) => {
-        canvas.remove();
-        console.warn('WebGL indisponível', err);
-      });
-  }
-
-  if (!reduced) {
-    import('./motion')
-      .then(({ initMotion }) => initMotion(hero))
-      .catch(() => undefined);
-  }
+  if (reduced) return;
+  import('./motion')
+    .then(({ initMotion }) => {
+      lenis = initMotion();
+      if (menuBtn?.getAttribute('aria-expanded') === 'true') lenis?.stop();
+    })
+    .catch(() => undefined);
 };
-
 for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'] as const) {
   window.addEventListener(ev, loadEnhancements, { passive: true, once: true, signal: enhanceAC.signal });
 }
