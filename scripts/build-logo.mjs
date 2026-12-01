@@ -70,7 +70,8 @@ const svg = (vb, body, title) =>
 `;
 const WS = 0.42; // wordmark cap height relative to the mark (measured on the storefront sign)
 const wordX = 132;
-const wordY = 50 - (100 * WS) / 2;
+// lowercase letters read low when the cap-height box is centred: lift the word 2.5 units (optical correction)
+const wordY = 50 - (100 * WS) / 2 - 2.5;
 const word = (farmaFill, sousaFill) =>
   `<g transform="translate(${wordX} ${wordY}) scale(${WS})"><path d="${farma.d}" fill="${farmaFill}"/><path d="${sousa.d}" fill="${sousaFill}"/></g>`;
 const fullW = Math.ceil(wordX + sousa.right * WS + 2);

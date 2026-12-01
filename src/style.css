@@ -841,11 +841,12 @@ html:not(.is-menu-open) .nav.is-dark :focus-visible {
 .quick {
   position: relative;
   z-index: 3;
-  margin-top: -28px;
+  margin-top: -24px;
 }
 .quick__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 .act {
@@ -1085,11 +1086,11 @@ h2.is-split.is-in .w > span {
   --i: 0;
   position: sticky;
   top: calc(84px + var(--i) * 14px);
-  min-height: 380px;
   display: flex;
   flex-direction: column;
   padding: 20px;
   overflow: hidden;
+  min-height: 220px;
   transform-origin: 50% 0;
   box-shadow:
     0 -10px 28px -14px rgba(10, 42, 94, 0.28),
@@ -1163,15 +1164,14 @@ h2.is-split.is-in .w > span {
 }
 .card--deliv {
   background: var(--mint);
-  gap: 20px;
 }
 .card--deliv > div:first-child {
   flex: none;
 }
 .road {
   position: relative;
-  height: 110px;
-  margin-top: auto;
+  height: 72px;
+  margin-top: 20px;
   container-type: inline-size;
 }
 .road::after {
@@ -1224,8 +1224,7 @@ h2.is-split.is-in .w > span {
 .week {
   display: flex;
   gap: 6px;
-  margin-top: auto;
-  padding-top: 22px;
+  margin-top: 20px;
 }
 .week span {
   flex: 1;
@@ -1245,8 +1244,8 @@ h2.is-split.is-in .w > span {
   color: #fff;
 }
 .cards {
-  margin-top: auto;
-  height: 84px;
+  margin-top: 20px;
+  height: 64px;
   position: relative;
 }
 .cards i {
@@ -1255,7 +1254,7 @@ h2.is-split.is-in .w > span {
   height: 60px;
   border-radius: 10px;
   left: 0;
-  top: 12px;
+  top: 2px;
   transition: transform 0.35s var(--ease-back);
 }
 .cards i:nth-child(1) {
@@ -1323,10 +1322,6 @@ h2.is-split.is-in .w > span {
   }
   .card {
     padding: 32px;
-    min-height: 420px;
-  }
-  .road {
-    height: 130px;
   }
 }
 @media (min-width: 1080px) {
@@ -1859,7 +1854,6 @@ h2.is-split.is-in .w > span {
   align-self: flex-start;
 }
 .rate {
-  aspect-ratio: 3 / 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1878,7 +1872,7 @@ h2.is-split.is-in .w > span {
   font-size: 20px;
 }
 .rate q {
-  margin-top: auto;
+  margin-top: 14px;
   font: 650 19px / 1.25 var(--display);
   letter-spacing: -0.015em;
   color: var(--navy);
@@ -1910,7 +1904,11 @@ h2.is-split.is-in .w > span {
     gap: 16px;
   }
   .rate {
+    aspect-ratio: 3 / 4;
     padding: 28px;
+  }
+  .rate q {
+    margin-top: auto;
   }
   .rate__n {
     font-size: clamp(84px, 9vw, 120px);
