@@ -46,7 +46,7 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 
 ## Destaques
 
-- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Sora (títulos) e Figtree (texto). Faixa de utilidade no topo (status, entrega, telefone e endereço) e menu em pílula que fica escura enquanto o hero está na tela.
+- **Identidade de farmácia:** fundo menta, cartões brancos arredondados, azul-marinho e verde da marca, com tipografia Fraunces (títulos, serifa suave) e Figtree (texto e rótulos). Faixa de utilidade no topo (status, entrega, telefone e endereço) e menu em pílula que fica escura enquanto o hero está na tela.
 - **Hero com o logo de cápsulas, centralizado:** o logo FS+ é remontado em 3D por cerca de mil cápsulas e comprimidos (Three.js, malha instanciada, tudo gerado em código). Ele fica centrado na metade de cima do quadro, sem encostar nas laterais nem no menu (no celular ocupa no máximo 86% da largura; no computador, cerca de 42% da altura), e o texto fica centrado embaixo: título, frase curta, botão do WhatsApp e o link para ligar. Cada cápsula cai com uma mola até o seu lugar, o cursor as afasta (só com mouse), o "+" é desenhado por uma fileira de LEDs que acende em onda, e ao rolar o logo se desfaz enquanto o texto sobe e some. Os 4 atalhos (WhatsApp, Farmácia Popular, ligar e como chegar) ficam numa faixa que sobe sobre a borda do hero: grade 2x2 no celular e 4 colunas no computador.
 - **3D só com GPU de verdade:** a cena só monta depois da primeira pintura e quando um Web Worker (OffscreenCanvas) confirma que o WebGL não é renderização por software. Sem GPU, com economia de dados ou com movimento reduzido, fica no lugar uma imagem do logo já formado (`public/hero/pill-logo.webp`, renderizada com GPU), na mesma posição e escala, sem salto de layout.
 - **Serviços:** no computador, um bento com atenção farmacêutica e conversa de exemplo, entrega gratuita com a moto indo até a casa, semana de funcionamento com o dia de hoje em destaque e cartões que abrem no hover. No celular e no tablet, os quatro cartões viram uma pilha: cada um gruda no topo e o próximo sobe e cobre o anterior, que encolhe e escurece um pouco. "Também no balcão" vira uma fileira rolável de lado.
@@ -94,7 +94,7 @@ A **FarmaSousa** é uma farmácia de bairro no Centro de Cabaceiras, na Paraíba
 | Build | [Vite 6](https://vitejs.dev/) + [TypeScript 5](https://www.typescriptlang.org/) | Desenvolvimento, build estático e checagem de tipos |
 | Animação | [GSAP 3.13](https://gsap.com/) | ScrollTrigger (efeito de scroll do hero, revelações em lote, conectores dos passos, conversa de exemplo), carregado sob demanda |
 | 3D | [Three.js](https://threejs.org/) | Logo FS+ montado por cápsulas instanciadas, com molas, repulsão do cursor e LEDs no "+" (carregado sob demanda) |
-| Tipografia | [Fontsource](https://fontsource.org/) | Sora (títulos) e Figtree (texto), servidas pelo próprio site |
+| Tipografia | [Fontsource](https://fontsource.org/) | Fraunces (títulos) e Figtree (texto e rótulos), servidas pelo próprio site |
 | Logos | [opentype.js](https://opentype.js.org/) | Script que converte as letras reais do logo em vetores SVG |
 
 Não há framework de interface: o site é HTML semântico, CSS puro e TypeScript.
@@ -104,7 +104,7 @@ Não há framework de interface: o site é HTML semântico, CSS puro e TypeScrip
 - **Carregamento sob demanda:** o GSAP (cerca de 46 kB comprimidos) só é baixado na primeira interação e o Three.js (cerca de 126 kB comprimidos) só depois da primeira pintura e da checagem de GPU. O H1 e o botão do WhatsApp do hero entram só com CSS. A primeira tela não depende de JavaScript: a animação de entrada do hero é só CSS.
 - **Imagens:** WebP em duas larguras com `srcset`/`sizes`, `width` e `height` reais (sem salto de layout), `loading="lazy"` em tudo, exceto a fachada do hero.
 - **Economia de processamento:** a cena 3D e as cruzes de LED pausam quando saem da tela ou quando a aba fica em segundo plano; a resolução da cena é limitada (1,5x no celular, 2x no resto), a quantidade de cápsulas cai no celular e o laço de animação não aloca objetos. Só `transform`, `opacity`, `clip-path` e `stroke-dashoffset` são animados (a única exceção é a abertura do acordeão, que anima `grid-template-rows`).
-- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Sora e Figtree têm `preload`.
+- **Fontes:** só os conjuntos de caracteres latinos são carregados, com `font-display: swap`, e Fraunces e Figtree têm `preload`.
 - **Movimento reduzido:** com `prefers-reduced-motion` ativado no aparelho, ficam só fades curtos de opacidade; o hero mostra só a imagem do logo formado (sem cena 3D nem efeito de scroll), os títulos não se animam, a pilha de serviços não encolhe os cartões, a fachada aparece pronta e todo o conteúdo já está visível.
 - **Acessibilidade:** contraste WCAG AA nos textos, foco visível em todos os controles, abas no padrão WAI-ARIA com navegação por setas, menu em folha com foco preso e fechamento por Esc, link "Pular para o conteúdo", status com `aria-live` e elementos decorativos ocultos dos leitores de tela.
 
