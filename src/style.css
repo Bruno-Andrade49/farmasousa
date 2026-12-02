@@ -63,6 +63,68 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 88px;
+  /* site scrollbar in the pharmacy colours */
+  scrollbar-color: #1dba80 #eef6f2;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #eef6f2;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1dba80, #0b6b47);
+  border: 3px solid #eef6f2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b6b47;
+}
+
+/* hero scroll cue: a capsule outline with a green pellet sliding down */
+.hero__cue {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 48px;
+  margin: 2px auto 0;
+  border-radius: 999px;
+}
+.hero__cue::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 3px;
+  width: 26px;
+  height: 42px;
+  box-sizing: border-box;
+  border: 2px solid #0b6b47;
+  border-radius: 999px;
+}
+.hero__cue span {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 6px;
+  height: 10px;
+  margin-left: -3px;
+  border-radius: 999px;
+  background: #1dba80;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__cue span {
+    animation: cue 1.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+  }
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.hero__cue:focus-visible {
+  outline: 2px solid #0b6b47;
+  outline-offset: 4px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -720,7 +782,7 @@ html.is-menu-open .drawer {
   }
   /* the capsule sits in its own space above the word: height = what is left after word, text and button */
   .hero__art {
-    --ah: clamp(240px, calc(100svh - var(--top-h) - var(--word) * 0.95 - 215px), 640px);
+    --ah: clamp(220px, calc(100svh - var(--top-h) - var(--word) * 0.95 - 268px), 640px);
     width: auto;
     height: var(--ah);
     margin: 0 0 calc(var(--ah) * -0.14);

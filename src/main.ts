@@ -285,7 +285,7 @@ if (facadeLed) {
   for (let y = 0; y < 7; y++) {
     for (let x = 0; x < 7; x++) {
       const on = (x >= 2 && x <= 4) || (y >= 2 && y <= 4);
-      dots += `<circle class="led-dot${on ? ' on' : ''}" style="--d:${(Math.hypot(x - 3, y - 3) * 0.15).toFixed(2)}s" cx="${58 + x * 7 + 3.5}" cy="${172 + y * 7 + 3.5}" r="2.6"/>`;
+      dots += `<circle class="led-dot${on ? ' on' : ''}" style="--d:${(Math.hypot(x - 3, y - 3) * 0.15).toFixed(2)}s" cx="${58 + x * 7}" cy="${172 + y * 7}" r="2.6"/>`;
     }
   }
   facadeLed.innerHTML = dots;
