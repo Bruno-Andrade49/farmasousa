@@ -4,10 +4,6 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 
-/** Set by the FAB block below; the scroll handler calls it when the hero text fades away. */
-let syncFab: () => void = () => {};
-let heroGone = false;
-
 /* ---------- Links (also hard-coded in the HTML; this keeps a single source of truth) ---------- */
 $$<HTMLAnchorElement>('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.waMsgAttr)));
 $$<HTMLAnchorElement>('[data-maps]').forEach((a) => (a.href = BUSINESS.maps));
@@ -15,12 +11,10 @@ $$<HTMLAnchorElement>('[data-ig]').forEach((a) => (a.href = BUSINESS.instagram))
 $$<HTMLAnchorElement>('[data-fb]').forEach((a) => (a.href = BUSINESS.facebook));
 $$('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
-/* ---------- Open / closed status (Cabaceiras time) drives the labels, the hours list, the week and the facade ---------- */
+/* ---------- Open / closed status (Cabaceiras time) drives the labels, the hours list and the facade ---------- */
 const hoursList = $('[data-hours]');
-const hoursToday = $('[data-hours-today]');
 const where = $('[data-where]');
 let lastLabel = '';
-let lastDay = -1;
 function renderStatus() {
   const st = openStatus();
   if (st.label !== lastLabel) {
@@ -30,14 +24,10 @@ function renderStatus() {
       el.classList.toggle('is-closed', !st.open);
     });
     $$('[data-status-label]').forEach((el) => (el.textContent = st.label));
+    $$('[data-status-short]').forEach((el) => (el.textContent = st.short));
     // the facade follows the real status: open = day, closed = night
     where?.classList.toggle('night', !st.open);
     $$('[data-sign]').forEach((el) => (el.textContent = st.open ? 'ABERTO' : 'FECHADO'));
-  }
-  if (st.day !== lastDay) {
-    lastDay = st.day;
-    const week = $$('[data-week] span');
-    week.forEach((d, i) => d.classList.toggle('today', i === (st.day === 0 ? 6 : st.day - 1)));
   }
   if (hoursList && hoursList.dataset.day !== String(st.day)) {
     hoursList.dataset.day = String(st.day);
@@ -48,7 +38,6 @@ function renderStatus() {
           `<li class="${d === st.day ? 'is-today' : ''}"${d === st.day ? ' aria-current="date"' : ''}><b>${DAY_NAMES[d]}</b><span>${fmtRange(d)}</span></li>`,
       )
       .join('');
-    if (hoursToday) hoursToday.innerHTML = `<small>Hoje</small><b>${DAY_NAMES[st.day]}</b><span>${fmtRange(st.day)}</span>`;
   }
 }
 renderStatus();
@@ -61,19 +50,33 @@ const menuBtn = $<HTMLButtonElement>('[data-menu-toggle]');
 const menu = $('[data-menu]');
 const scrim = $('[data-scrim]');
 if (nav && menuBtn && menu) {
+  let lockY = 0;
   const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
-    if (open) root.style.setProperty('--drawer-top', `${Math.round(nav.getBoundingClientRect().bottom)}px`);
+    const was = root.classList.contains('is-menu-open');
+    if (open && !was) {
+      root.style.setProperty('--drawer-top', `${Math.round(nav.getBoundingClientRect().bottom)}px`);
+      // iOS Safari ignores overflow:hidden on the root: pin the body in place and restore the scroll on close
+      lockY = window.scrollY;
+      document.body.style.cssText = `position:fixed;top:-${lockY}px;width:100%`;
+    }
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     root.classList.toggle('is-menu-open', open);
     menu.toggleAttribute('inert', !open);
+    if (!open && was) {
+      // order matters: html class (overflow) first, then the body pin, then an instant scroll back
+      document.body.style.cssText = '';
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, lockY);
+      root.style.scrollBehavior = '';
+    }
   };
   menuBtn.addEventListener('click', () => setOpen(!isOpen()));
   scrim?.addEventListener('click', () => setOpen(false));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  // the drawer only exists below 960px: close it if the window grows past that
-  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+  // the drawer only exists below 1080px: close it if the window grows past that
+  window.matchMedia('(min-width: 1080px)').addEventListener('change', (e) => {
     if (e.matches && isOpen()) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
@@ -102,21 +105,6 @@ if (nav && menuBtn && menu) {
 const tabList = $('.docs__tabs');
 if (tabList) {
   const buttons = $$<HTMLButtonElement>('[role="tab"]', tabList);
-  const ind = $('.docs__ind', tabList);
-  const current = () => buttons.find((b) => b.getAttribute('aria-selected') === 'true') ?? buttons[0];
-  // equal-width tabs keep the indicator size fixed, so only its transform ever animates
-  const measure = () => {
-    buttons.forEach((b) => (b.style.minWidth = ''));
-    if (!window.matchMedia('(min-width: 768px)').matches) return; // phones: 2x2 grid, columns size the tabs
-    const w = Math.max(...buttons.map((b) => b.offsetWidth));
-    buttons.forEach((b) => (b.style.minWidth = `${w}px`));
-  };
-  const place = (btn: HTMLElement) => {
-    if (!ind) return;
-    ind.style.width = `${btn.offsetWidth}px`;
-    ind.style.height = `${btn.offsetHeight}px`;
-    ind.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
-  };
   const select = (btn: HTMLButtonElement, viaKeyboard = false) => {
     buttons.forEach((b) => {
       const on = b === btn;
@@ -126,10 +114,6 @@ if (tabList) {
       const panel = id ? document.getElementById(id) : null;
       if (panel) panel.hidden = !on;
     });
-    place(btn);
-    if (tabList.scrollWidth > tabList.clientWidth) {
-      tabList.scrollTo({ left: btn.offsetLeft - (tabList.clientWidth - btn.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
-    }
     if (viaKeyboard) btn.focus();
   };
   buttons.forEach((b, i) => {
@@ -145,37 +129,24 @@ if (tabList) {
       select(buttons[next], true);
     });
   });
-  const replace = () => {
-    measure();
-    place(current());
-  };
-  new ResizeObserver(replace).observe(tabList);
-  document.fonts.ready.then(replace);
 }
 
-/* ---------- Farmácia Popular pills: on phones a tap hops the pill and opens its full examples ---------- */
+/* ---------- Farmácia Popular list: 4 rows visible, the rest behind "Ver as 11 indicações" (all of it stays in the HTML) ---------- */
 {
-  const cells = $$('[data-pill]');
-  const setCell = (cell: HTMLElement, open: boolean) => {
-    cell.classList.toggle('is-open', open);
-    $('.pill__tap', cell)?.setAttribute('aria-expanded', String(open));
-  };
-  cells.forEach((cell) => {
-    const tap = $<HTMLButtonElement>('.pill__tap', cell);
-    const pill = $('.pill', cell);
-    if (!tap || !pill) return;
-    tap.addEventListener('click', () => {
-      const open = tap.getAttribute('aria-expanded') !== 'true';
-      cells.forEach((c) => c !== cell && setCell(c, false));
-      setCell(cell, open);
-      if (!reduced) {
-        pill.classList.remove('is-hop');
-        void pill.offsetWidth;
-        pill.classList.add('is-hop');
-      }
-    });
-    pill.addEventListener('animationend', () => pill.classList.remove('is-hop'));
-  });
+  const list = $('[data-fp-list]');
+  const more = $<HTMLButtonElement>('[data-fp-more]');
+  const label = $('[data-fp-more-label]');
+  if (list && more && label) {
+    const total = $$('li', list).length;
+    const set = (open: boolean) => {
+      list.classList.toggle('is-collapsed', !open);
+      more.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Ver menos' : `Ver as ${total} indicações`;
+    };
+    more.hidden = false;
+    set(false);
+    more.addEventListener('click', () => set(more.getAttribute('aria-expanded') !== 'true'));
+  }
 }
 
 /* ---------- Section headings: words rise out of a mask, like the hero H1 (once, when they enter the screen) ---------- */
@@ -223,12 +194,11 @@ if (!reduced) {
   });
 }
 
-/* ---------- Dúvidas: accordion below 1080px (animated rows 0fr -> 1fr), plain open grid above ---------- */
+/* ---------- Dúvidas: hairline accordion at every size (animated rows 0fr -> 1fr), first item open ---------- */
 {
   const faq = $('[data-faq]');
   if (faq) {
     const items = $$<HTMLDetailsElement>('details.qa', faq);
-    const wide = window.matchMedia('(min-width: 1080px)');
     const timers = new WeakMap<HTMLDetailsElement, number>();
     const openItem = (d: HTMLDetailsElement) => {
       window.clearTimeout(timers.get(d));
@@ -244,27 +214,15 @@ if (!reduced) {
         window.setTimeout(() => (d.open = false), reduced ? 0 : 300),
       );
     };
-    const apply = () => {
-      faq.classList.toggle('is-acc', !wide.matches);
-      items.forEach((d, i) => {
-        window.clearTimeout(timers.get(d));
-        const sum = $<HTMLElement>('summary', d);
-        if (sum) sum.tabIndex = wide.matches ? -1 : 0;
-        const on = wide.matches || i === 0;
-        d.open = on;
-        d.classList.toggle('is-open', on);
-      });
-    };
-    items.forEach((d) =>
+    items.forEach((d, i) => {
+      d.open = i === 0;
+      d.classList.toggle('is-open', i === 0);
       $('summary', d)?.addEventListener('click', (e) => {
         e.preventDefault();
-        if (wide.matches) return;
         if (d.classList.contains('is-open')) closeItem(d);
         else openItem(d);
-      }),
-    );
-    apply();
-    wide.addEventListener('change', apply);
+      });
+    });
   }
 }
 
@@ -320,18 +278,7 @@ if (!reduced) {
   }
 }
 
-/* ---------- LED crosses: 13x13 SVG fallback (hero, CTA) and the 7x7 sign on the facade ---------- */
-$$<SVGSVGElement>('[data-led]').forEach((svg) => {
-  let dots = '';
-  for (let y = 0; y < 13; y++) {
-    for (let x = 0; x < 13; x++) {
-      const on = (x >= 4 && x <= 8) || (y >= 4 && y <= 8);
-      const d = (Math.hypot(x - 6, y - 6) * 0.12).toFixed(2);
-      dots += `<circle cx="${x + 0.5}" cy="${y + 0.5}" r=".36"${on ? ' class="on"' : ''} style="--d:${d}s"/>`;
-    }
-  }
-  svg.innerHTML = dots;
-});
+/* ---------- LED cross on the facade sign (7x7) ---------- */
 const facadeLed = $('[data-facade-led]');
 if (facadeLed) {
   let dots = '';
@@ -342,18 +289,6 @@ if (facadeLed) {
     }
   }
   facadeLed.innerHTML = dots;
-}
-{
-  // pause the blinking while a sign is off screen or the tab is in the background
-  const boxes = $$('.ledcard');
-  const visible = new Set<Element>();
-  const sync = () => boxes.forEach((b) => b.classList.toggle('is-off', document.hidden || !visible.has(b)));
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-    sync();
-  });
-  boxes.forEach((b) => io.observe(b));
-  document.addEventListener('visibilitychange', sync);
 }
 
 /* ---------- Scroll-driven UI: progress bar and back-to-top ring (zero-dependency, rAF-throttled) ---------- */
@@ -369,16 +304,6 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
   const updateScroll = () => {
     rafId = 0;
     const y = window.scrollY;
-    if (heroEl) {
-      // the hero text fades out in the first half of the hero scroll: from then on the hero button no longer counts
-      const r = heroEl.getBoundingClientRect();
-      const p = (-r.top) / Math.max(1, r.height - window.innerHeight);
-      const gone = !reduced && (p > 0.5 || r.bottom <= 0);
-      if (gone !== heroGone) {
-        heroGone = gone;
-        syncFab();
-      }
-    }
     if (toTop) {
       const nextShown = y > window.innerHeight * 0.9;
       if (nextShown !== shown) {
@@ -430,22 +355,21 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
   });
 }
 
-/* ---------- One-shot triggers: the delivery bike and the facade drawing start when they enter the viewport ---------- */
+/* ---------- One-shot trigger: the facade drawing starts when it enters the viewport ---------- */
 {
-  const roads = $$('[data-road]');
   const scene = $('.scene', where ?? document);
-  if (scene && !reduced) scene.classList.add('draw-ready');
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
+  if (scene && !reduced) {
+    scene.classList.add('draw-ready');
+    const io = new IntersectionObserver(
+      ([e]) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add(e.target.matches('.scene') ? 'is-drawn' : 'is-in');
-        io.unobserve(e.target);
-      }),
-    { threshold: 0.35 },
-  );
-  roads.forEach((r) => io.observe(r));
-  if (scene) io.observe(scene);
+        scene.classList.add('is-drawn');
+        io.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(scene);
+  }
 }
 
 /* ---------- A loja: filters, arrows and mouse drag over a native scroll-snap carousel ---------- */
@@ -471,7 +395,7 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
         if (!img || s.hidden) continue;
         const r = s.getBoundingClientRect();
         const p = Math.max(-1, Math.min(1, (r.left + r.width / 2 - gc) / (g.width / 2 + r.width / 2)));
-        img.style.transform = `translate3d(${(p * 6).toFixed(2)}%,0,0)`;
+        img.style.transform = `translate3d(${(p * 5).toFixed(2)}%,0,0) scale(1.12)`;
       }
     };
     const queueParallax = () => {
@@ -483,7 +407,7 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     gallery.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows, { passive: true });
     new ResizeObserver(updateArrows).observe(track);
-    const stepBy = () => (shots.find((s) => !s.hidden)?.offsetWidth ?? 320) + 16;
+    const stepBy = () => (shots.find((s) => !s.hidden)?.offsetWidth ?? 300) + 16;
     prev.addEventListener('click', () => gallery.scrollBy({ left: -stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
     next.addEventListener('click', () => gallery.scrollBy({ left: stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
 
@@ -491,7 +415,7 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     const applyFilter = (f: string) => {
       shots.forEach((s) => {
         const cat = s.dataset.cat;
-        const show = f === 'all' || cat === f || cat === 'rate';
+        const show = f === 'all' || cat === f;
         window.clearTimeout(timers.get(s));
         if (show && s.hidden) {
           s.hidden = false;
@@ -579,11 +503,8 @@ const fab = $('.fab');
 const fpBadge = $<HTMLAnchorElement>('[data-fp-badge]');
 if (fab) {
   const onScreen = new Set<Element>();
-  syncFab = () => {
-    let away = false;
-    onScreen.forEach((el) => {
-      if (!(heroGone && el.matches('.cta-pill'))) away = true;
-    });
+  const syncFab = () => {
+    const away = onScreen.size > 0;
     fab.classList.toggle('is-away', away);
     toTop?.classList.toggle('is-low', away);
     // the Farmácia Popular badge also steps aside so it never covers a main button
@@ -619,11 +540,6 @@ if (fpBadge && fpSection) {
   }
 }
 
-/* ---------- Nav: dark pill while the hero is on screen ---------- */
-if (nav && heroEl) {
-  new IntersectionObserver(([entry]) => nav.classList.toggle('is-dark', entry.isIntersecting), { rootMargin: '-88px 0px 0px 0px' }).observe(heroEl);
-}
-
 /* ---------- Anchors: native smooth scroll (CSS) plus accessible focus on the target ---------- */
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -647,7 +563,7 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ---------- Hero 3D: the FS+ mark from capsules, only with a real GPU and after the first paint ---------- */
+/* ---------- Hero 3D: the open capsule, only with a real GPU and after the first paint ---------- */
 const idle = (cb: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(cb, { timeout: 2500 }) : globalThis.setTimeout(cb, 400));
 
 /** Asks a Web Worker (OffscreenCanvas) whether WebGL is backed by a real GPU; software renderers count as "no GPU". */
@@ -679,15 +595,15 @@ const wireHeroScroll = () => {
   if (heroApi && motionMod && !reduced) motionMod.bindHeroScroll(heroApi.setScroll);
 };
 
-const canvas = $<HTMLCanvasElement>('[data-pills]');
+const canvas = $<HTMLCanvasElement>('[data-capsule]');
 if (canvas && heroEl && !reduced) {
   requestAnimationFrame(() =>
     requestAnimationFrame(() =>
       idle(async () => {
         if (!(await detectGpu())) return; // keeps the poster image
         try {
-          const { mountPillLogo } = await import('./scene/pillLogo');
-          heroApi = await mountPillLogo(canvas, { anchor: $<HTMLElement>('.hero__poster'), onFirstFrame: () => heroEl.classList.add('is-3d') });
+          const { mountCapsule } = await import('./scene/capsule');
+          heroApi = mountCapsule(canvas, { onFirstFrame: () => heroEl.classList.add('is-3d') });
           wireHeroScroll();
         } catch {
           // WebGL unavailable: the poster image stays

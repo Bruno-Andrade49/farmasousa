@@ -70,8 +70,15 @@ const svg = (vb, body, title) =>
 `;
 const WS = 0.42; // wordmark cap height relative to the mark (measured on the storefront sign)
 const wordX = 132;
-// lowercase letters read low when the cap-height box is centred: lift the word 2.5 units (optical correction)
-const wordY = 50 - (100 * WS) / 2 - 2.5;
+// Vertical centring: the word is mostly lowercase, so a cap-height box looks low next to the mark. The word's optical
+// centre is the mean of the cap-height centre and the x-height centre, and it is placed on the mark's centre (y = 50).
+const probe = (ch) => poppins600.getPath(ch, 0, 0, 1000).getBoundingBox();
+const capU = -probe('H').y1; // cap height, font units at size 1000
+const xhU = (-probe('x').y1 / capU) * 100; // x-height in word units (cap height = 100, baseline = 100)
+const capCentre = 50; // word units, y down: cap top = 0, baseline = 100
+const xCentre = 100 - xhU / 2;
+const wordCentre = (capCentre + xCentre) / 2;
+const wordY = +(50 - WS * wordCentre).toFixed(2);
 const word = (farmaFill, sousaFill) =>
   `<g transform="translate(${wordX} ${wordY}) scale(${WS})"><path d="${farma.d}" fill="${farmaFill}"/><path d="${sousa.d}" fill="${sousaFill}"/></g>`;
 const fullW = Math.ceil(wordX + sousa.right * WS + 2);
@@ -86,5 +93,9 @@ const barrosBody = (ink) =>
 fs.writeFileSync('public/brand/barros-software-light.svg', svg(`0 -14 ${bw} 126`, barrosBody(C.white), 'BarrosSoftware'));
 fs.writeFileSync('public/brand/barros-software-dark.svg', svg(`0 -14 ${bw} 126`, barrosBody('#0D0D0F'), 'BarrosSoftware'));
 
+// ink check in SVG units (icon centre y = 50): cap-height centre, x-height centre and their mean
+const capC = wordY + WS * capCentre;
+const xC = wordY + WS * xCentre;
+console.log(`logo centring: x-height/cap = ${(xhU / 100).toFixed(3)}; cap centre ${capC.toFixed(2)}, x centre ${xC.toFixed(2)}, mean ${((capC + xC) / 2).toFixed(2)} vs icon 50 (delta ${(((capC + xC) / 2) - 50).toFixed(2)})`);
 console.log('full logo width', fullW);
 console.log('FS right', FS.right, 'word width', sousa.right, 'barros width', software.right);
