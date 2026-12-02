@@ -58,7 +58,7 @@ export function openStatus(date = new Date()) {
   return {
     open: false,
     label: `Fechado · abre ${next === 0 ? 'domingo' : 'amanhã'} às ${fmt(HOURS[next][0])}`,
-    short: `Fechado · abre ${fmtShort(HOURS[next][0])}`,
+    short: `Fechado · abre ${next === 0 ? 'dom.' : 'amanhã'} ${fmtShort(HOURS[next][0])}`,
     day,
   };
 }

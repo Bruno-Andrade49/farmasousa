@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Página não encontrada | FarmaSousa</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f3faf6" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="%SITE_URL%favicon.svg" type="image/svg+xml" />
     <!-- Self-contained on purpose: this page can be served at any path, so it uses only absolute links and inline styles -->
     <style>
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2'); }
       * { box-sizing: border-box; }
       html, body { margin: 0; min-height: 100%; }
       body {
@@ -16,9 +18,9 @@
         display: grid;
         place-items: center;
         padding: 24px;
-        background: #f3faf6;
+        background: #ffffff;
         color: #4a5a7a;
-        font: 450 17px/1.6 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font: 400 16px/1.6 'Poppins', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       main { width: min(640px, 100%); }
@@ -34,7 +36,7 @@
       h1 {
         margin: 18px 0 0;
         color: #0a2a5e;
-        font: 560 clamp(44px, 11vw, 80px) / 1 'Fraunces Variable', 'Fraunces', Georgia, serif;
+        font: 600 clamp(40px, 10vw, 72px) / 1.05 'Poppins', system-ui, sans-serif;
         letter-spacing: -0.02em;
         text-wrap: balance;
       }

@@ -30,6 +30,7 @@ function renderStatus() {
       el.classList.toggle('is-closed', !st.open);
     });
     $$('[data-status-label]').forEach((el) => (el.textContent = st.label));
+    $$('[data-status-short]').forEach((el) => (el.textContent = st.short));
     // the facade follows the real status: open = day, closed = night
     where?.classList.toggle('night', !st.open);
     $$('[data-sign]').forEach((el) => (el.textContent = st.open ? 'ABERTO' : 'FECHADO'));
@@ -593,7 +594,7 @@ if (fab) {
     entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
     syncFab();
   });
-  $$('.cta-pill, .act--main, .order__ctas, [data-cta], .footer').forEach((el) => io.observe(el));
+  $$('.cta-pill, .act--main, .order__ctas, .fp .btn--light, [data-cta], .footer').forEach((el) => io.observe(el));
 }
 
 /* ---------- Floating Farmácia Popular badge: hidden over the hero, docks at #farmacia-popular ---------- */

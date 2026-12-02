@@ -120,12 +120,14 @@ export async function mountPillLogo(canvas: HTMLCanvasElement, opts: PillLogoOpt
   fill.position.set(3, 2, 3);
   scene.add(fill);
 
-  const step = small ? 12 : 9.5;
+  // phones: capsules 1.35x bigger and a coarser sampling step (same fill, fewer and more readable fragments)
+  const k = small ? 1.35 : 1;
+  const step = small ? 16.2 : 9.5;
   const pts = await sampleMark(step);
   const N = pts.length;
 
   // two-tone capsule geometry (vertex colours split at y=0; tinted per instance)
-  const geo = new THREE.CapsuleGeometry(0.024, 0.04, 4, 10);
+  const geo = new THREE.CapsuleGeometry(0.024 * k, 0.04 * k, 4, 10);
   const gp = geo.attributes.position;
   const vc: number[] = [];
   for (let k = 0; k < gp.count; k++) {
