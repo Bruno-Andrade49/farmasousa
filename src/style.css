@@ -583,6 +583,7 @@ html.is-menu-open .drawer {
 
 /* ---------- Hero ---------- */
 .hero {
+  --aw: min(94vw, calc(44svh * 1.25));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -617,9 +618,9 @@ html.is-menu-open .drawer {
   position: relative;
   z-index: 2;
   order: -1;
-  width: min(94vw, calc(44svh * 1.25));
+  width: var(--aw);
   aspect-ratio: 1.25;
-  margin-bottom: -2.5svh;
+  margin-bottom: calc(var(--aw) / 1.25 * -0.1); /* the box has empty margins: pull the word up so the gap to the pellets is ~28px */
   pointer-events: none;
 }
 .hero__poster,
@@ -701,8 +702,8 @@ html.is-menu-open .drawer {
 }
 /* short phones (e.g. 320x568): a smaller capsule keeps word, text and button on one screen */
 @media (max-width: 767px) and (max-height: 640px) {
-  .hero__art {
-    width: calc(28svh * 1.25);
+  .hero {
+    --aw: calc(28svh * 1.25);
   }
   .hero__foot {
     gap: 8px;
@@ -711,36 +712,26 @@ html.is-menu-open .drawer {
 }
 @media (min-width: 768px) {
   .hero {
-    height: calc(100svh - var(--top-h));
-    min-height: 560px;
-    max-height: 1040px;
-    padding-top: 0;
-  }
-  .hero__stage {
-    display: grid;
-    place-items: center;
-    flex: 1;
-    min-height: 0;
+    padding-top: 12px;
+    --word: min(14.5vw, 19svh);
   }
   .hero__word {
-    grid-area: 1 / 1;
-    font-size: clamp(56px, 14.5vw, 260px);
-    transform: translateY(16%);
+    font-size: min(var(--word), 260px);
   }
+  /* the capsule sits in its own space above the word: height = what is left after word, text and button */
   .hero__art {
-    grid-area: 1 / 1;
-    align-self: start;
-    order: 0;
+    --ah: clamp(240px, calc(100svh - var(--top-h) - var(--word) * 0.95 - 215px), 640px);
     width: auto;
-    height: min(94%, 640px);
-    margin: 0;
+    height: var(--ah);
+    margin: 0 0 calc(var(--ah) * -0.14);
   }
   .hero__foot {
-    gap: 14px;
-    margin-top: 0;
-    padding-bottom: clamp(20px, 5vh, 44px);
+    gap: 12px;
+    margin-top: 10px;
+    padding-bottom: clamp(16px, 3svh, 36px);
   }
   .hero__lead {
+    max-width: 46ch;
     font-size: 15.5px;
   }
   .hero__foot .st {
@@ -751,17 +742,6 @@ html.is-menu-open .drawer {
   }
   .hero .st__short {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .hero__word {
-    animation-name: rise-d;
-  }
-}
-@keyframes rise-d {
-  from {
-    opacity: 0;
-    transform: translateY(calc(16% + 14px));
   }
 }
 

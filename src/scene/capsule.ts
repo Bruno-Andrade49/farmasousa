@@ -121,7 +121,7 @@ export function mountCapsule(canvas: HTMLCanvasElement, o: CapsuleOptions = {}):
     cur.y += (target.y - cur.y) * 0.05;
     rig.rotation.y = cur.x * 0.6 + Math.sin(t * 0.5) * 0.08;
     rig.rotation.x = cur.y * 0.4;
-    rig.position.y = cfg.y + Math.sin(t * 0.8) * 0.06 - scroll * 0.3;
+    rig.position.y = cfg.y + Math.sin(t * 0.8) * 0.06 + scroll * 0.3;
     const gap = Math.max(0, A.position.y - B.position.y - 1.1);
     for (const p of pellets) {
       const k = (p.t + t * 0.08 * p.sp) % 1;
