@@ -472,41 +472,34 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     prev.addEventListener('click', () => gallery.scrollBy({ left: -stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
     next.addEventListener('click', () => gallery.scrollBy({ left: stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
 
-    const timers = new Map<HTMLElement, number>();
+    let activeFilter = 'all';
+    let filterTimer = 0;
     const applyFilter = (f: string) => {
-      shots.forEach((s) => {
-        const cat = s.dataset.cat;
-        const show = f === 'all' || cat === f;
-        window.clearTimeout(timers.get(s));
-        if (show && s.hidden) {
-          s.hidden = false;
-          s.classList.add('is-out');
-          void s.offsetWidth;
+      if (f === activeFilter) return;
+      activeFilter = f;
+      window.clearTimeout(filterTimer);
+
+      const swap = () => {
+        shots.forEach((s) => {
+          const show = f === 'all' || s.dataset.cat === f;
+          s.hidden = !show;
           s.classList.remove('is-out');
-        } else if (show) {
-          s.classList.remove('is-out');
-        } else if (!s.hidden) {
-          s.classList.add('is-out');
-          timers.set(
-            s,
-            window.setTimeout(
-              () => {
-                s.hidden = true;
-                updateArrows();
-              },
-              reduced ? 0 : 220,
-            ),
-          );
-        }
-      });
-      gallery.scrollTo({ left: 0 });
-      window.setTimeout(
-        () => {
-          updateArrows();
-          queueParallax();
-        },
-        reduced ? 0 : 240,
-      );
+        });
+        gallery.scrollTo({ left: 0, behavior: 'auto' });
+        updateArrows();
+        queueParallax();
+      };
+
+      if (reduced) {
+        swap();
+        return;
+      }
+
+      track.classList.add('is-swapping');
+      filterTimer = window.setTimeout(() => {
+        swap();
+        requestAnimationFrame(() => track.classList.remove('is-swapping'));
+      }, 145);
     };
     const filters = $$<HTMLButtonElement>('[data-filter]');
     filters.forEach((b) =>

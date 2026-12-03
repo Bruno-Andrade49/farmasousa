@@ -190,18 +190,19 @@ export function initPreloader(options: PreloaderOptions = {}): void {
       shadowEl.style.transform = `scaleX(${(1 + pSplit * 0.9).toFixed(3)})`;
     }
 
-    // 2. Janela/Portal SVG cilíndrica sincronizada exatamente entre as duas metades (sem vazar na emenda)
-    // Cresce do centro (0px) encaixada por trás das bordas internas das metades e depois mergulha para 100vw x 100vh
+    // 2. Janela/Portal SVG arredondado (pílula -> círculo perfeito) sincronizado com as metades
+    // Abre em formato oval/pílula dentro da cápsula e expande como um círculo puro até cobrir toda a tela
     const overlap = Math.min(10, splitX * 0.25);
-    const portalHalfW = splitX > 1 ? splitX + overlap + (vw * 0.56 - splitX) * pDive : 0;
-    const portalW = Math.min(vw + 4, portalHalfW * 2);
-    const portalH = peekH + (vh + 4 - peekH) * pDive;
+    const maxDia = Math.hypot(vw, vh) + 48;
+    const baseW = splitX > 1 ? (splitX + overlap) * 2 : 0;
+    const portalW = baseW + (maxDia - baseW) * pDive;
+    const portalH = peekH + (maxDia - peekH) * pDive;
     const portalCy = cy + (vh * 0.5 - cy) * pDive;
     const portalX = cx - portalW * 0.5;
     const portalY = portalCy - portalH * 0.5;
-    // Cilindro reto encaixado nas metades durante a abertura, arredondando levemente só no início do mergulho
-    const portalR = 24 * Math.sin(Math.PI * pDive);
-    const rimOpacity = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 1.6));
+    // Raio sempre igual à metade do menor lado: pílula arredondada na abertura -> círculo perfeito no mergulho
+    const portalR = Math.min(portalW, portalH) * 0.5;
+    const rimOpacity = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 1.45));
 
     setPortalRect(portalX, portalY, portalW, portalH, portalR, rimOpacity);
 

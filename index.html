@@ -55,8 +55,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- fonts & capsule preloader assets start downloading with HTML -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-opsz-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2" />
     <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/preloader/capsule-left.webp" />
     <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/preloader/capsule-right.webp" />
     <link rel="stylesheet" href="/src/style.css" />
@@ -357,7 +356,7 @@
       <!-- HERO -->
       <section class="hero" id="inicio" data-hero>
         <div class="hero__stage">
-          <h1 class="hero__word" aria-label="FarmaSousa, farmácia na Roliúde Nordestina em Cabaceiras"><span aria-hidden="true">Farma<b>Sousa</b></span></h1>
+          <h1 class="hero__word" aria-label="FarmaSousa, farmácia na Roliúde Nordestina em Cabaceiras"><span class="sr-only">FarmaSousa</span><svg class="hero__word-svg" viewBox="8 10 558 77" aria-hidden="true"><path fill="#27C58B" d="M8.4 12.17H44.04V25.5H21.92V38.54H42.04V51.68H21.92V71.56Q21.92 84 8.90 84H8.4ZM89.29 36.73L89.29 30.88L102.58 30.88L102.58 84L89.29 84L89.29 78.38Q85.39 82.10 81.46 83.73Q77.53 85.37 72.94 85.37Q62.63 85.37 55.11 77.38Q47.59 69.40 47.59 57.54Q47.59 45.23 54.87 37.37Q62.15 29.51 72.55 29.51Q77.33 29.51 81.53 31.31Q85.73 33.12 89.29 36.73M75.28 41.81Q69.08 41.81 64.98 46.18Q60.88 50.55 60.88 57.39Q60.88 64.27 65.05 68.72Q69.23 73.16 75.33 73.16Q81.63 73.16 85.78 68.79Q89.93 64.42 89.93 57.34Q89.93 50.41 85.78 46.11Q81.63 41.81 75.28 41.81M110.73 84L110.73 30.88L122.15 30.88L122.15 37.56Q124.01 33.61 127.08 31.56Q130.16 29.51 133.82 29.51Q136.41 29.51 139.24 30.88L135.09 42.35Q132.75 41.18 131.23 41.18Q128.16 41.18 126.03 44.99Q123.91 48.79 123.91 59.93L123.96 62.52L123.96 84M143.54 84L143.54 30.88L156.92 30.88L156.92 36.98Q160.33 33.22 164.51 31.36Q168.68 29.51 173.61 29.51Q178.60 29.51 182.60 31.95Q186.60 34.39 189.04 39.08Q192.22 34.39 196.83 31.95Q201.45 29.51 206.92 29.51Q212.58 29.51 216.88 32.14Q221.17 34.78 223.05 39.03Q224.93 43.28 224.93 52.85L224.93 84L211.51 84L211.51 57.05Q211.51 48.01 209.26 44.82Q207.01 41.62 202.52 41.62Q199.10 41.62 196.39 43.57Q193.68 45.52 192.36 48.97Q191.05 52.41 191.05 60.03L191.05 84L177.62 84L177.62 58.27Q177.62 51.14 176.57 47.94Q175.52 44.74 173.42 43.18Q171.32 41.62 168.34 41.62Q165.02 41.62 162.31 43.59Q159.60 45.57 158.26 49.14Q156.92 52.70 156.92 60.37L156.92 84M274.69 36.73L274.69 30.88L287.97 30.88L287.97 84L274.69 84L274.69 78.38Q270.78 82.10 266.85 83.73Q262.92 85.37 258.33 85.37Q248.03 85.37 240.51 77.38Q232.99 69.40 232.99 57.54Q232.99 45.23 240.26 37.37Q247.54 29.51 257.94 29.51Q262.72 29.51 266.92 31.31Q271.12 33.12 274.69 36.73M260.67 41.81Q254.47 41.81 250.37 46.18Q246.27 50.55 246.27 57.39Q246.27 64.27 250.44 68.72Q254.62 73.16 260.72 73.16Q267.02 73.16 271.17 68.79Q275.32 64.42 275.32 57.34Q275.32 50.41 271.17 46.11Q267.02 41.81 260.67 41.81"/><path fill="#0E3E7C" d="M339.86 21.94L329.75 30.88Q324.43 23.45 318.91 23.45Q316.22 23.45 314.51 24.89Q312.80 26.33 312.80 28.14Q312.80 29.95 314.03 31.56Q315.69 33.71 324.04 40.79Q331.85 47.33 333.51 49.04Q337.66 53.24 339.39 57.07Q341.13 60.90 341.13 65.45Q341.13 74.28 335.02 80.04Q328.92 85.81 319.10 85.81Q311.44 85.81 305.75 82.05Q300.06 78.29 296.01 70.23L307.48 63.30Q312.66 72.82 319.40 72.82Q322.91 72.82 325.30 70.77Q327.70 68.72 327.70 66.03Q327.70 63.59 325.89 61.15Q324.08 58.71 317.93 53.68Q306.21 44.11 302.79 38.91Q299.38 33.71 299.38 28.53Q299.38 21.06 305.07 15.71Q310.75 10.37 319.10 10.37Q324.47 10.37 329.33 12.86Q334.19 15.35 339.86 21.94M375.50 29.51Q383.02 29.51 389.63 33.27Q396.25 37.03 399.96 43.47Q403.67 49.92 403.67 57.39Q403.67 64.91 399.94 71.45Q396.20 77.99 389.76 81.68Q383.31 85.37 375.55 85.37Q364.12 85.37 356.04 77.24Q347.96 69.11 347.96 57.49Q347.96 45.04 357.09 36.73Q365.10 29.51 375.50 29.51M375.69 42.06Q369.49 42.06 365.37 46.38Q361.24 50.70 361.24 57.44Q361.24 64.37 365.32 68.67Q369.39 72.96 375.64 72.96Q381.89 72.96 386.04 68.62Q390.19 64.27 390.19 57.44Q390.19 50.60 386.12 46.33Q382.04 42.06 375.69 42.06M412.31 52.99L412.31 30.88L425.79 30.88L425.79 56.46Q425.79 63.93 426.81 66.84Q427.84 69.74 430.11 71.35Q432.38 72.96 435.70 72.96Q439.02 72.96 441.34 71.38Q443.66 69.79 444.78 66.71Q445.61 64.42 445.61 56.90L445.61 30.88L458.99 30.88L458.99 53.38Q458.99 67.30 456.79 72.43Q454.11 78.68 448.88 82.02Q443.66 85.37 435.60 85.37Q426.86 85.37 421.47 81.46Q416.07 77.55 413.87 70.57Q412.31 65.74 412.31 52.99M502.69 38.30L494.44 46.55Q489.41 41.57 485.31 41.57Q483.06 41.57 481.79 42.52Q480.52 43.47 480.52 44.89Q480.52 45.96 481.33 46.87Q482.13 47.77 485.31 49.33L490.19 51.77Q497.90 55.58 500.78 59.54Q503.67 63.49 503.67 68.81Q503.67 75.89 498.47 80.63Q493.27 85.37 484.53 85.37Q472.90 85.37 465.97 76.29L474.17 67.35Q476.52 70.08 479.67 71.77Q482.82 73.45 485.26 73.45Q487.89 73.45 489.51 72.18Q491.12 70.91 491.12 69.25Q491.12 66.18 485.31 63.25L480.81 61Q467.92 54.51 467.92 44.74Q467.92 38.44 472.78 33.98Q477.64 29.51 485.21 29.51Q490.38 29.51 494.95 31.78Q499.52 34.05 502.69 38.30M551.22 36.73L551.22 30.88L564.50 30.88L564.50 84L551.22 84L551.22 78.38Q547.32 82.10 543.38 83.73Q539.45 85.37 534.86 85.37Q524.56 85.37 517.04 77.38Q509.52 69.40 509.52 57.54Q509.52 45.23 516.80 37.37Q524.07 29.51 534.47 29.51Q539.26 29.51 543.46 31.31Q547.66 33.12 551.22 36.73M537.21 41.81Q531.01 41.81 526.91 46.18Q522.80 50.55 522.80 57.39Q522.80 64.27 526.98 68.72Q531.15 73.16 537.26 73.16Q543.56 73.16 547.71 68.79Q551.86 64.42 551.86 57.34Q551.86 50.41 547.71 46.11Q543.56 41.81 537.21 41.81"/></svg></h1>
           <div class="hero__art" aria-hidden="true">
             <img class="hero__poster" src="/3d/hero-capsule.webp" srcset="/3d/hero-capsule-550.webp 550w, /3d/hero-capsule.webp 1100w" sizes="(max-width: 767px) 80vw, 640px" width="1100" height="880" fetchpriority="high" decoding="async" alt="" />
             <canvas class="hero__canvas" data-capsule></canvas>
@@ -365,7 +364,7 @@
         </div>
         <div class="hero__foot">
           <p class="st" data-status><b aria-hidden="true"></b><span class="st__long" data-status-label>Consultando horário…</span><span class="st__short" data-status-short aria-hidden="true"></span></p>
-          <p class="hero__lead">Sua farmácia na Roliúde Nordestina: remédios, Farmácia Popular e entrega grátis no Centro de Cabaceiras.</p>
+          <p class="hero__lead">Sua farmácia na Roliúde Nordestina: remédios, Farmácia Popular e entrega grátis em Cabaceiras.</p>
           <a class="btn btn--green btn--lg cta-pill" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Pedir no WhatsApp
           </a>
@@ -562,10 +561,6 @@
               <p class="store__eyebrow" data-reveal>A loja por dentro</p>
               <h2 data-split>Tudo num balcão só, no Centro de Cabaceiras.</h2>
             </div>
-            <div class="store__meta" data-reveal>
-              <p class="lead">Medicamentos, higiene, mamãe e bebê e fraldas. Fotos reais da nossa unidade na R. Inácio Gomes Meira, 30.</p>
-              <a class="tlink" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Como chegar no Google Maps ↗</a>
-            </div>
           </div>
           <div class="store__bar" data-reveal>
             <div class="filters" role="group" aria-label="Filtrar fotos por setor">
@@ -738,43 +733,183 @@
           <div class="where__grid">
             <div class="scene">
               <div class="sun" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
-              <svg class="facade" viewBox="0 0 640 450" role="img" aria-label="Ilustração da fachada da FarmaSousa: paredes verdes, toldo vermelho, letreiro com o logo, cruz de LED e portas de vidro">
-                <defs><clipPath id="glass"><rect x="122" y="236" width="396" height="168" /></clipPath></defs>
+              <svg class="facade" viewBox="0 0 640 450" role="img" aria-label="Ilustração da entrada da FarmaSousa: pilares verdes com logo e placa 237, toldo vermelho com selo, letreiro FS+ FarmaSousa, portas de vidro com faixa verde e balizadores amarelos na calçada">
+                <defs>
+                  <clipPath id="glass"><rect x="118" y="202" width="404" height="204" /></clipPath>
+                  <linearGradient id="glassDayGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c424d" />
+                    <stop offset="55%" stop-color="#3c5663" />
+                    <stop offset="100%" stop-color="#263943" />
+                  </linearGradient>
+                  <linearGradient id="glassNightGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe7a3" />
+                    <stop offset="100%" stop-color="#f7cf6d" />
+                  </linearGradient>
+                  <linearGradient id="awnRedGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dc3239" />
+                    <stop offset="52%" stop-color="#c6242b" />
+                    <stop offset="100%" stop-color="#a2181f" />
+                  </linearGradient>
+                </defs>
                 <g class="fill">
-                  <rect x="0" y="404" width="640" height="46" fill="#cfd6dc" />
-                  <rect x="0" y="404" width="640" height="8" fill="#b7c0c8" />
-                  <rect x="24" y="22" width="592" height="44" rx="6" fill="#fff" />
-                  <rect x="42" y="66" width="556" height="338" fill="#1dba80" />
-                  <rect x="42" y="66" width="556" height="12" fill="#17a36f" />
-                  <rect x="116" y="160" width="408" height="62" rx="10" fill="#e2f3ea" />
-                  <rect class="glass-day" x="122" y="236" width="396" height="168" fill="#bfdce6" />
-                  <rect class="glass-night" x="122" y="236" width="396" height="168" fill="#ffe7a8" />
-                  <g clip-path="url(#glass)" fill="#fff" opacity=".45"><path d="M150 236h60L90 404H30Z"/><path d="M300 236h24L204 404h-24Z"/><path d="M430 236h50L360 404h-50Z"/></g>
-                  <rect x="122" y="302" width="396" height="20" fill="#1dba80" opacity=".9" />
-                  <rect x="136" y="378" width="64" height="18" rx="4" fill="#d7262e" />
-                  <rect x="440" y="378" width="64" height="18" rx="4" fill="#d7262e" />
-                  <rect x="52" y="166" width="54" height="54" rx="9" fill="#0c1d3d" />
-                  <g data-facade-led></g>
-                  <rect x="60" y="232" width="40" height="22" rx="5" fill="#10213f" />
+                  <!-- Calçada e meio-fio -->
+                  <rect x="0" y="406" width="640" height="44" fill="#d5dce2" />
+                  <rect x="0" y="406" width="640" height="7" fill="#bac3cc" />
+
+                  <!-- Platibanda superior branca -->
+                  <rect x="20" y="26" width="600" height="32" rx="4" fill="#edf2f1" />
+                  <rect x="28" y="54" width="584" height="4" fill="#cfd8d6" />
+
+                  <!-- Pilares laterais verdes (iguais à entrada real) -->
+                  <rect x="28" y="58" width="88" height="348" fill="#2f9a73" />
+                  <rect x="524" y="58" width="88" height="348" fill="#2f9a73" />
+                  <rect x="28" y="58" width="88" height="10" fill="#24805e" />
+                  <rect x="524" y="58" width="88" height="10" fill="#24805e" />
+
+                  <!-- Pilar esquerdo: logo FS+ FarmaSousa + placa 237 -->
+                  <g transform="translate(55, 184)">
+                    <rect width="34" height="30" rx="6" fill="#162b4d" />
+                    <text x="14" y="21" text-anchor="middle" fill="#eef6f2" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.04em" aria-hidden="true">FS</text>
+                    <circle cx="29" cy="15" r="5" fill="#162b4d" stroke="#eef6f2" stroke-width="1.6" />
+                    <path d="M29 12.6v4.8M26.6 15h4.8" stroke="#eef6f2" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
+                  <text x="72" y="230" text-anchor="middle" fill="#162b4d" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="13" aria-hidden="true">Farma</text>
+                  <text x="72" y="244" text-anchor="middle" fill="#eef7f3" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="13" aria-hidden="true">Sousa</text>
+                  <rect x="48" y="253" width="48" height="24" rx="3" fill="#171e26" stroke="#36424f" stroke-width="1.2" />
+                  <text x="72" y="270" text-anchor="middle" fill="#f3f6f8" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="15" letter-spacing="0.06em" aria-hidden="true">237</text>
+
+                  <!-- Pilar direito: logo FS+ FarmaSousa + caixa do medidor -->
+                  <g transform="translate(551, 184)">
+                    <rect width="34" height="30" rx="6" fill="#162b4d" />
+                    <text x="14" y="21" text-anchor="middle" fill="#eef6f2" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.04em" aria-hidden="true">FS</text>
+                    <circle cx="29" cy="15" r="5" fill="#162b4d" stroke="#eef6f2" stroke-width="1.6" />
+                    <path d="M29 12.6v4.8M26.6 15h4.8" stroke="#eef6f2" stroke-width="1.6" stroke-linecap="round" />
+                  </g>
+                  <text x="568" y="230" text-anchor="middle" fill="#162b4d" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="13" aria-hidden="true">Farma</text>
+                  <text x="568" y="244" text-anchor="middle" fill="#eef7f3" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="13" aria-hidden="true">Sousa</text>
+                  <rect x="546" y="256" width="44" height="52" rx="3" fill="#3a454d" stroke="#252e35" stroke-width="1.5" />
+                  <rect x="551" y="261" width="34" height="42" rx="2" fill="#6f808b" opacity=".55" />
+                  <rect x="557" y="267" width="22" height="16" rx="2" fill="#d8e0e5" />
+
+                  <!-- Moldura de alumínio central -->
+                  <rect x="116" y="136" width="408" height="270" fill="#cfd7de" />
+
+                  <!-- Bandeira superior verde-menta com letreiro FS+ FarmaSousa -->
+                  <rect x="120" y="140" width="400" height="58" fill="#4aa783" />
+                  <rect x="120" y="140" width="400" height="8" fill="#368969" opacity=".55" />
+                  <g transform="translate(194, 149)">
+                    <rect width="44" height="40" rx="8" fill="#162b4d" />
+                    <text x="19" y="28" text-anchor="middle" fill="#edf6f2" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="19" letter-spacing="-0.04em" aria-hidden="true">FS</text>
+                    <circle cx="38" cy="20" r="6.5" fill="#162b4d" stroke="#edf6f2" stroke-width="2" />
+                    <path d="M38 16.8v6.4M34.8 20h6.4" stroke="#edf6f2" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                  <text x="249" y="179" fill="#162b4d" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="30" letter-spacing="-0.03em" aria-hidden="true">Farma<tspan fill="#e8f5ef" font-weight="700">Sousa</tspan></text>
+
+                  <!-- Vitrines e portas de vidro (4 folhas) -->
+                  <rect class="glass-day" x="120" y="202" width="400" height="204" fill="url(#glassDayGrad)" />
+                  <rect class="glass-night" x="120" y="202" width="400" height="204" fill="url(#glassNightGrad)" />
+
+                  <!-- Interior sutil atrás do vidro: prateleira e balcão Farmácia Popular -->
+                  <g clip-path="url(#glass)">
+                    <rect x="248" y="330" width="46" height="62" rx="2" fill="#e6ecf0" opacity=".2" />
+                    <rect x="255" y="340" width="32" height="10" rx="1" fill="#8b4d3b" opacity=".28" />
+                    <rect x="255" y="355" width="32" height="10" rx="1" fill="#8b4d3b" opacity=".24" />
+                    <!-- Balcão direito com referência ao selo verde/amarelo -->
+                    <rect x="394" y="328" width="114" height="72" rx="3" fill="#c73236" opacity=".32" />
+                    <rect x="404" y="334" width="44" height="32" rx="3" fill="#2c8c5b" opacity=".48" />
+                    <polygon points="426,338 442,350 426,362 410,350" fill="#e8c83c" opacity=".68" />
+                    <circle cx="426" cy="350" r="5" fill="#1b4d8f" opacity=".68" />
+                    <!-- Reflexos diagonais sutis no vidro -->
+                    <path d="M138 202h46L104 406H58Z" fill="#fff" opacity=".14" />
+                    <path d="M276 202h22L204 406h-22Z" fill="#fff" opacity=".1" />
+                    <path d="M418 202h44L356 406h-44Z" fill="#fff" opacity=".12" />
+                  </g>
+
+                  <!-- Faixa verde horizontal contínua nas 4 folhas de vidro -->
+                  <rect x="120" y="298" width="400" height="30" fill="#54b58f" opacity=".92" />
+
+                  <!-- Conteúdo da faixa verde: WhatsApp | FS+ | FS+ | Instagram -->
+                  <text x="170" y="316" text-anchor="middle" fill="#132948" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="8.2" aria-hidden="true">83 98856-8654</text>
+                  <g transform="translate(259, 301)">
+                    <rect width="14" height="12" rx="2.5" fill="#162b4d" />
+                    <text x="7" y="9" text-anchor="middle" fill="#eef6f2" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="6.8" aria-hidden="true">FS</text>
+                  </g>
+                  <text x="266" y="323" text-anchor="middle" fill="#132948" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="8" aria-hidden="true">Farma<tspan fill="#edf7f3">Sousa</tspan></text>
+                  <g transform="translate(367, 301)">
+                    <rect width="14" height="12" rx="2.5" fill="#162b4d" />
+                    <text x="7" y="9" text-anchor="middle" fill="#eef6f2" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="6.8" aria-hidden="true">FS</text>
+                  </g>
+                  <text x="374" y="323" text-anchor="middle" fill="#132948" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="8" aria-hidden="true">Farma<tspan fill="#edf7f3">Sousa</tspan></text>
+                  <text x="471" y="316" text-anchor="middle" fill="#132948" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="6" aria-hidden="true">@FARMASOUSACABACEIRAS</text>
+
+                  <!-- Adesivos PUXE / EMPURRE + puxadores cromados das portas -->
+                  <rect x="278" y="290" width="24" height="8" rx="1.5" fill="#c6282e" />
+                  <rect x="338" y="290" width="28" height="8" rx="1.5" fill="#c6282e" />
+                  <rect x="311" y="307" width="18" height="12" rx="2" fill="#dfe6ec" stroke="#7d8c98" stroke-width="1" />
+                  <rect x="302" y="286" width="5" height="54" rx="2.5" fill="#e5ecef" stroke="#647482" stroke-width="1" />
+                  <rect x="333" y="286" width="5" height="54" rx="2.5" fill="#e5ecef" stroke="#647482" stroke-width="1" />
+
+                  <!-- Placas ABERTO no rodapé das portas (verde à esquerda, vermelha à direita) -->
+                  <rect x="242" y="372" width="56" height="24" rx="3" fill="#1b8755" />
+                  <rect x="342" y="372" width="56" height="24" rx="3" fill="#c6282e" />
                 </g>
+
+                <!-- Toldo vermelho limpo com acabamento arquitetônico e profundidade -->
                 <g class="awn">
-                  <path d="M84 86H556L572 136H68Z" fill="#d7262e" />
-                  <path d="M68 136h504v6H68Z" fill="#b81e25" />
-                  <path d="M68 142q21 16 42 0t42 0 42 0 42 0 42 0 42 0 42 0 42 0 42 0 42 0 42 0 42 0" fill="#d7262e" />
-                  <g stroke="#ff6b70" stroke-width="2" opacity=".55"><path d="M150 86l-14 50M250 86l-6 50M390 86l6 50M490 86l14 50"/></g>
+                  <!-- Sombra projetada pelo toldo sobre a bandeira verde -->
+                  <path d="M114 136 H526 L522 146 H118 Z" fill="#10243e" opacity=".18" />
+                  <!-- Tubo superior de fixação com suportes laterais -->
+                  <rect x="94" y="53" width="452" height="8" rx="4" fill="#222d3a" />
+                  <rect x="98" y="54.5" width="444" height="2" rx="1" fill="#4f6073" opacity=".65" />
+                  <rect x="90" y="51" width="7" height="12" rx="2" fill="#16212e" />
+                  <rect x="543" y="51" width="7" height="12" rx="2" fill="#16212e" />
+                  <!-- Lona vermelha tensionada com degradê de luz natural -->
+                  <path d="M103 59 H537 L530 132 H110 Z" fill="url(#awnRedGrad)" />
+                  <!-- Reflexo superior suave e costuras verticais sutis da lona -->
+                  <path d="M106 61 H534 L532 74 H108 Z" fill="#ff7c80" opacity=".16" />
+                  <g stroke="#8e141a" stroke-width="1.4" opacity=".42">
+                    <path d="M174 59 L170 132 M247 59 L245 132 M320 59 L320 132 M393 59 L395 132 M466 59 L470 132" />
+                  </g>
+                  <g stroke="#ff8a8e" stroke-width="1" opacity=".22">
+                    <path d="M176 59 L172 132 M249 59 L247 132 M322 59 L322 132 M395 59 L397 132 M468 59 L472 132" />
+                  </g>
+                  <!-- Bainha inferior com barra metálica de tensão -->
+                  <path d="M110 126 H530 L529 135 H111 Z" fill="#8f151b" />
+                  <rect x="103" y="133" width="434" height="4.5" rx="2.25" fill="#2c3540" />
+                  <circle cx="103" cy="135.25" r="2.6" fill="#18222e" />
+                  <circle cx="537" cy="135.25" r="2.6" fill="#18222e" />
                 </g>
-                <image class="fill" href="/brand/farmasousa-logo.svg" x="186" y="164" width="268" height="54" />
+
+                <!-- Traço arquitetônico animado (draw-in) -->
                 <g class="ln-g">
-                  <path class="ln" pathLength="1" d="M24 66H616V22H24Z" />
-                  <path class="ln" pathLength="1" d="M42 66V404M598 66V404" />
-                  <path class="ln" pathLength="1" d="M116 160H524V222H116Z" />
-                  <path class="ln" pathLength="1" d="M122 236H518V404M122 236V404" />
-                  <path class="ln" pathLength="1" d="M221 236V404M320 236V404M419 236V404" />
-                  <path class="ln" pathLength="1" d="M308 352v18M332 352v18" />
-                  <path class="ln" pathLength="1" d="M0 404H640" />
+                  <path class="ln" pathLength="1" d="M20 58H620V26H20Z" />
+                  <path class="ln" pathLength="1" d="M28 58V406M612 58V406" />
+                  <path class="ln" pathLength="1" d="M116 138H524V406H116Z" />
+                  <path class="ln" pathLength="1" d="M118 200H522" />
+                  <path class="ln" pathLength="1" d="M220 202V406M320 202V406M420 202V406" />
+                  <path class="ln" pathLength="1" d="M0 406H640" />
                 </g>
-                <text x="80" y="248" text-anchor="middle" fill="#fff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="600" font-size="14" aria-hidden="true">237</text>
-                <g fill="#fff" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="600" font-size="10" text-anchor="middle" aria-hidden="true"><text x="168" y="391" data-sign>ABERTO</text><text x="472" y="391" data-sign>ABERTO</text></g>
+
+                <!-- Textos das placas ABERTO (atualizados ao vivo para FECHADO fora do horário) -->
+                <g class="fill" fill="#fff" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="800" font-size="10.5" letter-spacing="0.04em" text-anchor="middle" aria-hidden="true">
+                  <text x="270" y="388" data-sign>ABERTO</text>
+                  <text x="370" y="388" data-sign>ABERTO</text>
+                </g>
+
+                <!-- Três balizadores amarelos com ponta vermelha na calçada (como na foto) -->
+                <g class="fill">
+                  <ellipse cx="52" cy="427" rx="11" ry="3.2" fill="#9ea8b2" opacity=".55" />
+                  <rect x="44" y="394" width="16" height="33" rx="3" fill="#e2b43c" stroke="#162b4d" stroke-width="1.6" />
+                  <rect x="44" y="394" width="16" height="8" rx="2" fill="#b83b2a" stroke="#162b4d" stroke-width="1.6" />
+
+                  <ellipse cx="268" cy="427" rx="11" ry="3.2" fill="#9ea8b2" opacity=".55" />
+                  <rect x="260" y="394" width="16" height="33" rx="3" fill="#e2b43c" stroke="#162b4d" stroke-width="1.6" />
+                  <rect x="260" y="394" width="16" height="8" rx="2" fill="#b83b2a" stroke="#162b4d" stroke-width="1.6" />
+
+                  <ellipse cx="448" cy="427" rx="11" ry="3.2" fill="#9ea8b2" opacity=".55" />
+                  <rect x="440" y="394" width="16" height="33" rx="3" fill="#e2b43c" stroke="#162b4d" stroke-width="1.6" />
+                  <rect x="440" y="394" width="16" height="8" rx="2" fill="#b83b2a" stroke="#162b4d" stroke-width="1.6" />
+                </g>
               </svg>
             </div>
             <div class="hours">
