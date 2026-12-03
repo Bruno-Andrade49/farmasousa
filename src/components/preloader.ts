@@ -154,34 +154,62 @@ export function initPreloader(options: PreloaderOptions = {}): void {
     const t = now - openStart;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const isMobile = vw < 768;
     const cx = vw * 0.5;
-    const cy = vh * (vw >= 768 ? 0.51 : 0.46);
+    const cy = vh * (isMobile ? 0.43 : 0.51);
 
-    // Mede a largura/altura real renderizada da cápsula
+    // Mede o retângulo real renderizado da cápsula (vertical no mobile, horizontal no desktop)
     const stageRect = capStage?.getBoundingClientRect();
-    const capH = stageRect ? stageRect.height : Math.min(vw * 0.24, 170);
-    const capW = stageRect ? stageRect.width : capH * 2.6;
-
-    // Abertura horizontal onde o site aparece "dentro" do tubo da cápsula
-    const peekHalfW = Math.min(vw * 0.36, Math.max(capW * 0.68, 150));
-    const peekH = capH * 0.9;
-
     const pSplit = easeInOutCubic(clamp01(t / SPLIT_END));
     const pDive = easeInOutQuart(clamp01((t - HOLD_END) / (DIVE_END - HOLD_END)));
+    const maxDia = Math.hypot(vw, vh) + 48;
 
-    // 1. Posição das metades fotorrealistas
-    const splitX = peekHalfW * pSplit;
-    const diveExtraX = (vw * 0.68) * pDive;
-    const totalX = splitX + diveExtraX;
+    let portalW = 0;
+    let portalH = 0;
+    let totalShift = 0;
+
+    if (isMobile) {
+      // Mobile retrato: cápsula em pé (rotacionada 90°) abre na VERTICAL revelando um portal pílula alto -> círculo
+      const capDia = stageRect ? stageRect.width : Math.min(vw * 0.3, 118);
+      const capLen = stageRect ? stageRect.height : capDia * 2.6;
+      const peekHalfH = Math.min(vh * 0.27, Math.max(capLen * 0.56, 138));
+      const peekW = capDia * 0.9;
+
+      const splitY = peekHalfH * pSplit;
+      const diveExtraY = vh * 0.62 * pDive;
+      totalShift = splitY + diveExtraY;
+
+      const overlap = Math.min(10, splitY * 0.25);
+      const baseH = splitY > 1 ? (splitY + overlap) * 2 : 0;
+      portalW = peekW + (maxDia - peekW) * pDive;
+      portalH = baseH + (maxDia - baseH) * pDive;
+    } else {
+      // Desktop: cápsula horizontal abre lateralmente revelando o site em pílula -> círculo perfeito
+      const capH = stageRect ? stageRect.height : Math.min(vw * 0.24, 170);
+      const capW = stageRect ? stageRect.width : capH * 2.6;
+      const peekHalfW = Math.min(vw * 0.36, Math.max(capW * 0.68, 150));
+      const peekH = capH * 0.9;
+
+      const splitX = peekHalfW * pSplit;
+      const diveExtraX = vw * 0.68 * pDive;
+      totalShift = splitX + diveExtraX;
+
+      const overlap = Math.min(10, splitX * 0.25);
+      const baseW = splitX > 1 ? (splitX + overlap) * 2 : 0;
+      portalW = baseW + (maxDia - baseW) * pDive;
+      portalH = peekH + (maxDia - peekH) * pDive;
+    }
+
+    // 1. Posição das metades fotorrealistas (no eixo local da cápsula: cima/baixo no mobile, esq/dir no desktop)
     const halfScale = 1 + 0.44 * pDive;
     const halfOpacity = 1 - clamp01((pDive - 0.35) / 0.55);
 
     if (leftEl) {
-      leftEl.style.transform = `translate3d(${(-totalX).toFixed(1)}px, 0, 0) scale(${halfScale.toFixed(3)})`;
+      leftEl.style.transform = `translate3d(${(-totalShift).toFixed(1)}px, 0, 0) scale(${halfScale.toFixed(3)})`;
       leftEl.style.opacity = halfOpacity.toFixed(3);
     }
     if (rightEl) {
-      rightEl.style.transform = `translate3d(${totalX.toFixed(1)}px, 0, 0) scale(${halfScale.toFixed(3)})`;
+      rightEl.style.transform = `translate3d(${totalShift.toFixed(1)}px, 0, 0) scale(${halfScale.toFixed(3)})`;
       rightEl.style.opacity = halfOpacity.toFixed(3);
     }
     if (shadowEl) {
@@ -191,16 +219,9 @@ export function initPreloader(options: PreloaderOptions = {}): void {
     }
 
     // 2. Janela/Portal SVG arredondado (pílula -> círculo perfeito) sincronizado com as metades
-    // Abre em formato oval/pílula dentro da cápsula e expande como um círculo puro até cobrir toda a tela
-    const overlap = Math.min(10, splitX * 0.25);
-    const maxDia = Math.hypot(vw, vh) + 48;
-    const baseW = splitX > 1 ? (splitX + overlap) * 2 : 0;
-    const portalW = baseW + (maxDia - baseW) * pDive;
-    const portalH = peekH + (maxDia - peekH) * pDive;
     const portalCy = cy + (vh * 0.5 - cy) * pDive;
     const portalX = cx - portalW * 0.5;
     const portalY = portalCy - portalH * 0.5;
-    // Raio sempre igual à metade do menor lado: pílula arredondada na abertura -> círculo perfeito no mergulho
     const portalR = Math.min(portalW, portalH) * 0.5;
     const rimOpacity = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 1.45));
 

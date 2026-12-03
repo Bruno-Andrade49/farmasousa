@@ -3023,18 +3023,36 @@ html.is-loaded .site-shell {
 .preloader__capsule-box {
   position: absolute;
   left: 50%;
-  top: 46vh;
-  transform: translate(-50%, -50%);
-  width: clamp(256px, 38vw, 500px);
+  top: 43svh;
+  transform: translate(-50%, -50%) rotate(90deg);
+  width: clamp(244px, 34svh, 312px);
   aspect-ratio: 800 / 308;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: cap-idle 2.2s ease-in-out infinite alternate;
+  animation: cap-idle-m 2.2s ease-in-out infinite alternate;
+}
+@keyframes cap-idle-m {
+  from {
+    transform: translate(-50%, calc(-50% + 4px)) rotate(90deg);
+  }
+  to {
+    transform: translate(-50%, calc(-50% - 5px)) rotate(90deg);
+  }
+}
+.preloader.is-opening .preloader__capsule-box {
+  animation: none;
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 @media (min-width: 768px) {
   .preloader__capsule-box {
     top: 51vh;
+    width: clamp(256px, 38vw, 500px);
+    transform: translate(-50%, -50%);
+    animation: cap-idle 2.2s ease-in-out infinite alternate;
+  }
+  .preloader.is-opening .preloader__capsule-box {
+    transform: translate(-50%, -50%);
   }
 }
 @keyframes cap-idle {
@@ -3044,10 +3062,6 @@ html.is-loaded .site-shell {
   to {
     transform: translate(-50%, calc(-50% - 5px));
   }
-}
-.preloader.is-opening .preloader__capsule-box {
-  animation: none;
-  transform: translate(-50%, -50%);
 }
 
 .preloader__half {
@@ -3074,6 +3088,7 @@ html.is-loaded .site-shell {
 }
 
 .preloader__shadow {
+  display: none;
   position: absolute;
   left: 14%;
   right: 14%;
@@ -3087,18 +3102,23 @@ html.is-loaded .site-shell {
 .preloader__meta {
   position: absolute;
   left: 50%;
-  top: calc(46vh + clamp(72px, 10vw, 134px));
+  bottom: clamp(44px, 11svh, 96px);
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
-  gap: 10px;
+  gap: 12px;
   transition:
     opacity 0.28s ease,
     transform 0.34s var(--ease);
 }
 @media (min-width: 768px) {
+  .preloader__shadow {
+    display: block;
+  }
   .preloader__meta {
+    bottom: auto;
     top: calc(51vh + clamp(96px, 10.5vw, 138px));
+    gap: 10px;
   }
 }
 .preloader.is-opening .preloader__meta {
