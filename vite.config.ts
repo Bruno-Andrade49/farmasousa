@@ -4,7 +4,9 @@ import { defineConfig, type Plugin } from 'vite';
  * Public address of the site, used for canonical, Open Graph, JSON-LD, sitemap and robots.
  * Change it with the SITE_URL environment variable (e.g. on Vercel) when the final domain exists.
  */
-const SITE_URL = (process.env.SITE_URL || 'https://bruno-andrade49.github.io/farmasousa/').trim().replace(/\/+$/, '') + '/';
+const VERCEL_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const DEFAULT_SITE_URL = VERCEL_HOST ? `https://${VERCEL_HOST}/` : 'https://farmasousa.vercel.app/';
+const SITE_URL = (process.env.SITE_URL || DEFAULT_SITE_URL).trim().replace(/\/+$/, '') + '/';
 
 const PROD_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
