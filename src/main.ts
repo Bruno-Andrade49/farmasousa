@@ -1,4 +1,9 @@
 import { BUSINESS, DAY_NAMES, fmtRange, openStatus, waLink } from './data';
+import { initPreloader } from './components/preloader';
+import { initMarquees } from './components/marquee';
+
+initPreloader();
+initMarquees();
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
@@ -226,55 +231,59 @@ if (!reduced) {
   }
 }
 
-/* ---------- Como pedir: from 1080px the scrolled step drives the phone (state, so scrolling back rewinds) ---------- */
+/* ---------- Como pedir: passos interativos + conversa rápida automática ao entrar na tela ---------- */
 {
   const order = $('[data-order]');
   if (order) {
     const steps = $$('[data-step]', order);
     const msgs = $$('[data-msg]', order);
+    let current = 1;
+    let autoTimers: number[] = [];
+    let userPicked = false;
+
+    const clearAuto = () => {
+      autoTimers.forEach((id) => window.clearTimeout(id));
+      autoTimers = [];
+    };
+
     const setStep = (n: number) => {
+      current = n;
       order.dataset.stage = String(n);
       steps.forEach((s, i) => s.classList.toggle('is-active', i === n - 1));
       msgs.forEach((m) => m.classList.toggle('is-on', Number(m.dataset.from) <= n));
     };
-    setStep(1);
-    // the active step is the last one whose top has passed the middle of the screen (so fast scrolling never skips one)
-    const wide = window.matchMedia('(min-width: 1080px)');
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      if (!wide.matches) return;
-      const mid = window.innerHeight * 0.5;
-      let n = 1;
-      steps.forEach((s, i) => {
-        if (s.getBoundingClientRect().top <= mid) n = i + 1;
-      });
-      setStep(n);
-    };
-    const queue = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    // only listen while the block is on screen and wide enough
-    let visible = false;
-    const sync = () => {
-      const on = visible && wide.matches;
-      if (on === listening) return;
-      listening = on;
-      if (on) {
-        window.addEventListener('scroll', queue, { passive: true });
-        window.addEventListener('resize', queue, { passive: true });
-        queue();
-      } else {
-        window.removeEventListener('scroll', queue);
-        window.removeEventListener('resize', queue);
-      }
-    };
-    let listening = false;
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    }).observe(order);
-    wide.addEventListener('change', sync);
+
+    if (reduced) {
+      setStep(3);
+    } else {
+      setStep(1);
+    }
+
+    steps.forEach((step, idx) => {
+      const activate = () => {
+        userPicked = true;
+        clearAuto();
+        setStep(idx + 1);
+      };
+      step.addEventListener('click', activate);
+      step.addEventListener('mouseenter', activate);
+      step.addEventListener('focus', activate);
+    });
+
+    if (!reduced) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting || userPicked) return;
+          io.disconnect();
+          setStep(1);
+          autoTimers.push(window.setTimeout(() => !userPicked && setStep(2), 900));
+          autoTimers.push(window.setTimeout(() => !userPicked && setStep(3), 2600));
+        },
+        { threshold: 0.28 },
+      );
+      io.observe(order);
+    }
+    void current;
   }
 }
 
@@ -298,12 +307,20 @@ const toTop = $('[data-to-top]');
 const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
 {
   let shown = false;
+  let scrolled = false;
   let ringOffset = '';
   let rafId = 0;
 
   const updateScroll = () => {
     rafId = 0;
     const y = window.scrollY;
+    if (nav) {
+      const nextScrolled = y > 44;
+      if (nextScrolled !== scrolled) {
+        scrolled = nextScrolled;
+        nav.classList.toggle('is-scrolled', nextScrolled);
+      }
+    }
     if (toTop) {
       const nextShown = y > window.innerHeight * 0.9;
       if (nextShown !== shown) {
@@ -613,7 +630,7 @@ if (canvas && heroEl && !reduced) {
   );
 }
 
-/* ---------- Lazy enhancement: GSAP choreography on first interaction ---------- */
+/* ---------- Lazy enhancement: GSAP choreography loads right after first paint / interaction ---------- */
 let enhanced = false;
 const enhanceAC = new AbortController();
 const loadEnhancements = () => {
@@ -631,3 +648,4 @@ const loadEnhancements = () => {
 for (const ev of ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'] as const) {
   window.addEventListener(ev, loadEnhancements, { passive: true, once: true, signal: enhanceAC.signal });
 }
+idle(loadEnhancements);

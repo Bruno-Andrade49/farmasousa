@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrato de Prestação de Serviços e Licenciamento | BarrosSoftware x Farmasousa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --light-void: #f5f4f0;
+      --light-surface: #fbfaf7;
+      --light-bone: #111113;
+      --light-ash: #6b6b70;
+      --light-mist: #3d3d42;
+      --carmim: #c8102e;
+      --carmim-muted: #9e1229;
+      --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Space Grotesk', 'Inter Tight', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 210mm;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      color: var(--light-bone);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .logo-bold { font-weight: 700; }
+    .logo-light { font-weight: 400; }
+    .logo-caret {
+      display: inline-block;
+      width: 0.085em;
+      height: 0.84em;
+      margin: 0 0.09em;
+      background: var(--carmim);
+      transform: translateY(0.03em);
+    }
+
+    /* ================= CAPA BRANCA MINIMALISTA ================= */
+    .page-cover {
+      background-color: #ffffff;
+      color: var(--light-bone);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20mm 20mm 18mm 20mm;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6mm;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.12);
+    }
+    .cover-logo { font-size: 20px; color: var(--light-bone); }
+
+    .cover-main { margin-top: 28mm; }
+    .cover-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--light-ash);
+      margin-bottom: 6mm;
+    }
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--light-bone);
+      max-width: 152mm;
+      margin-bottom: 6mm;
+    }
+    .cover-rule {
+      width: 14mm;
+      height: 1.5px;
+      background: var(--carmim);
+      margin-bottom: 6mm;
+    }
+    .cover-subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--light-mist);
+      max-width: 140mm;
+    }
+
+    .cover-meta {
+      margin-top: 26mm;
+      border-top: 1px solid rgba(17, 17, 19, 0.14);
+    }
+    .cover-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10mm;
+      padding: 6mm 0;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.10);
+    }
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light-ash);
+      margin-bottom: 1.8mm;
+    }
+    .meta-value {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--light-bone);
+      line-height: 1.35;
+    }
+    .meta-sub {
+      font-size: 10.5px;
+      color: var(--light-ash);
+      margin-top: 1mm;
+      line-height: 1.45;
+    }
+
+    .cover-footer {
+      margin-top: auto;
+      padding-top: 6mm;
+      border-top: 1px solid rgba(17, 17, 19, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--light-ash);
+      line-height: 1.6;
+    }
+    .cover-footer strong { color: var(--light-bone); font-weight: 500; }
+
+    /* ================= PÁGINAS INTERNAS ================= */
+    .page-inner {
+      background-color: var(--light-void);
+      color: var(--light-bone);
+      display: flex;
+      flex-direction: column;
+      padding: 14mm 18mm 13mm 18mm;
+    }
+    .inner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3mm;
+      margin-bottom: 5mm;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.12);
+    }
+    .inner-logo { font-size: 13.5px; color: var(--light-bone); }
+    .inner-header-meta {
+      font-family: var(--font-mono);
+      font-size: 7.8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--light-ash);
+    }
+    .inner-body { flex: 1; }
+    .inner-footer {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(17, 17, 19, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 7.6px;
+      letter-spacing: 0.04em;
+      color: var(--light-ash);
+    }
+
+    .doc-h1 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4mm;
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      margin-bottom: 4.5mm;
+    }
+    .party-box {
+      background: var(--light-surface);
+      border: 1px solid rgba(17, 17, 19, 0.11);
+      border-radius: 1.5mm;
+      padding: 3.4mm 4.2mm;
+    }
+    .party-role {
+      font-family: var(--font-mono);
+      font-size: 7.6px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--light-bone);
+      margin-bottom: 1.4mm;
+      padding-bottom: 1mm;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.08);
+    }
+    .party-box p { font-size: 9.2px; line-height: 1.48; color: var(--light-mist); }
+    .party-box strong { color: var(--light-bone); font-weight: 600; }
+
+    .fill-line {
+      display: inline-block;
+      border-bottom: 1px dotted rgba(17, 17, 19, 0.45);
+      min-width: 32mm;
+      height: 1em;
+    }
+    .fill-line-sm { min-width: 21mm; }
+    .fill-line-lg { min-width: 48mm; }
+
+    .clause { margin-bottom: 4.5mm; }
+    .clause-header {
+      display: flex;
+      align-items: baseline;
+      gap: 2.2mm;
+      margin-bottom: 1.6mm;
+      padding-bottom: 1mm;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.09);
+    }
+    .clause-num {
+      font-family: var(--font-mono);
+      font-size: 8.2px;
+      font-weight: 500;
+      color: var(--carmim-muted);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+    .clause-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--light-bone);
+    }
+    .clause p {
+      font-size: 9.4px;
+      line-height: 1.5;
+      color: var(--light-mist);
+      margin-bottom: 1.5mm;
+      text-align: justify;
+    }
+    .clause p:last-child { margin-bottom: 0; }
+    .clause strong { color: var(--light-bone); font-weight: 600; }
+
+    .clause ul { list-style: none; margin: 1.2mm 0 1.6mm 0; }
+    .clause li {
+      position: relative;
+      padding-left: 3.8mm;
+      font-size: 9.2px;
+      line-height: 1.48;
+      color: var(--light-mist);
+      margin-bottom: 1.2mm;
+      text-align: justify;
+    }
+    .clause li::before {
+      content: "";
+      position: absolute;
+      left: 0.8mm;
+      top: 1.8mm;
+      width: 1.1mm;
+      height: 1.1mm;
+      border-radius: 50%;
+      background: var(--light-bone);
+    }
+
+    .callout {
+      background: var(--light-surface);
+      border: 1px solid rgba(17, 17, 19, 0.12);
+      border-left: 2px solid var(--light-bone);
+      border-radius: 1.2mm;
+      padding: 2.8mm 3.8mm;
+      margin: 1.8mm 0;
+    }
+    .callout p { font-size: 9.1px; line-height: 1.48; color: var(--light-mist); margin: 0; }
+
+    table.pricing {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2mm 0 2.5mm 0;
+      background: var(--light-surface);
+      border: 1px solid rgba(17, 17, 19, 0.13);
+      font-size: 9.1px;
+    }
+    table.pricing th {
+      font-family: var(--font-mono);
+      font-size: 7.6px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 2.2mm 3.2mm;
+      background: #111113;
+      color: #ffffff;
+    }
+    table.pricing th.num, table.pricing td.num { text-align: right; }
+    table.pricing td {
+      padding: 2.1mm 3.2mm;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.08);
+      color: var(--light-mist);
+    }
+    table.pricing tr:last-child td { border-bottom: none; }
+    table.pricing .strike { text-decoration: line-through; color: var(--light-ash); font-size: 8.5px; }
+    table.pricing .highlight-row td { background: rgba(17, 17, 19, 0.04); color: var(--light-bone); font-weight: 600; }
+    table.pricing .price-accent { color: var(--light-bone); font-family: var(--font-display); font-weight: 700; font-size: 9.8px; }
+
+    .sign-date { font-size: 9.5px; color: var(--light-bone); margin-top: 5mm; margin-bottom: 4mm; }
+    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 12mm; margin-top: 10mm; }
+    .sign-box { padding-top: 2.2mm; border-top: 1px solid rgba(17, 17, 19, 0.55); }
+    .sign-name { font-family: var(--font-display); font-size: 10px; font-weight: 600; color: var(--light-bone); }
+    .sign-role { font-family: var(--font-mono); font-size: 7.6px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--light-ash); margin-top: 0.5mm; }
+    .sign-doc { font-size: 8.5px; color: var(--light-ash); margin-top: 0.7mm; }
+    .witness-title { font-family: var(--font-mono); font-size: 7.6px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--light-ash); margin-top: 9mm; }
+  </style>
+</head>
+<body>
+
+  <!-- PÁGINA 1: CAPA -->
+  <section class="page page-cover">
+    <div class="cover-top">
+      <div class="logo cover-logo">
+        <span class="logo-bold">Barros</span><span class="logo-caret"></span><span class="logo-light">Software</span>
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <div class="cover-eyebrow">Instrumento Particular de Prestação de Serviços e Licenciamento</div>
+      <h1 class="cover-title">
+        Automação de WhatsApp<br />
+        e Site Institucional
+      </h1>
+      <div class="cover-rule"></div>
+      <p class="cover-subtitle">
+        Contrato de implantação e licenciamento mensal de plataforma de atendimento via API Oficial do WhatsApp (Meta), painel web para a equipe e publicação de site institucional com otimização local no Google.
+      </p>
+
+      <div class="cover-meta">
+        <div class="cover-meta-row">
+          <div>
+            <div class="meta-label">Contratada</div>
+            <div class="meta-value">BarrosSoftware</div>
+            <div class="meta-sub">
+              CNPJ: 55.342.833/0001-22<br />
+              Bruno Emanuel de Barros Andrade
+            </div>
+          </div>
+          <div>
+            <div class="meta-label">Contratante</div>
+            <div class="meta-value">Farmasousa</div>
+            <div class="meta-sub">
+              Cabaceiras / PB<br />
+              Condição Especial de Cliente Piloto
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-meta-row">
+          <div>
+            <div class="meta-label">Modalidade</div>
+            <div class="meta-value">Licenciamento e Prestação de Serviços</div>
+            <div class="meta-sub">Condição Especial de Cliente Piloto</div>
+          </div>
+          <div>
+            <div class="meta-label">Vigência Inicial</div>
+            <div class="meta-value">12 (doze) meses</div>
+            <div class="meta-sub">Renovação mensal após o primeiro ano</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <strong>BarrosSoftware</strong> · CNPJ 55.342.833/0001-22<br />
+        barrossoftware-site.vercel.app · barrosoftware@gmail.com
+      </div>
+      <div style="text-align: right;">
+        +55 83 98212-1351<br />
+        Paraíba · Brasil · Dezembro de 2026
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2: PARTES, ESCOPO, SEGURANÇA, PRAZOS E VALORES -->
+  <section class="page page-inner">
+    <header class="inner-header">
+      <div class="logo inner-logo">
+        <span class="logo-bold">Barros</span><span class="logo-caret"></span><span class="logo-light">Software</span>
+      </div>
+      <div class="inner-header-meta">CONTRATO DE PRESTAÇÃO DE SERVIÇOS · FARMASOUSA</div>
+    </header>
+
+    <div class="inner-body">
+      <h2 class="doc-h1">Contrato de Prestação de Serviços e Licenciamento de Software</h2>
+
+      <div class="parties-grid">
+        <div class="party-box">
+          <div class="party-role">Contratada</div>
+          <p>
+            <strong>BarrosSoftware</strong>, CNPJ nº <strong>55.342.833/0001-22</strong>, representada por <strong>Bruno Emanuel de Barros Andrade</strong>, e-mail <strong>barrosoftware@gmail.com</strong>, WhatsApp <strong>+55 83 98212-1351</strong>.
+          </p>
+        </div>
+        <div class="party-box">
+          <div class="party-role">Contratante</div>
+          <p>
+            <strong>Farmasousa</strong> (Razão Social: <span class="fill-line"></span>), CNPJ nº <span class="fill-line fill-line-sm"></span>, Cabaceiras/PB, endereço <span class="fill-line fill-line-lg"></span>, rep. por <span class="fill-line"></span>, CPF <span class="fill-line fill-line-sm"></span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">01</span>
+          <h3 class="clause-title">O que está incluso (Escopo)</h3>
+        </div>
+        <ul>
+          <li><strong>Automação de WhatsApp (API Oficial da Meta) e Painel Web:</strong> menu automático para responder dúvidas frequentes (horários, endereço, entregas, Farmácia Popular) e triagem organizada de receitas médicas e pedidos de orçamento, direcionados para atendimento humano no painel web com login individual para a equipe.</li>
+          <li><strong>Site Institucional e Google Meu Negócio:</strong> publicação do site oficial da Farmasousa em domínio próprio (<code>.com.br</code>), otimizado para celular e buscas locais no Google, além da configuração do perfil da farmácia no Google Meu Negócio.</li>
+          <li><strong>Evolução Planejada (Fase 2 com Trier Sistemas):</strong> integração futura de leitura de preço e estoque via API do SGF da Trier Sistemas, condicionada à liberação de acesso pela Trier ao CONTRATANTE (eventuais taxas da própria Trier ficam a cargo do CONTRATANTE).</li>
+        </ul>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">02</span>
+          <h3 class="clause-title">Segurança Farmacêutica</h3>
+        </div>
+        <div class="callout">
+          <p>
+            O robô atua apenas como triagem e informação institucional. Ele <strong>não prescreve, não indica medicamentos nem libera venda de controlados ou antibióticos</strong>. Toda receita ou dúvida clínica é encaminhada diretamente à equipe humana e à farmacêutica responsável, que revisa os textos antes da entrada em operação.
+          </p>
+        </div>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">03</span>
+          <h3 class="clause-title">Prazos de Entrega</h3>
+        </div>
+        <ul>
+          <li><strong>Site e Google Meu Negócio:</strong> até <strong>15 dias úteis</strong> após a assinatura e envio dos dados cadastrais.</li>
+          <li><strong>Automação de WhatsApp e Painel Web:</strong> até <strong>45 dias corridos</strong> após a aprovação da conta oficial do WhatsApp Business (Meta).</li>
+        </ul>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">04</span>
+          <h3 class="clause-title">Valores e Condições de Pagamento (Cliente Piloto)</h3>
+        </div>
+        <table class="pricing">
+          <thead>
+            <tr>
+              <th>Item / Serviço</th>
+              <th class="num">Valor de Tabela</th>
+              <th class="num">Condição Piloto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Site Institucional + SEO Local + Google Meu Negócio</td>
+              <td class="num strike">R$ 1.800,00</td>
+              <td class="num">Incluso no pacote</td>
+            </tr>
+            <tr>
+              <td>Implantação da Automação WhatsApp (API Oficial) + Painel Web</td>
+              <td class="num strike">R$ 1.500,00</td>
+              <td class="num">Incluso no pacote</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Implantação Única (Desconto Piloto de R$ 1.800,00)</td>
+              <td class="num strike">R$ 3.300,00</td>
+              <td class="num price-accent">R$ 1.500,00</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Mensalidade (Licença, Servidor, Domínio, Suporte + API Meta no 1º ano)</td>
+              <td class="num strike">R$ 350,00/mês</td>
+              <td class="num price-accent">R$ 250,00/mês</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>Implantação (R$ 1.500,00):</strong> à vista via PIX na assinatura, ou em <strong>2x de R$ 750,00</strong> (na assinatura e na entrega do sistema).</li>
+          <li><strong>Mensalidade (R$ 250,00/mês):</strong> começa a vencer 30 dias após a automação entrar no ar, todo dia <strong>10</strong>, via PIX ou boleto.</li>
+          <li><strong>Custos da API da Meta no 1º ano:</strong> durante os primeiros 12 meses, todos os custos de mensagens de atendimento da API Oficial da Meta ficam sob responsabilidade da CONTRATADA (exceto disparos em massa de marketing solicitados à parte). Após 12 meses, as partes revisam o valor conforme o volume real de uso.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="inner-footer">
+      <span>BarrosSoftware · CNPJ 55.342.833/0001-22</span>
+      <span>Página 2 de 3</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 3: VIGÊNCIA, PROPRIEDADE, SUPORTE, LGPD, PORTFÓLIO E ASSINATURAS -->
+  <section class="page page-inner">
+    <header class="inner-header">
+      <div class="logo inner-logo">
+        <span class="logo-bold">Barros</span><span class="logo-caret"></span><span class="logo-light">Software</span>
+      </div>
+      <div class="inner-header-meta">CONTRATO DE PRESTAÇÃO DE SERVIÇOS · FARMASOUSA</div>
+    </header>
+
+    <div class="inner-body">
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">05</span>
+          <h3 class="clause-title">Vigência e Cancelamento</h3>
+        </div>
+        <p>
+          O contrato tem <strong>vigência inicial de 12 meses</strong> a partir da entrada em operação da automação, com mensalidade fixa durante todo o período. Após os 12 meses, segue por prazo indeterminado e pode ser cancelado por qualquer parte com aviso de <strong>30 dias</strong>, sem multa. Em caso de cancelamento imotivado pelo CONTRATANTE antes dos 12 meses, aplica-se multa de <strong>50% das mensalidades restantes</strong> em razão do desconto piloto concedido.
+        </p>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">06</span>
+          <h3 class="clause-title">Propriedade e Licença de Uso</h3>
+        </div>
+        <p>
+          O domínio <code>.com.br</code>, a marca Farmasousa, o perfil do Google Meu Negócio e os dados de clientes pertencem exclusivamente ao <strong>CONTRATANTE</strong>. O software de automação, o painel web e o código-fonte pertencem à <strong>BarrosSoftware</strong>, sendo concedida licença mensal de uso durante a vigência deste contrato.
+        </p>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">07</span>
+          <h3 class="clause-title">Suporte Técnico e Privacidade (LGPD)</h3>
+        </div>
+        <p>
+          A mensalidade cobre servidor, backups, atualizações e suporte em <strong>horário comercial (segunda a sexta, das 08h às 18h, exceto feriados)</strong> via WhatsApp ou e-mail. Instabilidades de terceiros (Meta, internet ou Trier) não geram penalidade à CONTRATADA. Ambas as partes cumprem a LGPD (Lei nº 13.709/2018), ficando vedado à CONTRATADA compartilhar ou usar dados de clientes e receitas para qualquer fim alheio a este contrato.
+        </p>
+      </div>
+
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">08</span>
+          <h3 class="clause-title">Portfólio e Foro</h3>
+        </div>
+        <p>
+          Em troca da condição de Cliente Piloto, o CONTRATANTE autoriza a <strong>BarrosSoftware</strong> a citar a Farmasousa como case de portfólio, preservando sempre o sigilo de dados financeiros, receitas e clientes. Novos módulos futuros serão combinados em orçamento separado. Fica eleito o foro da <strong>Comarca de Cabaceiras/PB</strong>.
+        </p>
+        <p>
+          Por estarem de acordo, assinam em 2 vias ou por meio eletrônico válido (Lei nº 14.063/2020).
+        </p>
+      </div>
+
+      <p class="sign-date">
+        <strong>Cabaceiras / PB</strong>, _____ de ________________________ de 2026.
+      </p>
+
+      <div class="sign-grid">
+        <div class="sign-box">
+          <div class="sign-name">BarrosSoftware</div>
+          <div class="sign-role">Contratada</div>
+          <div class="sign-doc">
+            Bruno Emanuel de Barros Andrade<br />
+            CNPJ: 55.342.833/0001-22
+          </div>
+        </div>
+
+        <div class="sign-box">
+          <div class="sign-name">Farmasousa</div>
+          <div class="sign-role">Contratante</div>
+          <div class="sign-doc">
+            Representante Legal: ___________________________<br />
+            CNPJ / CPF: ___________________________________
+          </div>
+        </div>
+      </div>
+
+      <div class="witness-title">Testemunhas</div>
+      <div class="sign-grid" style="margin-top: 11mm;">
+        <div class="sign-box">
+          <div class="sign-name" style="font-size: 9.5px; font-weight: 500;">Nome: ______________________________________</div>
+          <div class="sign-doc">CPF: _______________________________________</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-name" style="font-size: 9.5px; font-weight: 500;">Nome: ______________________________________</div>
+          <div class="sign-doc">CPF: _______________________________________</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="inner-footer">
+      <span>BarrosSoftware · CNPJ 55.342.833/0001-22</span>
+      <span>Página 3 de 3</span>
+    </footer>
+  </section>
+
+</body>
+</html>

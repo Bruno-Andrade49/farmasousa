@@ -6,93 +6,122 @@ gsap.registerPlugin(ScrollTrigger);
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => [...root.querySelectorAll<T>(s)];
 
-/** GSAP scroll choreography: fade + 16px rise for content, and floating / parallax / slow spin for the 3D objects. */
+/** GSAP scroll choreography: smooth entrance transitions for every section/component + 3D parallax float. */
 export function initMotion() {
   const mm = gsap.matchMedia();
 
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)', wide: '(min-width: 1080px)' }, (ctx) => {
-    const { motion, wide } = ctx.conditions as { motion: boolean; still: boolean; wide: boolean };
+  mm.add(
+    { motion: '(prefers-reduced-motion: no-preference)', still: '(prefers-reduced-motion: reduce)' },
+    (ctx) => {
+      const { motion } = ctx.conditions as { motion: boolean; still: boolean };
 
-    // Only animate elements still below the fold so nothing already visible flickers when this loads lazily
-    const isBelowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
+      // Only animate elements below the fold so visible elements at initial load never flicker
+      const isBelowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
 
-    /** Reveals groups of elements once, in batches, as they enter the viewport. */
-    const reveal = (selector: string, opts: { stagger?: number } = {}) => {
-      const els = $$(selector).filter(isBelowFold);
-      if (!els.length) return;
-      gsap.set(els, motion ? { autoAlpha: 0, y: 16 } : { autoAlpha: 0 });
-      ScrollTrigger.batch(els, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            autoAlpha: 1,
-            y: 0,
-            duration: motion ? 0.45 : 0.2,
-            ease: 'power3.out',
-            stagger: motion ? (opts.stagger ?? 0.06) : 0,
-            overwrite: true,
-            clearProps: 'opacity,visibility,transform',
-          }),
+      /** Reveals groups of elements once, in batches, as they enter the viewport. */
+      const reveal = (
+        selector: string,
+        opts: { y?: number; scale?: number; duration?: number; stagger?: number; start?: string } = {},
+      ) => {
+        const els = $$(selector).filter(isBelowFold);
+        if (!els.length) return;
+        const y = opts.y ?? 22;
+        const scale = opts.scale ?? 1;
+        gsap.set(els, motion ? { autoAlpha: 0, y, scale } : { autoAlpha: 0 });
+        ScrollTrigger.batch(els, {
+          start: opts.start ?? 'top 89%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: motion ? (opts.duration ?? 0.6) : 0.2,
+              ease: 'power3.out',
+              stagger: motion ? (opts.stagger ?? 0.065) : 0,
+              overwrite: true,
+              clearProps: 'opacity,visibility,transform',
+            }),
+        });
+      };
+
+      // Atalhos (Shortcuts card + staggered items)
+      reveal('.quick__grid', { y: 20, scale: 0.985, duration: 0.55 });
+      reveal('.quick__grid li', { y: 16, stagger: 0.06, duration: 0.5 });
+
+      // Laboratórios Marquee
+      reveal('.labs__head', { y: 18, duration: 0.55 });
+      reveal('.marquee__viewport', { y: 20, scale: 0.985, duration: 0.65 });
+
+      // Blocos 3D e superfícies principais
+      reveal('.block--mint, .fp-block, .order.block--green, .cta.block--navy', {
+        y: 28,
+        scale: 0.97,
+        duration: 0.72,
+        start: 'top 88%',
       });
-    };
 
-    reveal('[data-reveal]');
-    reveal('[data-item]');
-    // from 1080px the steps are driven by the scroll position (main.ts), so they stay put
-    if (!wide) reveal('[data-step]');
-    reveal('.hours');
-
-    const floatObservers: IntersectionObserver[] = [];
-    // 3D objects: they float in place (ambient) and, scrubbed by the scroll, drift vertically and turn a little
-    if (motion) {
-      $$('[data-parallax]').forEach((obj, i) => {
-        const trigger = obj.closest<HTMLElement>('.block, .store__head') ?? obj;
-        gsap.fromTo(
-          obj,
-          { yPercent: -10, rotate: -6 },
-          { yPercent: 10, rotate: 6, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } },
-        );
-        const img = $<HTMLElement>('[data-float]', obj);
-        if (!img) return;
-        const dur = 6 + (i % 3);
-        const tween = gsap.fromTo(img, { y: -8, rotate: -3 }, { y: 8, rotate: 3, duration: dur, ease: 'sine.inOut', repeat: -1, yoyo: true });
-        tween.progress((i * 0.37) % 1);
-        tween.pause();
-        // only the objects on screen float
-        const io = new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting));
-        io.observe(trigger);
-        floatObservers.push(io);
+      // Textos, listas e cards de conteúdo em todas as seções
+      reveal('[data-reveal]', { y: 18, duration: 0.55 });
+      reveal('[data-item]', { y: 18, stagger: 0.07, duration: 0.55 });
+      reveal('#fp-list > li:not(.is-extra), .more, .fp-actions', {
+        y: 16,
+        stagger: 0.055,
+        duration: 0.5,
       });
-    }
+      reveal('.docs', { y: 24, scale: 0.985, duration: 0.65 });
 
-    if (!motion) {
+      // Galeria da loja + avaliação Google
+      reveal('.shot', { y: 24, scale: 0.97, stagger: 0.075, duration: 0.6 });
+      reveal('.rate', { y: 18, duration: 0.55 });
+
+      // Passos do WhatsApp
+      reveal('[data-step]', { y: 18, stagger: 0.08, duration: 0.55 });
+
+      // Horário e FAQ
+      reveal('.hours', { y: 24, scale: 0.985, duration: 0.65 });
+      reveal('.qa', { y: 16, stagger: 0.055, duration: 0.5 });
+
+      // Rodapé
+      reveal('.footer__grid > *, .footer__legal', { y: 18, stagger: 0.06, duration: 0.55, start: 'top 94%' });
+
+      const floatObservers: IntersectionObserver[] = [];
+      // 3D objects: ambient float + scroll-scrubbed parallax drift
+      if (motion) {
+        $$('[data-parallax]').forEach((obj, i) => {
+          const trigger = obj.closest<HTMLElement>('.block, .store__head') ?? obj;
+          gsap.fromTo(
+            obj,
+            { yPercent: -10, rotate: -6 },
+            {
+              yPercent: 10,
+              rotate: 6,
+              ease: 'none',
+              scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+            },
+          );
+          const img = $<HTMLElement>('[data-float]', obj);
+          if (!img) return;
+          const dur = 6 + (i % 3);
+          const tween = gsap.fromTo(img, { y: -8, rotate: -3 }, { y: 8, rotate: 3, duration: dur, ease: 'sine.inOut', repeat: -1, yoyo: true });
+          tween.progress((i * 0.37) % 1);
+          tween.pause();
+          const io = new IntersectionObserver(([e]) => tween.paused(!e.isIntersecting));
+          io.observe(trigger);
+          floatObservers.push(io);
+        });
+      }
+
+      if (!motion) {
+        ScrollTrigger.refresh();
+        return;
+      }
+      const stopFloat = () => floatObservers.forEach((io) => io.disconnect());
+
       ScrollTrigger.refresh();
-      return;
-    }
-    const stopFloat = () => floatObservers.forEach((io) => io.disconnect());
-
-    // the phone: card first, then each message; the pharmacy "types" before answering
-    // (from 1080px the conversation follows the scrolled step instead: see main.ts)
-    for (const phone of wide ? [] : $$('[data-chat]')) {
-      if (!isBelowFold(phone)) continue;
-      const msgs = $$('[data-msg]', phone);
-      const tl = gsap.timeline({ paused: true });
-      tl.fromTo(phone, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power3.out' });
-      msgs.forEach((msg, i) => {
-        const typing = $('.typing', msg);
-        const at = i === 0 ? '+=0.1' : '+=0.45';
-        tl.fromTo(msg, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power3.out' }, at);
-        if (typing) {
-          tl.set(typing, { autoAlpha: 1 }).to(typing, { autoAlpha: 0, duration: 0.15, ease: 'power1.in' }, '+=0.9');
-        }
-      });
-      ScrollTrigger.create({ trigger: phone, start: 'top 75%', once: true, onEnter: () => tl.play() });
-    }
-
-    ScrollTrigger.refresh();
-    return stopFloat;
-  });
+      return stopFloat;
+    },
+  );
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

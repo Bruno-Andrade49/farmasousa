@@ -74,9 +74,12 @@ export function mountCapsule(canvas: HTMLCanvasElement, o: CapsuleOptions = {}):
   const pGeo = new THREE.SphereGeometry(0.11, 24, 16);
   const pellets = Array.from({ length: cfg.pellets }, () => {
     const m = new THREE.Mesh(pGeo, pelletMat);
-    m.scale.setScalar(0.7 + rnd() * 0.6);
+    const sc = 0.7 + rnd() * 0.52;
+    m.scale.setScalar(sc);
     rig.add(m);
-    return { m, t: rnd(), x: (rnd() - 0.5) * 0.9, z: (rnd() - 0.5) * 0.9, sp: 0.6 + rnd() * 0.8, ph: rnd() * 6.28 };
+    const ang = rnd() * Math.PI * 2;
+    const rad = Math.sqrt(rnd());
+    return { m, t: rnd(), ang, rad, pr: 0.11 * sc, sp: 0.6 + rnd() * 0.8, ph: rnd() * 6.28 };
   });
 
   const target = { x: 0, y: 0 };
@@ -122,12 +125,22 @@ export function mountCapsule(canvas: HTMLCanvasElement, o: CapsuleOptions = {}):
     rig.rotation.y = cur.x * 0.6 + Math.sin(t * 0.5) * 0.08;
     rig.rotation.x = cur.y * 0.4;
     rig.position.y = cfg.y + Math.sin(t * 0.8) * 0.06 + scroll * 0.3;
-    const gap = Math.max(0, A.position.y - B.position.y - 1.1);
+    const mouthB = B.position.y + L * 0.5;
+    const mouthA = A.position.y - L * 0.5;
+    const span = Math.max(0, mouthA - mouthB);
     for (const p of pellets) {
       const k = (p.t + t * 0.08 * p.sp) % 1;
-      const y = B.position.y + L * 0.2 + gap * (0.9 - k) + 0.05;
-      const fan = 0.25 + k * 0.9;
-      p.m.position.set(p.x * fan + Math.sin(t * p.sp + p.ph) * 0.04, y, p.z * fan);
+      // Mantém todas as bolinhas entre a boca inferior e o espaço aberto central (nunca atravessando a parede)
+      const y = mouthB - 0.14 + (span + 0.12) * (1 - k);
+      // Raio máximo estritamente menor que o raio interno do cilindro (R - raio da bolinha - folga da inclinação)
+      const safeR = Math.max(0.08, R - p.pr - 0.14);
+      // Alarga suavemente só no meio do vão aberto e afunila ao entrar nas bocas das metades
+      const bulge = Math.sin(Math.PI * k);
+      const r = p.rad * safeR * (0.48 + 0.48 * bulge);
+      const wobble = Math.sin(t * p.sp + p.ph) * 0.025 * bulge;
+      // Compensa a leve inclinação da metade inferior perto da boca para ficar centrada no eixo interno
+      const axisShift = k > 0.5 ? -Math.sin(B.rotation.z) * (y - B.position.y) * 0.6 : 0;
+      p.m.position.set(Math.cos(p.ang) * r + wobble + axisShift, y, Math.sin(p.ang) * r);
       p.m.visible = open > 0.08;
     }
     renderer.render(scene, camera);

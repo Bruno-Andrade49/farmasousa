@@ -6,12 +6,24 @@ import { defineConfig, type Plugin } from 'vite';
  */
 const SITE_URL = (process.env.SITE_URL || 'https://bruno-andrade49.github.io/farmasousa/').trim().replace(/\/+$/, '') + '/';
 
+const PROD_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests";
+
 function seo(): Plugin {
   const today = new Date().toISOString().slice(0, 10);
   return {
     name: 'farmasousa-seo',
-    // %SITE_URL% in index.html / 404.html becomes the absolute address
-    transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', SITE_URL),
+    // %SITE_URL% in index.html / 404.html becomes the absolute address; injects strict CSP meta in production builds
+    transformIndexHtml: (html, ctx) => {
+      let out = html.replaceAll('%SITE_URL%', SITE_URL);
+      if (ctx.bundle) {
+        out = out.replace(
+          '<meta name="viewport"',
+          `<meta http-equiv="Content-Security-Policy" content="${PROD_CSP}" />\n    <meta name="viewport"`,
+        );
+      }
+      return out;
+    },
     generateBundle() {
       this.emitFile({
         type: 'asset',
