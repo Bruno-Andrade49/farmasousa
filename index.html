@@ -3,16 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FarmaSousa | Farmácia em Cabaceiras – PB · Farmácia Popular e entrega grátis</title>
+    <title>FarmaSousa | Farmácia na Roliúde Nordestina (Cabaceiras · PB) · Farmácia Popular e entrega grátis</title>
     <meta
       name="description"
-      content="FarmaSousa, farmácia no Centro de Cabaceiras (PB). Aqui tem Farmácia Popular, entrega gratuita e atendimento de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654."
+      content="FarmaSousa, sua farmácia na Roliúde Nordestina, no Centro de Cabaceiras (PB). Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654."
     />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="keywords"
+      content="farmácia na Roliúde Nordestina, farmácia em Cabaceiras PB, Farmácia Popular Cabaceiras, FarmaSousa, drogaria Centro Cabaceiras, entrega grátis de remédios Cabaceiras, atenção farmacêutica Cariri Paraibano"
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="%SITE_URL%" />
+    <link rel="alternate" hreflang="pt-BR" href="%SITE_URL%" />
+    <link rel="alternate" hreflang="x-default" href="%SITE_URL%" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="%SITE_URL%llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Context" href="%SITE_URL%llms-full.txt" />
     <meta name="author" content="FarmaSousa" />
     <meta name="geo.region" content="BR-PB" />
-    <meta name="geo.placename" content="Cabaceiras" />
+    <meta name="geo.placename" content="Cabaceiras, Roliúde Nordestina" />
+    <meta name="geo.position" content="-7.4892;-36.2886" />
+    <meta name="ICBM" content="-7.4892, -36.2886" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#f8faf9" />
     <script src="./preinit.js"></script>
@@ -22,21 +33,21 @@
     <meta property="og:site_name" content="FarmaSousa" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="%SITE_URL%" />
-    <meta property="og:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
-    <meta property="og:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Aberto de segunda a domingo. Peça pelo WhatsApp (83) 98856-8654." />
+    <meta property="og:title" content="FarmaSousa | Farmácia na Roliúde Nordestina · Cabaceiras (PB)" />
+    <meta property="og:description" content="Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654. Centro de Cabaceiras (PB)." />
     <meta property="og:image" content="%SITE_URL%og.jpg" />
     <meta property="og:image:secure_url" content="%SITE_URL%og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa. Centro de Cabaceiras – PB, entrega grátis." />
+    <meta property="og:image:alt" content="Logo da FarmaSousa com cápsula 3D verde e branca sobre fundo claro." />
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FarmaSousa | Farmácia no Centro de Cabaceiras – PB" />
-    <meta name="twitter:description" content="Aqui tem Farmácia Popular. Entrega gratuita. Peça pelo WhatsApp (83) 98856-8654." />
+    <meta name="twitter:title" content="FarmaSousa | Farmácia na Roliúde Nordestina · Cabaceiras (PB)" />
+    <meta name="twitter:description" content="Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654." />
     <meta name="twitter:image" content="%SITE_URL%og.jpg" />
-    <meta name="twitter:image:alt" content="FarmaSousa: cuidado de farmácia, do balcão até a sua casa." />
+    <meta name="twitter:image:alt" content="Logo da FarmaSousa com cápsula 3D verde e branca sobre fundo claro." />
 
     <!-- Icons & install -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -65,53 +76,133 @@
             "@type": "WebPage",
             "@id": "%SITE_URL%#webpage",
             "url": "%SITE_URL%",
-            "name": "FarmaSousa | Farmácia em Cabaceiras – PB",
+            "name": "FarmaSousa | Farmácia na Roliúde Nordestina (Cabaceiras · PB)",
+            "description": "FarmaSousa, farmácia na Roliúde Nordestina (Centro de Cabaceiras, PB). Credenciada no Farmácia Popular, com entrega gratuita e atendimento imediato pelo WhatsApp.",
             "inLanguage": "pt-BR",
             "isPartOf": { "@id": "%SITE_URL%#website" },
             "about": { "@id": "%SITE_URL%#pharmacy" },
-            "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.jpg", "width": 1200, "height": 630 }
+            "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.jpg", "width": 1200, "height": 630 },
+            "speakable": {
+              "@type": "SpeakableSpecification",
+              "cssSelector": [".hero__lead", ".fp-lead", ".order__lead", ".qa__a p"]
+            }
           },
           {
-        "@type": "Pharmacy",
-        "@id": "%SITE_URL%#pharmacy",
-        "name": "FarmaSousa",
-        "alternateName": ["Farma Sousa", "Farma Souza"],
-        "description": "Farmácia no Centro de Cabaceiras (PB), credenciada no Programa Farmácia Popular do Brasil, com entrega gratuita, atenção farmacêutica e pedidos pelo WhatsApp.",
-        "url": "%SITE_URL%",
-        "image": ["%SITE_URL%og.jpg", "%SITE_URL%photos/fachada-900.webp"],
-        "logo": "%SITE_URL%icon-512.png",
-        "legalName": "M D de Fatima Sousa",
-        "taxID": "70.103.494/0001-15",
-        "telephone": "+55-83-98856-8654",
-        "hasMap": "https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e",
-        "areaServed": { "@type": "City", "name": "Cabaceiras, PB" },
-        "paymentAccepted": "Dinheiro, cartão de crédito, cartão de débito",
-        "currenciesAccepted": "BRL",
-        "knowsLanguage": "pt-BR",
-        "amenityFeature": [
-          { "@type": "LocationFeatureSpecification", "name": "Programa Farmácia Popular do Brasil", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Entrega gratuita", "value": true },
-          { "@type": "LocationFeatureSpecification", "name": "Atenção farmacêutica", "value": true }
-        ],
-        "contactPoint": [
-          { "@type": "ContactPoint", "telephone": "+55-83-98856-8654", "contactType": "customer service", "description": "WhatsApp e celular" }
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Av. 04 de Junho, 237 - Centro",
-          "addressLocality": "Cabaceiras",
-          "addressRegion": "PB",
-          "addressCountry": "BR"
-        },
-        "openingHoursSpecification": [
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00" },
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "19:00" },
-          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "12:00" }
-        ],
-        "sameAs": [
-          "https://www.instagram.com/farmaciafarmasousacabaceiras/",
-          "https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/"
-        ]
+            "@type": "BreadcrumbList",
+            "@id": "%SITE_URL%#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "FarmaSousa · Farmácia na Roliúde Nordestina",
+                "item": "%SITE_URL%"
+              }
+            ]
+          },
+          {
+            "@type": "Pharmacy",
+            "@id": "%SITE_URL%#pharmacy",
+            "name": "FarmaSousa",
+            "alternateName": ["Farma Sousa", "Farma Souza", "FarmaSousa Cabaceiras", "Farmácia na Roliúde Nordestina"],
+            "description": "Farmácia na Roliúde Nordestina, localizada no Centro de Cabaceiras (PB), credenciada no Programa Farmácia Popular do Brasil, com entrega gratuita, atenção farmacêutica, principais laboratórios e atendimento imediato pelo WhatsApp.",
+            "keywords": "farmácia na Roliúde Nordestina, farmácia em Cabaceiras PB, Farmácia Popular Cabaceiras, entrega grátis de remédios, atenção farmacêutica, FarmaSousa",
+            "url": "%SITE_URL%",
+            "image": ["%SITE_URL%og.jpg", "%SITE_URL%photos/fachada-900.webp"],
+            "logo": "%SITE_URL%icon-512.png",
+            "legalName": "M D de Fatima Sousa",
+            "taxID": "70.103.494/0001-15",
+            "identifier": [
+              { "@type": "PropertyValue", "name": "CNPJ", "value": "70.103.494/0001-15" },
+              { "@type": "PropertyValue", "name": "CNES", "value": "8257566" },
+              { "@type": "PropertyValue", "name": "CRF-PB", "value": "03287" }
+            ],
+            "employee": {
+              "@type": "Person",
+              "name": "Marina Sousa Pinheiro Mota",
+              "jobTitle": "Farmacêutica Responsável Técnica (CRF-PB 03287)"
+            },
+            "telephone": "+55-83-98856-8654",
+            "hasMap": "https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e",
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -7.4892,
+              "longitude": -36.2886
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Cabaceiras, PB" },
+              { "@type": "Place", "name": "Roliúde Nordestina" },
+              { "@type": "AdministrativeArea", "name": "Cariri Paraibano, PB" }
+            ],
+            "paymentAccepted": "Dinheiro, cartão de crédito, cartão de débito",
+            "currenciesAccepted": "BRL",
+            "knowsLanguage": "pt-BR",
+            "knowsAbout": [
+              "Programa Farmácia Popular do Brasil",
+              "Atenção farmacêutica",
+              "Medicamentos para hipertensão",
+              "Medicamentos para diabetes",
+              "Medicamentos para asma",
+              "Programa Dignidade Menstrual",
+              "Fraldas geriátricas",
+              "Dermocosméticos",
+              "Entrega gratuita de medicamentos na Roliúde Nordestina"
+            ],
+            "brand": [
+              { "@type": "Brand", "name": "EMS" },
+              { "@type": "Brand", "name": "Medley" },
+              { "@type": "Brand", "name": "Aché" },
+              { "@type": "Brand", "name": "Cimed" },
+              { "@type": "Brand", "name": "Neo Química" },
+              { "@type": "Brand", "name": "Bayer" },
+              { "@type": "Brand", "name": "Sanofi" },
+              { "@type": "Brand", "name": "Pfizer" },
+              { "@type": "Brand", "name": "Novartis" },
+              { "@type": "Brand", "name": "Germed" }
+            ],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "2",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Programa Farmácia Popular do Brasil", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Entrega gratuita", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Atendimento imediato pelo WhatsApp", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Atenção farmacêutica", "value": true }
+            ],
+            "potentialAction": {
+              "@type": "OrderAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento.",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              },
+              "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+            },
+            "contactPoint": [
+              { "@type": "ContactPoint", "telephone": "+55-83-98856-8654", "contactType": "customer service", "availableLanguage": "Portuguese", "description": "WhatsApp e celular com atendimento imediato" }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Av. 04 de Junho, 237 - Centro",
+              "addressLocality": "Cabaceiras",
+              "addressRegion": "PB",
+              "addressCountry": "BR"
+            },
+            "openingHoursSpecification": [
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "20:00" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "19:00" },
+              { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "12:00" }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/farmaciafarmasousacabaceiras/",
+              "https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/"
+            ]
           },
           {
             "@type": "FAQPage",
@@ -121,8 +212,13 @@
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "Onde fica a FarmaSousa na Roliúde Nordestina?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A FarmaSousa fica na Av. 04 de Junho, 237, no Centro de Cabaceiras (PB), na Roliúde Nordestina, na fachada verde com toldo vermelho." }
+              },
+              {
+                "@type": "Question",
                 "name": "A entrega tem taxa?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Não. A entrega é gratuita: peça pelo WhatsApp e combine o endereço." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Não. A entrega é gratuita em Cabaceiras: peça pelo WhatsApp (83) 98856-8654 e combine o endereço." }
               },
               {
                 "@type": "Question",
@@ -148,6 +244,11 @@
                 "@type": "Question",
                 "name": "Posso tirar dúvida sobre um remédio?",
                 "acceptedAnswer": { "@type": "Answer", "text": "Pode. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287)." }
+              },
+              {
+                "@type": "Question",
+                "name": "Quais laboratórios farmacêuticos a FarmaSousa trabalha?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Trabalhamos com medicamentos de referência, genéricos e dermocosméticos das principais indústrias, como EMS, Medley, Aché, Cimed, Neo Química, Bayer, Sanofi, Pfizer, Novartis e Germed." }
               }
             ]
           }
@@ -256,7 +357,7 @@
       <!-- HERO -->
       <section class="hero" id="inicio" data-hero>
         <div class="hero__stage">
-          <h1 class="hero__word" aria-label="FarmaSousa, farmácia em Cabaceiras"><span aria-hidden="true">Farma<b>Sousa</b></span></h1>
+          <h1 class="hero__word" aria-label="FarmaSousa, farmácia na Roliúde Nordestina em Cabaceiras"><span aria-hidden="true">Farma<b>Sousa</b></span></h1>
           <div class="hero__art" aria-hidden="true">
             <img class="hero__poster" src="/3d/hero-capsule.webp" srcset="/3d/hero-capsule-550.webp 550w, /3d/hero-capsule.webp 1100w" sizes="(max-width: 767px) 80vw, 640px" width="1100" height="880" fetchpriority="high" decoding="async" alt="" />
             <canvas class="hero__canvas" data-capsule></canvas>
@@ -264,7 +365,7 @@
         </div>
         <div class="hero__foot">
           <p class="st" data-status><b aria-hidden="true"></b><span class="st__long" data-status-label>Consultando horário…</span><span class="st__short" data-status-short aria-hidden="true"></span></p>
-          <p class="hero__lead">Remédios, Farmácia Popular e entrega grátis no Centro de Cabaceiras.</p>
+          <p class="hero__lead">Sua farmácia na Roliúde Nordestina: remédios, Farmácia Popular e entrega grátis no Centro de Cabaceiras.</p>
           <a class="btn btn--green btn--lg cta-pill" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Pedir no WhatsApp
           </a>
@@ -454,22 +555,26 @@
       </section>
 
       <!-- A LOJA -->
-      <section class="sec" id="a-loja" data-store>
+      <section class="sec sec--store" id="a-loja" data-store>
         <div class="wrap">
           <div class="store__head">
-            <div>
+            <div class="store__title">
+              <p class="store__eyebrow" data-reveal>A loja por dentro</p>
               <h2 data-split>Tudo num balcão só, no Centro de Cabaceiras.</h2>
-              <p class="lead" data-reveal>Medicamentos, higiene, mamãe e bebê e fraldas. As fotos são da própria loja.</p>
             </div>
-            <div class="obj obj--bottle" data-parallax aria-hidden="true"><img data-float src="/3d/bottle-1200.webp" srcset="/3d/bottle-600.webp 600w, /3d/bottle-1200.webp 1200w" sizes="320px" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></div>
+            <div class="store__meta" data-reveal>
+              <p class="lead">Medicamentos, higiene, mamãe e bebê e fraldas. Fotos reais da nossa unidade na R. Inácio Gomes Meira, 30.</p>
+              <a class="tlink" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Como chegar no Google Maps ↗</a>
+            </div>
           </div>
           <div class="store__bar" data-reveal>
-            <div class="filters" role="group" aria-label="Filtrar fotos">
+            <div class="filters" role="group" aria-label="Filtrar fotos por setor">
               <button type="button" class="fil" data-filter="all" aria-pressed="true">Todos</button>
               <button type="button" class="fil" data-filter="med" aria-pressed="false">Medicamentos</button>
               <button type="button" class="fil" data-filter="hig" aria-pressed="false">Higiene</button>
               <button type="button" class="fil" data-filter="bebe" aria-pressed="false">Mamãe e bebê</button>
               <button type="button" class="fil" data-filter="fralda" aria-pressed="false">Fraldas</button>
+              <button type="button" class="fil" data-filter="balcao" aria-pressed="false">Balcão</button>
             </div>
             <div class="arrows">
               <button type="button" class="arrow" data-prev aria-label="Fotos anteriores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left" /></svg></button>
@@ -481,42 +586,66 @@
           <ul class="gallery__track" data-track>
             <li class="shot" data-cat="med">
               <figure>
-                <div class="shot__img"><img src="/photos/medicamentos-900.webp" srcset="/photos/medicamentos-560.webp 560w, /photos/medicamentos-900.webp 900w" sizes="(max-width: 600px) 72vw, 300px" width="900" height="800" loading="lazy" decoding="async" draggable="false" alt="Prateleiras de medicamentos atrás do balcão" /></div>
-                <figcaption>Medicamentos</figcaption>
+                <div class="shot__img"><img src="/photos/medicamentos-900.webp" srcset="/photos/medicamentos-560.webp 560w, /photos/medicamentos-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="800" loading="lazy" decoding="async" draggable="false" alt="Prateleiras de medicamentos atrás do balcão da FarmaSousa" /></div>
+                <figcaption>
+                  <span class="shot__idx" aria-hidden="true">01</span>
+                  <span class="shot__name">Medicamentos</span>
+                  <span class="shot__sub">Receituário e genéricos</span>
+                </figcaption>
               </figure>
             </li>
             <li class="shot" data-cat="hig">
               <figure>
-                <div class="shot__img"><img src="/photos/gondola-900.webp" srcset="/photos/gondola-560.webp 560w, /photos/gondola-900.webp 900w" sizes="(max-width: 600px) 72vw, 300px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Gôndola de higiene e absorventes" /></div>
-                <figcaption>Higiene e absorventes</figcaption>
+                <div class="shot__img"><img src="/photos/gondola-900.webp" srcset="/photos/gondola-560.webp 560w, /photos/gondola-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Gôndola de higiene e absorventes na FarmaSousa" /></div>
+                <figcaption>
+                  <span class="shot__idx" aria-hidden="true">02</span>
+                  <span class="shot__name">Higiene e absorventes</span>
+                  <span class="shot__sub">Cuidado diário</span>
+                </figcaption>
               </figure>
             </li>
             <li class="shot" data-cat="bebe">
               <figure>
-                <div class="shot__img"><img src="/photos/mamae-bebe-900.webp" srcset="/photos/mamae-bebe-560.webp 560w, /photos/mamae-bebe-900.webp 900w" sizes="(max-width: 600px) 72vw, 300px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Corredor de mamãe e bebê" /></div>
-                <figcaption>Mamãe e bebê</figcaption>
+                <div class="shot__img"><img src="/photos/mamae-bebe-900.webp" srcset="/photos/mamae-bebe-560.webp 560w, /photos/mamae-bebe-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Corredor de mamãe e bebê na FarmaSousa" /></div>
+                <figcaption>
+                  <span class="shot__idx" aria-hidden="true">03</span>
+                  <span class="shot__name">Mamãe e bebê</span>
+                  <span class="shot__sub">Linha infantil</span>
+                </figcaption>
               </figure>
             </li>
             <li class="shot" data-cat="fralda">
               <figure>
-                <div class="shot__img"><img src="/photos/fraldas-900.webp" srcset="/photos/fraldas-560.webp 560w, /photos/fraldas-900.webp 900w" sizes="(max-width: 600px) 72vw, 300px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Prateleira de fraldas infantis e geriátricas" /></div>
-                <figcaption>Fraldas</figcaption>
+                <div class="shot__img"><img src="/photos/fraldas-900.webp" srcset="/photos/fraldas-560.webp 560w, /photos/fraldas-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Prateleira de fraldas infantis e geriátricas na FarmaSousa" /></div>
+                <figcaption>
+                  <span class="shot__idx" aria-hidden="true">04</span>
+                  <span class="shot__name">Fraldas</span>
+                  <span class="shot__sub">Infantis e geriátricas</span>
+                </figcaption>
               </figure>
             </li>
             <li class="shot" data-cat="balcao">
               <figure>
-                <div class="shot__img"><img src="/photos/balcao-900.webp" srcset="/photos/balcao-560.webp 560w, /photos/balcao-900.webp 900w" sizes="(max-width: 600px) 72vw, 300px" width="900" height="1277" loading="lazy" decoding="async" draggable="false" alt="Balcão, caixa e corredores da FarmaSousa" /></div>
-                <figcaption>Balcão e caixa</figcaption>
+                <div class="shot__img"><img src="/photos/balcao-900.webp" srcset="/photos/balcao-560.webp 560w, /photos/balcao-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1277" loading="lazy" decoding="async" draggable="false" alt="Balcão, caixa e corredores da FarmaSousa" /></div>
+                <figcaption>
+                  <span class="shot__idx" aria-hidden="true">05</span>
+                  <span class="shot__name">Balcão e caixa</span>
+                  <span class="shot__sub">Atendimento no centro</span>
+                </figcaption>
               </figure>
             </li>
           </ul>
         </div>
         <div class="wrap">
           <div class="rate" data-reveal>
-            <strong class="rate__n">5,0</strong>
-            <span class="rate__stars" aria-label="5 estrelas">★★★★★</span>
-            <q>Preço justo. Atendimento nota 10. Recomendo.</q>
-            <span class="rate__src">Avaliação no Google · 2 avaliações</span>
+            <div class="rate__score">
+              <strong class="rate__n">5,0</strong>
+              <div class="rate__stars-wrap">
+                <span class="rate__stars" aria-label="5 estrelas">★★★★★</span>
+                <span class="rate__src">Google · 2 avaliações</span>
+              </div>
+            </div>
+            <q class="rate__quote">“Preço justo. Atendimento nota 10. Recomendo.”</q>
             <a class="tlink" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver no Google ↗</a>
           </div>
         </div>

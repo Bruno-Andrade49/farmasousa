@@ -28,7 +28,37 @@ function seo(): Plugin {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+        source: [
+          '# Search engines & AI search crawlers',
+          'User-agent: *',
+          'Allow: /',
+          '',
+          'User-agent: OAI-SearchBot',
+          'Allow: /',
+          '',
+          'User-agent: GPTBot',
+          'Allow: /',
+          '',
+          'User-agent: ChatGPT-User',
+          'Allow: /',
+          '',
+          'User-agent: PerplexityBot',
+          'Allow: /',
+          '',
+          'User-agent: ClaudeBot',
+          'Allow: /',
+          '',
+          'User-agent: Google-Extended',
+          'Allow: /',
+          '',
+          'User-agent: Applebot-Extended',
+          'Allow: /',
+          '',
+          `Sitemap: ${SITE_URL}sitemap.xml`,
+          `# LLMs context: ${SITE_URL}llms.txt`,
+          `# LLMs full context: ${SITE_URL}llms-full.txt`,
+          '',
+        ].join('\n'),
       });
       this.emitFile({
         type: 'asset',
@@ -40,6 +70,12 @@ function seo(): Plugin {
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}llms.txt</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
 `,

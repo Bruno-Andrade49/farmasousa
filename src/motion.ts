@@ -89,7 +89,7 @@ export function initMotion() {
       // 3D objects: ambient float + scroll-scrubbed parallax drift
       if (motion) {
         $$('[data-parallax]').forEach((obj, i) => {
-          const trigger = obj.closest<HTMLElement>('.block, .store__head') ?? obj;
+          const trigger = obj.closest<HTMLElement>('.block') ?? obj;
           gsap.fromTo(
             obj,
             { yPercent: -10, rotate: -6 },

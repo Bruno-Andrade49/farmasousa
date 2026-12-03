@@ -231,15 +231,18 @@ if (!reduced) {
   }
 }
 
-/* ---------- Como pedir: passos interativos + conversa rápida automática ao entrar na tela ---------- */
+/* ---------- Como pedir: passos interativos (no mobile/empilhado acompanha a rolagem) ---------- */
 {
   const order = $('[data-order]');
   if (order) {
     const steps = $$('[data-step]', order);
     const msgs = $$('[data-msg]', order);
-    let current = 1;
+    const phone = $('[data-chat]', order);
+    const stackedMq = window.matchMedia('(max-width: 1079px)');
+    let current = 0;
     let autoTimers: number[] = [];
     let userPicked = false;
+    let pickScrollY = 0;
 
     const clearAuto = () => {
       autoTimers.forEach((id) => window.clearTimeout(id));
@@ -247,6 +250,7 @@ if (!reduced) {
     };
 
     const setStep = (n: number) => {
+      if (n === current && order.dataset.stage === String(n)) return;
       current = n;
       order.dataset.stage = String(n);
       steps.forEach((s, i) => s.classList.toggle('is-active', i === n - 1));
@@ -262,28 +266,65 @@ if (!reduced) {
     steps.forEach((step, idx) => {
       const activate = () => {
         userPicked = true;
+        pickScrollY = window.scrollY;
         clearAuto();
         setStep(idx + 1);
       };
       step.addEventListener('click', activate);
-      step.addEventListener('mouseenter', activate);
+      step.addEventListener('mouseenter', () => {
+        if (!stackedMq.matches) activate();
+      });
       step.addEventListener('focus', activate);
     });
 
     if (!reduced) {
+      let scrollRaf = 0;
+      const syncStackedScroll = () => {
+        scrollRaf = 0;
+        if (!stackedMq.matches) return;
+
+        // If user tapped a step manually, keep it until they continue scrolling
+        if (userPicked && Math.abs(window.scrollY - pickScrollY) < 48) return;
+        userPicked = false;
+
+        const vh = window.innerHeight || 800;
+        const phoneTop = phone ? phone.getBoundingClientRect().top : Infinity;
+
+        // Guarantee full conversation is loaded by the time the phone mockup enters view
+        if (phoneTop <= vh * 0.88) {
+          setStep(3);
+          return;
+        }
+
+        const focusY = vh * 0.56;
+        let next = 1;
+        steps.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= focusY) next = i + 1;
+        });
+        setStep(next);
+      };
+
+      const onOrderScroll = () => {
+        if (!stackedMq.matches || scrollRaf) return;
+        scrollRaf = requestAnimationFrame(syncStackedScroll);
+      };
+
+      window.addEventListener('scroll', onOrderScroll, { passive: true });
+      window.addEventListener('resize', onOrderScroll, { passive: true });
+      syncStackedScroll();
+
       const io = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting || userPicked) return;
+          if (!entry.isIntersecting || userPicked || stackedMq.matches) return;
           io.disconnect();
           setStep(1);
           autoTimers.push(window.setTimeout(() => !userPicked && setStep(2), 900));
           autoTimers.push(window.setTimeout(() => !userPicked && setStep(3), 2600));
         },
-        { threshold: 0.28 },
+        { threshold: 0.18 },
       );
       io.observe(order);
     }
-    void current;
   }
 }
 
@@ -424,7 +465,10 @@ const toTopRing = $<SVGCircleElement>('[data-to-top-ring]');
     gallery.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows, { passive: true });
     new ResizeObserver(updateArrows).observe(track);
-    const stepBy = () => (shots.find((s) => !s.hidden)?.offsetWidth ?? 300) + 16;
+    const stepBy = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap || '20') || 20;
+      return (shots.find((s) => !s.hidden)?.offsetWidth ?? 350) + gap;
+    };
     prev.addEventListener('click', () => gallery.scrollBy({ left: -stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
     next.addEventListener('click', () => gallery.scrollBy({ left: stepBy(), behavior: reduced ? 'auto' : 'smooth' }));
 

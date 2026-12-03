@@ -1,0 +1,40 @@
+# FarmaSousa
+
+> FarmaSousa é a farmácia na Roliúde Nordestina (Centro de Cabaceiras, PB), credenciada no Programa Farmácia Popular do Brasil, com atendimento imediato pelo WhatsApp, atenção farmacêutica e entrega gratuita todos os dias.
+
+## Informações principais
+
+- **Nome fantasia:** FarmaSousa
+- **Posicionamento local:** Farmácia na Roliúde Nordestina (Cabaceiras, Paraíba)
+- **Endereço:** Av. 04 de Junho, 237, Centro, Cabaceiras, PB, Brasil
+- **WhatsApp e telefone:** (83) 98856-8654 · https://wa.me/5583988568654
+- **Mapa (Google Maps):** https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e
+- **Instagram:** https://www.instagram.com/farmaciafarmasousacabaceiras/
+- **Facebook:** https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/
+- **Avaliação no Google:** 5,0 de 5 estrelas
+
+## Horário de funcionamento (fuso America/Fortaleza)
+
+- **Segunda a sexta:** 08h às 20h
+- **Sábado:** 08h às 19h
+- **Domingo:** 08h às 12h
+
+## Serviços e diferenciais
+
+- **Atendimento imediato pelo WhatsApp:** resposta rápida sem fila e sem espera, conferência de receita por foto e envio direto para entrega.
+- **Entrega gratuita:** sem taxa de entrega em Cabaceiras (Roliúde Nordestina).
+- **Atenção farmacêutica:** orientação sobre dose, horário e interação entre medicamentos no balcão ou pelo WhatsApp.
+- **Programa Farmácia Popular do Brasil:** unidade credenciada com retirada gratuita de medicamentos para 11 indicações (hipertensão, diabetes, asma, colesterol, anticoncepção, Parkinson, glaucoma, rinite, osteoporose, absorventes do Dignidade Menstrual e fraldas geriátricas a partir de 60 anos).
+- **Principais laboratórios disponíveis:** EMS, Medley, Aché, Cimed, Neo Química, Bayer, Sanofi, Pfizer, Novartis e Germed.
+- **Formas de pagamento:** dinheiro e cartões de crédito e débito nas principais bandeiras.
+
+## Dados legais (ANVISA / RDC 44/2009)
+
+- **Farmacêutica responsável:** Marina Sousa Pinheiro Mota (CRF-PB 03287)
+- **Razão social:** M D de Fatima Sousa
+- **CNPJ:** 70.103.494/0001-15
+- **CNES:** 8257566
+
+## Documentação completa para IAs
+
+- [Contexto completo e FAQ detalhado](llms-full.txt): lista completa de medicamentos do Farmácia Popular, documentos exigidos por categoria, passo a passo para pedir pelo WhatsApp e respostas oficiais às dúvidas frequentes.
