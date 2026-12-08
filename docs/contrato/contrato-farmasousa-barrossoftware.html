@@ -91,7 +91,7 @@
     }
     .cover-logo { font-size: 20px; color: var(--light-bone); }
 
-    .cover-main { margin-top: 28mm; }
+    .cover-main { margin-top: 26mm; }
     .cover-eyebrow {
       font-family: var(--font-mono);
       font-size: 9px;
@@ -122,11 +122,11 @@
       font-weight: 400;
       line-height: 1.6;
       color: var(--light-mist);
-      max-width: 140mm;
+      max-width: 144mm;
     }
 
     .cover-meta {
-      margin-top: 26mm;
+      margin-top: 24mm;
       border-top: 1px solid rgba(17, 17, 19, 0.14);
     }
     .cover-meta-row {
@@ -212,7 +212,7 @@
 
     .doc-h1 {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       letter-spacing: -0.02em;
       margin-bottom: 4mm;
@@ -228,7 +228,7 @@
       background: var(--light-surface);
       border: 1px solid rgba(17, 17, 19, 0.11);
       border-radius: 1.5mm;
-      padding: 3.4mm 4.2mm;
+      padding: 3.2mm 4mm;
     }
     .party-role {
       font-family: var(--font-mono);
@@ -241,24 +241,23 @@
       padding-bottom: 1mm;
       border-bottom: 1px solid rgba(17, 17, 19, 0.08);
     }
-    .party-box p { font-size: 9.2px; line-height: 1.48; color: var(--light-mist); }
+    .party-box p { font-size: 9px; line-height: 1.48; color: var(--light-mist); }
     .party-box strong { color: var(--light-bone); font-weight: 600; }
 
     .fill-line {
       display: inline-block;
       border-bottom: 1px dotted rgba(17, 17, 19, 0.45);
-      min-width: 32mm;
+      min-width: 30mm;
       height: 1em;
     }
     .fill-line-sm { min-width: 21mm; }
-    .fill-line-lg { min-width: 48mm; }
 
     .clause { margin-bottom: 4.5mm; }
     .clause-header {
       display: flex;
       align-items: baseline;
       gap: 2.2mm;
-      margin-bottom: 1.6mm;
+      margin-bottom: 1.5mm;
       padding-bottom: 1mm;
       border-bottom: 1px solid rgba(17, 17, 19, 0.09);
     }
@@ -272,35 +271,35 @@
     }
     .clause-title {
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 600;
       color: var(--light-bone);
     }
     .clause p {
-      font-size: 9.4px;
-      line-height: 1.5;
+      font-size: 9.2px;
+      line-height: 1.48;
       color: var(--light-mist);
-      margin-bottom: 1.5mm;
+      margin-bottom: 1.4mm;
       text-align: justify;
     }
     .clause p:last-child { margin-bottom: 0; }
     .clause strong { color: var(--light-bone); font-weight: 600; }
 
-    .clause ul { list-style: none; margin: 1.2mm 0 1.6mm 0; }
+    .clause ul { list-style: none; margin: 1.1mm 0 1.5mm 0; }
     .clause li {
       position: relative;
       padding-left: 3.8mm;
-      font-size: 9.2px;
-      line-height: 1.48;
+      font-size: 9px;
+      line-height: 1.46;
       color: var(--light-mist);
-      margin-bottom: 1.2mm;
+      margin-bottom: 1.1mm;
       text-align: justify;
     }
     .clause li::before {
       content: "";
       position: absolute;
       left: 0.8mm;
-      top: 1.8mm;
+      top: 1.7mm;
       width: 1.1mm;
       height: 1.1mm;
       border-radius: 50%;
@@ -312,48 +311,48 @@
       border: 1px solid rgba(17, 17, 19, 0.12);
       border-left: 2px solid var(--light-bone);
       border-radius: 1.2mm;
-      padding: 2.8mm 3.8mm;
-      margin: 1.8mm 0;
+      padding: 2.6mm 3.6mm;
+      margin: 1.6mm 0;
     }
-    .callout p { font-size: 9.1px; line-height: 1.48; color: var(--light-mist); margin: 0; }
+    .callout p { font-size: 8.9px; line-height: 1.46; color: var(--light-mist); margin: 0; }
 
     table.pricing {
       width: 100%;
       border-collapse: collapse;
-      margin: 2mm 0 2.5mm 0;
+      margin: 1.8mm 0 2.2mm 0;
       background: var(--light-surface);
       border: 1px solid rgba(17, 17, 19, 0.13);
-      font-size: 9.1px;
+      font-size: 9px;
     }
     table.pricing th {
       font-family: var(--font-mono);
-      font-size: 7.6px;
+      font-size: 7.5px;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-align: left;
-      padding: 2.2mm 3.2mm;
+      padding: 2.1mm 3mm;
       background: #111113;
       color: #ffffff;
     }
     table.pricing th.num, table.pricing td.num { text-align: right; }
     table.pricing td {
-      padding: 2.1mm 3.2mm;
+      padding: 2mm 3mm;
       border-bottom: 1px solid rgba(17, 17, 19, 0.08);
       color: var(--light-mist);
     }
     table.pricing tr:last-child td { border-bottom: none; }
-    table.pricing .strike { text-decoration: line-through; color: var(--light-ash); font-size: 8.5px; }
+    table.pricing .strike { text-decoration: line-through; color: var(--light-ash); font-size: 8.4px; }
     table.pricing .highlight-row td { background: rgba(17, 17, 19, 0.04); color: var(--light-bone); font-weight: 600; }
-    table.pricing .price-accent { color: var(--light-bone); font-family: var(--font-display); font-weight: 700; font-size: 9.8px; }
+    table.pricing .price-accent { color: var(--light-bone); font-family: var(--font-display); font-weight: 700; font-size: 9.6px; }
 
-    .sign-date { font-size: 9.5px; color: var(--light-bone); margin-top: 5mm; margin-bottom: 4mm; }
-    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 12mm; margin-top: 10mm; }
+    .sign-date { font-size: 9.5px; color: var(--light-bone); margin-top: 7mm; margin-bottom: 4mm; }
+    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 12mm; margin-top: 11mm; }
     .sign-box { padding-top: 2.2mm; border-top: 1px solid rgba(17, 17, 19, 0.55); }
     .sign-name { font-family: var(--font-display); font-size: 10px; font-weight: 600; color: var(--light-bone); }
     .sign-role { font-family: var(--font-mono); font-size: 7.6px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--light-ash); margin-top: 0.5mm; }
-    .sign-doc { font-size: 8.5px; color: var(--light-ash); margin-top: 0.7mm; }
-    .witness-title { font-family: var(--font-mono); font-size: 7.6px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--light-ash); margin-top: 9mm; }
+    .sign-doc { font-size: 8.5px; color: var(--light-ash); margin-top: 0.8mm; line-height: 1.5; }
+    .witness-title { font-family: var(--font-mono); font-size: 7.6px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--light-ash); margin-top: 11mm; }
   </style>
 </head>
 <body>
@@ -389,10 +388,10 @@
           </div>
           <div>
             <div class="meta-label">Contratante</div>
-            <div class="meta-value">Farmasousa</div>
+            <div class="meta-value">M D de Fatima Sousa</div>
             <div class="meta-sub">
-              Cabaceiras / PB<br />
-              Condição Especial de Cliente Piloto
+              Nome Fantasia: Farmasousa<br />
+              CNPJ: 70.103.494/0001-15 · Cabaceiras / PB
             </div>
           </div>
         </div>
@@ -404,9 +403,9 @@
             <div class="meta-sub">Condição Especial de Cliente Piloto</div>
           </div>
           <div>
-            <div class="meta-label">Vigência Inicial</div>
-            <div class="meta-value">12 (doze) meses</div>
-            <div class="meta-sub">Renovação mensal após o primeiro ano</div>
+            <div class="meta-label">Vigência</div>
+            <div class="meta-value">3 meses de teste + 12 meses</div>
+            <div class="meta-sub">Renovação indeterminada após a fidelidade</div>
           </div>
         </div>
       </div>
@@ -446,7 +445,7 @@
         <div class="party-box">
           <div class="party-role">Contratante</div>
           <p>
-            <strong>Farmasousa</strong> (Razão Social: <span class="fill-line"></span>), CNPJ nº <span class="fill-line fill-line-sm"></span>, Cabaceiras/PB, endereço <span class="fill-line fill-line-lg"></span>, rep. por <span class="fill-line"></span>, CPF <span class="fill-line fill-line-sm"></span>.
+            <strong>M D de Fatima Sousa</strong> (Farmasousa), CNPJ nº <strong>70.103.494/0001-15</strong>, sediada na <strong>Av. 04 de Junho, 237, Centro, Cabaceiras/PB</strong>, representada por sua representante legal (sócia ou administradora) <span class="fill-line"></span>, CPF <span class="fill-line fill-line-sm"></span>.
           </p>
         </div>
       </div>
@@ -454,12 +453,12 @@
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">01</span>
-          <h3 class="clause-title">O que está incluso (Escopo)</h3>
+          <h3 class="clause-title">Escopo dos Serviços</h3>
         </div>
         <ul>
-          <li><strong>Automação de WhatsApp (API Oficial da Meta) e Painel Web:</strong> menu automático para responder dúvidas frequentes (horários, endereço, entregas, Farmácia Popular) e triagem organizada de receitas médicas e pedidos de orçamento, direcionados para atendimento humano no painel web com login individual para a equipe.</li>
-          <li><strong>Site Institucional e Google Meu Negócio:</strong> publicação do site oficial da Farmasousa em domínio próprio (<code>.com.br</code>), otimizado para celular e buscas locais no Google, além da configuração do perfil da farmácia no Google Meu Negócio.</li>
-          <li><strong>Evolução Planejada (Fase 2 com Trier Sistemas):</strong> integração futura de leitura de preço e estoque via API do SGF da Trier Sistemas, condicionada à liberação de acesso pela Trier ao CONTRATANTE (eventuais taxas da própria Trier ficam a cargo do CONTRATANTE).</li>
+          <li><strong>Automação de WhatsApp (API Oficial da Meta) e Painel Web:</strong> menu automático com opções interativas para responder dúvidas frequentes (horários, endereço, entregas, Farmácia Popular), pesquisa interna de satisfação (1 a 5) com convite de avaliação no Google e triagem organizada de receitas médicas e consultas no painel web com login individual, onde a equipe acompanha a fila e o histórico das conversas e configura as respostas do robô. O atendimento humano é feito pelo aplicativo WhatsApp Business no celular ou pelo WhatsApp Web, no mesmo número da farmácia (modo de coexistência da Meta).</li>
+          <li><strong>Site Institucional, página /avaliar e Google Meu Negócio:</strong> publicação do site oficial da Farmasousa em domínio próprio (<code>.com.br</code>), otimizado para celular e buscas locais, inclusão da página <code>/avaliar</code> (que redireciona para o link oficial de avaliação da farmácia no Google) e configuração do perfil no Google Meu Negócio.</li>
+          <li><strong>Evolução Planejada (Fase 2 com Trier Sistemas):</strong> integração futura de leitura de preço e estoque via API do SGF da Trier Sistemas, condicionada à liberação de acesso pela Trier à CONTRATANTE (eventuais taxas cobradas pela Trier ficam a cargo da CONTRATANTE).</li>
         </ul>
       </div>
 
@@ -470,7 +469,7 @@
         </div>
         <div class="callout">
           <p>
-            O robô atua apenas como triagem e informação institucional. Ele <strong>não prescreve, não indica medicamentos nem libera venda de controlados ou antibióticos</strong>. Toda receita ou dúvida clínica é encaminhada diretamente à equipe humana e à farmacêutica responsável, que revisa os textos antes da entrada em operação.
+            O robô atua apenas como triagem e informação institucional. Ele <strong>não prescreve, não indica medicamentos nem libera venda de controlados ou antibióticos</strong>. Toda receita ou dúvida clínica é encaminhada diretamente à equipe humana e à farmacêutica responsável, que revisa e aprova os textos antes da entrada em operação.
           </p>
         </div>
       </div>
@@ -481,62 +480,62 @@
           <h3 class="clause-title">Prazos de Entrega</h3>
         </div>
         <ul>
-          <li><strong>Site e Google Meu Negócio:</strong> até <strong>15 dias úteis</strong> após a assinatura e envio dos dados cadastrais.</li>
-          <li><strong>Automação de WhatsApp e Painel Web:</strong> até <strong>45 dias corridos</strong> após a aprovação da conta oficial do WhatsApp Business (Meta).</li>
+          <li><strong>Fase 1A (Site e Google Meu Negócio):</strong> até <strong>15 dias úteis</strong> após a assinatura e envio dos dados cadastrais.</li>
+          <li><strong>Fase 1B (Automação de WhatsApp e Painel Web):</strong> até <strong>45 dias corridos</strong> após a aprovação da conta oficial do WhatsApp Business (Meta).</li>
         </ul>
       </div>
 
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">04</span>
-          <h3 class="clause-title">Valores e Condições de Pagamento (Cliente Piloto)</h3>
+          <h3 class="clause-title">Valores, Pagamento e Custos da Meta</h3>
         </div>
         <table class="pricing">
           <thead>
             <tr>
-              <th>Item / Serviço</th>
+              <th>Item</th>
               <th class="num">Valor de Tabela</th>
               <th class="num">Condição Piloto</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Site Institucional + SEO Local + Google Meu Negócio</td>
+              <td>Site institucional + SEO local + Google Meu Negócio</td>
               <td class="num strike">R$ 1.800,00</td>
-              <td class="num">Incluso no pacote</td>
+              <td class="num">incluso</td>
             </tr>
             <tr>
-              <td>Implantação da Automação WhatsApp (API Oficial) + Painel Web</td>
+              <td>Implantação da automação WhatsApp (API oficial) + painel web</td>
               <td class="num strike">R$ 1.500,00</td>
-              <td class="num">Incluso no pacote</td>
+              <td class="num">incluso</td>
             </tr>
             <tr class="highlight-row">
-              <td>Implantação Única (Desconto Piloto de R$ 1.800,00)</td>
+              <td>Taxa única de implantação</td>
               <td class="num strike">R$ 3.300,00</td>
               <td class="num price-accent">R$ 1.500,00</td>
             </tr>
             <tr class="highlight-row">
-              <td>Mensalidade (Licença, Servidor, Domínio, Suporte + API Meta no 1º ano)</td>
+              <td>Mensalidade (licença, servidor, domínio, suporte e API Meta)</td>
               <td class="num strike">R$ 350,00/mês</td>
               <td class="num price-accent">R$ 250,00/mês</td>
             </tr>
           </tbody>
         </table>
         <ul>
-          <li><strong>Implantação (R$ 1.500,00):</strong> à vista via PIX na assinatura, ou em <strong>2x de R$ 750,00</strong> (na assinatura e na entrega do sistema).</li>
-          <li><strong>Mensalidade (R$ 250,00/mês):</strong> começa a vencer 30 dias após a automação entrar no ar, todo dia <strong>10</strong>, via PIX ou boleto.</li>
-          <li><strong>Custos da API da Meta no 1º ano:</strong> durante os primeiros 12 meses, todos os custos de mensagens de atendimento da API Oficial da Meta ficam sob responsabilidade da CONTRATADA (exceto disparos em massa de marketing solicitados à parte). Após 12 meses, as partes revisam o valor conforme o volume real de uso.</li>
+          <li><strong>Pagamento da implantação (R$ 1.500,00):</strong> à vista via PIX na assinatura, ou em <strong>2 × R$ 750,00</strong> (1ª parcela na assinatura e 2ª parcela na entrada em operação do robô).</li>
+          <li><strong>Mensalidade (R$ 250,00/mês):</strong> começa a vencer 30 dias após a entrada em operação do robô, todo dia <strong>10</strong>, via PIX ou boleto.</li>
+          <li><strong>Custos da API Oficial da Meta:</strong> por conta da CONTRATADA durante o período de teste e o 1º ano de fidelidade, <strong>limitados exclusivamente a mensagens de serviço em conversas iniciadas pelo cliente, dentro da janela de 24 horas</strong>. Ficam expressamente fora deste limite campanhas promocionais, lembretes ativos e qualquer mensagem enviada fora da janela de 24 horas. Estão incluídas até <strong>3.000 mensagens automáticas por mês</strong>; o que exceder será repassado à CONTRATANTE pelo valor cobrado pela Meta, sem acréscimo.</li>
         </ul>
       </div>
     </div>
 
     <footer class="inner-footer">
       <span>BarrosSoftware · CNPJ 55.342.833/0001-22</span>
-      <span>Página 2 de 3</span>
+      <span>Página 2 de 4</span>
     </footer>
   </section>
 
-  <!-- PÁGINA 3: VIGÊNCIA, PROPRIEDADE, SUPORTE, LGPD, PORTFÓLIO E ASSINATURAS -->
+  <!-- PÁGINA 3: VIGÊNCIA, OBRIGAÇÕES, PROPRIEDADE, SUPORTE E LGPD -->
   <section class="page page-inner">
     <header class="inner-header">
       <div class="logo inner-logo">
@@ -549,43 +548,91 @@
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">05</span>
-          <h3 class="clause-title">Vigência e Cancelamento</h3>
+          <h3 class="clause-title">Vigência, Período de Teste, Fidelidade e Reajuste</h3>
         </div>
-        <p>
-          O contrato tem <strong>vigência inicial de 12 meses</strong> a partir da entrada em operação da automação, com mensalidade fixa durante todo o período. Após os 12 meses, segue por prazo indeterminado e pode ser cancelado por qualquer parte com aviso de <strong>30 dias</strong>, sem multa. Em caso de cancelamento imotivado pelo CONTRATANTE antes dos 12 meses, aplica-se multa de <strong>50% das mensalidades restantes</strong> em razão do desconto piloto concedido.
-        </p>
+        <ul>
+          <li><strong>Período de teste (3 meses):</strong> os primeiros <strong>3 (três) meses</strong> contados da entrada em operação do robô serão pagos a <strong>R$ 250,00/mês</strong>. Ao final desse período, qualquer uma das partes poderá encerrar o contrato sem multa, mediante aviso prévio de <strong>15 dias</strong>. A taxa única de implantação não é devolvida.</li>
+          <li><strong>Fidelidade (12 meses):</strong> caso a CONTRATANTE opte por seguir após o período de teste, inicia-se automaticamente (ou mediante termo aditivo) o período de fidelidade de <strong>12 (doze) meses</strong> a <strong>R$ 250,00/mês</strong>.</li>
+          <li><strong>Saída antecipada:</strong> em caso de rescisão imotivada pela CONTRATANTE antes do término dos 12 meses de fidelidade, aplica-se multa de <strong>50% das mensalidades restantes</strong>, limitada ao desconto concedido na implantação (<strong>R$ 1.800,00</strong>).</li>
+          <li><strong>Renovação e saída após os 12 meses:</strong> encerrada a fidelidade, o contrato renova-se por prazo indeterminado, podendo ser encerrado por qualquer parte mediante aviso prévio de <strong>30 dias</strong>, sem multa.</li>
+          <li><strong>Reajuste:</strong> reajuste anual pelo índice <strong>IPCA</strong> acumulado no período, ou atualização para o valor de tabela vigente na data da renovação.</li>
+        </ul>
       </div>
 
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">06</span>
-          <h3 class="clause-title">Propriedade e Licença de Uso</h3>
+          <h3 class="clause-title">Obrigações da Contratante</h3>
         </div>
-        <p>
-          O domínio <code>.com.br</code>, a marca Farmasousa, o perfil do Google Meu Negócio e os dados de clientes pertencem exclusivamente ao <strong>CONTRATANTE</strong>. O software de automação, o painel web e o código-fonte pertencem à <strong>BarrosSoftware</strong>, sendo concedida licença mensal de uso durante a vigência deste contrato.
-        </p>
+        <ul>
+          <li>Manter colaborador responsável acompanhando a fila no painel web e respondendo os clientes pelo WhatsApp durante todo o horário de funcionamento da farmácia.</li>
+          <li>Usar o <strong>WhatsApp Business</strong> no número da farmácia, abrir o aplicativo no celular principal ao menos a cada 14 dias e, no computador, usar o WhatsApp Web (o aplicativo para Windows não é compatível).</li>
+          <li>Revisar e aprovar formalmente todos os textos automáticos do robô antes da entrada em operação.</li>
+          <li>Fornecer os dados e acessos necessários à conta <strong>Meta Business</strong> e mantê-la devidamente verificada e regular junto à Meta.</li>
+          <li>Comunicar previamente à CONTRATADA quaisquer alterações de horário de funcionamento, feriados, plantões e regras de entrega.</li>
+        </ul>
       </div>
 
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">07</span>
-          <h3 class="clause-title">Suporte Técnico e Privacidade (LGPD)</h3>
+          <h3 class="clause-title">Propriedade, Licença de Uso e Encerramento quanto ao Site</h3>
         </div>
         <p>
-          A mensalidade cobre servidor, backups, atualizações e suporte em <strong>horário comercial (segunda a sexta, das 08h às 18h, exceto feriados)</strong> via WhatsApp ou e-mail. Instabilidades de terceiros (Meta, internet ou Trier) não geram penalidade à CONTRATADA. Ambas as partes cumprem a LGPD (Lei nº 13.709/2018), ficando vedado à CONTRATADA compartilhar ou usar dados de clientes e receitas para qualquer fim alheio a este contrato.
+          <strong>Bens da CONTRATANTE:</strong> o domínio <code>.com.br</code>, a marca Farmasousa, o perfil do Google Meu Negócio e os dados dos clientes pertencem exclusivamente à <strong>CONTRATANTE</strong>. O software de automação, o painel web e o código-fonte da plataforma pertencem à <strong>BarrosSoftware</strong>, sendo concedida licença mensal de uso durante a vigência contratual.
+        </p>
+        <p>
+          <strong>Fim do contrato e o site:</strong> em caso de encerramento deste contrato, a CONTRATADA entregará os arquivos do site institucional à CONTRATANTE ou poderá manter apenas a hospedagem do site mediante valor mensal a combinar entre as partes. Em qualquer hipótese, o domínio permanece de titularidade exclusiva da farmácia.
         </p>
       </div>
 
       <div class="clause">
         <div class="clause-header">
           <span class="clause-num">08</span>
-          <h3 class="clause-title">Portfólio e Foro</h3>
+          <h3 class="clause-title">Suporte Técnico e Privacidade (LGPD)</h3>
         </div>
         <p>
-          Em troca da condição de Cliente Piloto, o CONTRATANTE autoriza a <strong>BarrosSoftware</strong> a citar a Farmasousa como case de portfólio, preservando sempre o sigilo de dados financeiros, receitas e clientes. Novos módulos futuros serão combinados em orçamento separado. Fica eleito o foro da <strong>Comarca de Cabaceiras/PB</strong>.
+          A mensalidade cobre servidor, backups diários, atualizações de segurança e suporte técnico em <strong>horário comercial (segunda a sexta, das 08h às 18h, exceto feriados)</strong> via WhatsApp ou e-mail. Instabilidades de serviços de terceiros (Meta, internet ou Trier) não geram penalidade à CONTRATADA.
+        </p>
+        <ul>
+          <li><strong>Conformidade LGPD (Lei nº 13.709/2018):</strong> a CONTRATADA atua como operadora de dados estritamente para a execução dos serviços contratados, sendo vedado compartilhar ou utilizar dados de clientes e receitas para qualquer finalidade alheia a este contrato.</li>
+          <li><strong>Suboperadores autorizados:</strong> a operação utiliza infraestrutura de <strong>Hostinger</strong> (servidor VPS), <strong>Meta Platforms</strong> (API Oficial do WhatsApp) e, caso habilitado no fluxo, provedor de Inteligência Artificial.</li>
+          <li><strong>Fotos de receitas médicas:</strong> todas as imagens de receitas enviadas pelo WhatsApp passam por <strong>exclusão automática em até 30 (trinta) dias</strong>.</li>
+          <li><strong>Incidentes de segurança:</strong> em caso de incidente relevante envolvendo dados pessoais, a CONTRATADA notificará a CONTRATANTE em até <strong>72 (setenta e duas) horas</strong> após a ciência.</li>
+          <li><strong>Término do contrato:</strong> encerrada a relação contratual, a CONTRATADA providenciará a <strong>exportação ou exclusão definitiva dos dados em até 30 (trinta) dias</strong>, conforme solicitação da CONTRATANTE.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="inner-footer">
+      <span>BarrosSoftware · CNPJ 55.342.833/0001-22</span>
+      <span>Página 3 de 4</span>
+    </footer>
+  </section>
+
+  <!-- PÁGINA 4: PORTFÓLIO, FORO E ASSINATURAS -->
+  <section class="page page-inner">
+    <header class="inner-header">
+      <div class="logo inner-logo">
+        <span class="logo-bold">Barros</span><span class="logo-caret"></span><span class="logo-light">Software</span>
+      </div>
+      <div class="inner-header-meta">CONTRATO DE PRESTAÇÃO DE SERVIÇOS · FARMASOUSA</div>
+    </header>
+
+    <div class="inner-body">
+      <div class="clause">
+        <div class="clause-header">
+          <span class="clause-num">09</span>
+          <h3 class="clause-title">Portfólio, Novos Módulos e Foro</h3>
+        </div>
+        <p>
+          Em contrapartida à condição especial de Cliente Piloto, a CONTRATANTE autoriza a <strong>BarrosSoftware</strong> a citar a Farmasousa como case em seu portfólio institucional, preservando integralmente o sigilo de dados financeiros, receitas médicas e informações de clientes. Novos módulos ou integrações futuras fora do escopo da Cláusula 01 serão alinhados em orçamento separado.
         </p>
         <p>
-          Por estarem de acordo, assinam em 2 vias ou por meio eletrônico válido (Lei nº 14.063/2020).
+          Fica eleito o foro da <strong>Comarca de Boqueirão, Estado da Paraíba</strong> (com jurisdição sobre o município de Cabaceiras/PB), para dirimir quaisquer controvérsias oriundas deste instrumento, com renúncia expressa a qualquer outro, por mais privilegiado que seja.
+        </p>
+        <p>
+          Por estarem justas e acordadas, as partes assinam o presente instrumento em 2 (duas) vias de igual teor e forma, ou por meio eletrônico com validade jurídica nos termos da Lei nº 14.063/2020.
         </p>
       </div>
 
@@ -599,22 +646,24 @@
           <div class="sign-role">Contratada</div>
           <div class="sign-doc">
             Bruno Emanuel de Barros Andrade<br />
-            CNPJ: 55.342.833/0001-22
+            CNPJ: 55.342.833/0001-22<br />
+            E-mail: barrosoftware@gmail.com
           </div>
         </div>
 
         <div class="sign-box">
-          <div class="sign-name">Farmasousa</div>
+          <div class="sign-name">M D de Fatima Sousa (Farmasousa)</div>
           <div class="sign-role">Contratante</div>
           <div class="sign-doc">
-            Representante Legal: ___________________________<br />
-            CNPJ / CPF: ___________________________________
+            CNPJ: 70.103.494/0001-15<br />
+            Rep. Legal (Sócia / Administradora): ___________________<br />
+            CPF: ___________________________________________
           </div>
         </div>
       </div>
 
       <div class="witness-title">Testemunhas</div>
-      <div class="sign-grid" style="margin-top: 11mm;">
+      <div class="sign-grid" style="margin-top: 12mm;">
         <div class="sign-box">
           <div class="sign-name" style="font-size: 9.5px; font-weight: 500;">Nome: ______________________________________</div>
           <div class="sign-doc">CPF: _______________________________________</div>
@@ -628,7 +677,7 @@
 
     <footer class="inner-footer">
       <span>BarrosSoftware · CNPJ 55.342.833/0001-22</span>
-      <span>Página 3 de 3</span>
+      <span>Página 4 de 4</span>
     </footer>
   </section>
 

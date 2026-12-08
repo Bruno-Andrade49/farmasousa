@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
+    { "name": "prototipo-painel", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4310", "--directory", "docs/prototipo-painel"], "port": 4310 },
     { "name": "farmasousa-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 },
     { "name": "bula-preview", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "C:/Users/Bruno/Documents/Projetos Pessoais/PROJETOS EMPRESA/FARMASOUSA/.claude/worktrees/agent-a6d1b2e5911785963", "run", "preview", "--", "--port", "4173", "--strictPort"], "port": 4173 }
   ]
