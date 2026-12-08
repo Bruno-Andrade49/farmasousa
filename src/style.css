@@ -1129,6 +1129,7 @@ html.is-menu-open .drawer {
 /* Farmácia Popular: bloco arquitetônico editorial vermelho (zero card-in-card) */
 .fp-block {
   display: block;
+  place-items: normal; /* .block centers its children; here they must fill the full width */
   background: radial-gradient(circle at 82% 20%, #d42b33 0%, #b01822 52%, #871019 100%);
   color: rgba(255, 255, 255, 0.84);
   padding: clamp(28px, 4.6vw, 64px);
@@ -2064,9 +2065,15 @@ html.is-menu-open .drawer {
   }
 }
 @media (min-width: 768px) {
+  /* tablets: copy and phone side by side, so the green block fills its width */
   .order {
-    gap: 44px;
-    padding: 48px 40px 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.62fr);
+    gap: 32px;
+    align-items: center;
+    padding: 44px 32px 48px;
+  }
+  .order__stage {
+    padding-bottom: 18px;
   }
   .steps li {
     padding: 18px 20px;
@@ -2100,8 +2107,10 @@ html.is-menu-open .drawer {
     padding: 10px 13px 8px;
   }
   .obj--box {
-    right: 4%;
-    width: 220px;
+    left: auto;
+    right: -14px;
+    bottom: -36px;
+    width: 130px;
   }
 }
 @media (min-width: 1080px) {
