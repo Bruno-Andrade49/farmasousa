@@ -68,6 +68,14 @@ address {
   background: var(--green-500);
   color: var(--ink);
 }
+/* sem o retângulo azul que o celular pinta ao tocar em link ou botão (o foco do teclado continua abaixo) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+/* foco posto por código (menu, voltar ao topo) só mostra o contorno para quem usa teclado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
 :focus-visible {
   outline: 2px solid var(--navy-700);
   outline-offset: 3px;
