@@ -2,18 +2,17 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FarmaSousa | Farmácia na Roliúde Nordestina (Cabaceiras · PB) · Farmácia Popular e entrega grátis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>FarmaSousa | Farmácia em Cabaceiras (PB) · Farmácia Popular</title>
     <meta
       name="description"
-      content="FarmaSousa, sua farmácia na Roliúde Nordestina, no Centro de Cabaceiras (PB). Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654."
+      content="Farmácia no Centro de Cabaceiras (PB), a Roliúde Nordestina. Aqui tem Farmácia Popular, entrega grátis e atendimento na hora pelo WhatsApp."
     />
     <meta
       name="keywords"
       content="farmácia na Roliúde Nordestina, farmácia em Cabaceiras PB, Farmácia Popular Cabaceiras, FarmaSousa, drogaria Centro Cabaceiras, entrega grátis de remédios Cabaceiras, atenção farmacêutica Cariri Paraibano"
     />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="%SITE_URL%" />
     <link rel="alternate" hreflang="pt-BR" href="%SITE_URL%" />
     <link rel="alternate" hreflang="x-default" href="%SITE_URL%" />
@@ -25,10 +24,9 @@
     <meta name="geo.position" content="-7.4892;-36.2886" />
     <meta name="ICBM" content="-7.4892, -36.2886" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#f8faf9" />
+    <meta name="theme-color" content="#f6f7f4" />
     <script src="./preinit.js"></script>
 
-    <!-- Open Graph (WhatsApp, Facebook, Instagram, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FarmaSousa" />
     <meta property="og:locale" content="pt_BR" />
@@ -36,29 +34,21 @@
     <meta property="og:title" content="FarmaSousa | Farmácia na Roliúde Nordestina · Cabaceiras (PB)" />
     <meta property="og:description" content="Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654. Centro de Cabaceiras (PB)." />
     <meta property="og:image" content="%SITE_URL%og.jpg?v=3" />
-    <meta property="og:image:secure_url" content="%SITE_URL%og.jpg?v=3" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Logo da FarmaSousa com cápsula 3D verde e branca sobre fundo claro." />
-
-    <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FarmaSousa | Farmácia na Roliúde Nordestina · Cabaceiras (PB)" />
     <meta name="twitter:description" content="Aqui tem Farmácia Popular, entrega gratuita e atendimento imediato pelo WhatsApp (83) 98856-8654." />
     <meta name="twitter:image" content="%SITE_URL%og.jpg?v=3" />
-    <meta name="twitter:image:alt" content="Logo da FarmaSousa com cápsula 3D verde e branca sobre fundo claro." />
 
-    <!-- Icons & install -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- fonts & capsule preloader assets start downloading with HTML -->
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2" />
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/preloader/capsule-left.webp" />
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/preloader/capsule-right.webp" />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2" />
+    <link rel="stylesheet" href="/src/styles/site.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -83,7 +73,7 @@
             "primaryImageOfPage": { "@type": "ImageObject", "url": "%SITE_URL%og.jpg", "width": 1200, "height": 630 },
             "speakable": {
               "@type": "SpeakableSpecification",
-              "cssSelector": [".hero__lead", ".fp-lead", ".order__lead", ".qa__a p"]
+              "cssSelector": [".hero__lead", ".fp__read", ".order .lead", ".qa__a p"]
             }
           },
           {
@@ -256,15 +246,17 @@
     </script>
   </head>
   <body>
-    <!-- PRELOADER PORTAL: cápsula fotorrealista que se abre revelando o site ao vivo por dentro -->
-    <div class="preloader" data-preloader role="status" aria-live="polite" aria-label="Carregando FarmaSousa">
-      <!-- Máscara SVG em tela cheia: abre uma janela real em formato de cápsula através do estúdio -->
-      <svg class="preloader__mask-svg" data-portal-svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <!-- Abertura: a cápsula de vidro da hero (menta e vidro, em duas metades renderizadas da cena 3D)
+         carrega, abre ao meio e mostra o site por dentro; o portal cresce até a tela inteira.
+         Estilo no bloco "Abertura" de app.css; a sequência em src/ui/preloader.ts -->
+    <div class="preloader" data-preloader aria-hidden="true">
+      <svg class="preloader__mask-svg" data-portal-svg viewBox="0 0 1440 900" preserveAspectRatio="none">
         <defs>
           <radialGradient id="studioBg" cx="50%" cy="44%" r="64%">
-            <stop offset="0%" stop-color="#f5faf7" />
-            <stop offset="55%" stop-color="#eef4f1" />
-            <stop offset="100%" stop-color="#e3ece8" />
+            <stop offset="0%" stop-color="#f8faf7" />
+            <stop offset="55%" stop-color="#f1f5f2" />
+            <stop offset="100%" stop-color="#e5ede9" />
           </radialGradient>
           <mask id="capsule-portal-mask">
             <rect width="100%" height="100%" fill="#ffffff" />
@@ -273,27 +265,20 @@
         </defs>
         <rect width="100%" height="100%" fill="url(#studioBg)" mask="url(#capsule-portal-mask)" />
       </svg>
-
-      <!-- Sombra interna da cavidade da cápsula em volta do portal vivo -->
-      <div class="preloader__rim" data-portal-rim aria-hidden="true"></div>
-
-      <!-- Palco central com as duas metades fotorrealistas + HUD minimalista -->
+      <div class="preloader__rim" data-portal-rim></div>
       <div class="preloader__stage">
-        <div class="preloader__capsule-box" data-cap-stage aria-hidden="true">
+        <div class="preloader__capsule-box" data-cap-stage>
           <div class="preloader__half preloader__half--left" data-cap-left>
-            <img src="/preloader/capsule-left.webp" alt="" width="404" height="308" fetchpriority="high" decoding="sync" />
+            <img src="/preloader/capsule-cap-640.webp" srcset="/preloader/capsule-cap-640.webp 640w, /preloader/capsule-cap-1000.webp 1000w" sizes="(min-width: 768px) 38vw, 34svh" width="1000" height="452" fetchpriority="high" decoding="async" alt="" />
           </div>
           <div class="preloader__half preloader__half--right" data-cap-right>
-            <img src="/preloader/capsule-right.webp" alt="" width="396" height="308" fetchpriority="high" decoding="sync" />
+            <img src="/preloader/capsule-glass-640.webp" srcset="/preloader/capsule-glass-640.webp 640w, /preloader/capsule-glass-1000.webp 1000w" sizes="(min-width: 768px) 38vw, 34svh" width="1000" height="452" fetchpriority="high" decoding="async" alt="" />
           </div>
           <span class="preloader__shadow" data-cap-shadow></span>
         </div>
-
         <div class="preloader__meta">
-          <img class="preloader__logo" src="/brand/farmasousa-logo.svg" alt="FarmaSousa" width="132" height="26" />
-          <div class="preloader__track" aria-hidden="true">
-            <span class="preloader__bar" data-preloader-bar></span>
-          </div>
+          <img class="preloader__logo" src="/brand/farmasousa-logo.svg" alt="" width="132" height="26" />
+          <div class="preloader__track"><span class="preloader__bar" data-preloader-bar></span></div>
           <div class="preloader__sub">
             <span class="preloader__count" data-preloader-count>00%</span>
             <span class="preloader__hint">Toque para pular</span>
@@ -302,437 +287,412 @@
       </div>
     </div>
 
-    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
     <div class="site-shell" data-site-shell>
-    <div class="util">
-      <div class="wrap">
+    <!-- Barra de cima: aberto ou fechado agora, entrega, telefone e endereço -->
+    <div class="util" data-util>
+      <div class="util__wrap">
         <span class="st" data-status aria-live="polite"><b aria-hidden="true"></b><span class="st__long" data-status-label>Consultando horário…</span><span class="st__short" data-status-short aria-hidden="true"></span></span>
-        <span class="hide-m">Entrega grátis pelo WhatsApp</span>
-        <a class="sp" href="tel:+5583988568654">(83) 98856-8654</a>
-        <a class="hide-m" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Av. 04 de Junho, 237 · Centro</a>
+        <span class="util__hide-m">Entrega grátis pelo WhatsApp</span>
+        <a class="util__tel" href="tel:+5583988568654">(83) 98856-8654</a>
+        <a class="util__hide-m" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Av. 04 de Junho, 237 · Centro</a>
       </div>
     </div>
 
+
+    <!-- NAV: cápsula flutuante com status ao vivo -->
     <header class="nav" data-nav>
-      <div class="wrap">
-        <div class="nav__bar">
-          <a class="nav__logo" href="#inicio" aria-label="FarmaSousa"><img src="/brand/farmasousa-logo.svg" alt="" width="150" height="30" /></a>
-          <nav class="nav__links" aria-label="Seções">
-            <a href="#servicos">Serviços</a>
-            <a href="#farmacia-popular">Farmácia Popular</a>
-            <a href="#a-loja">A loja</a>
-            <a href="#como-pedir">Como pedir</a>
-            <a href="#horario">Horário</a>
-          </nav>
-          <a class="btn btn--green nav__wa" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Pedir no WhatsApp">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg><span>Pedir no WhatsApp</span>
-          </a>
-          <button class="nav__toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
-        </div>
+      <div class="nav__bar">
+        <a class="nav__logo" href="#inicio" aria-label="FarmaSousa, ir para o início">
+          <img src="/brand/farmasousa-logo.svg" alt="" width="140" height="27" />
+        </a>
+        <nav class="nav__links" aria-label="Seções">
+          <a href="#servicos">Serviços</a>
+          <a href="#farmacia-popular">Farmácia Popular</a>
+          <a href="#como-pedir">Como pedir</a>
+          <a href="#a-loja">A loja</a>
+          <a href="#horario">Horário</a>
+        </nav>
+        <p class="pill-status" data-status data-clock>
+          <i class="pill-status__dot" aria-hidden="true"></i>
+          <span class="pill-status__label" data-status-short>Consultando…</span>
+          <time class="pill-status__clock" data-clock-time aria-label="Hora em Cabaceiras"></time>
+        </p>
+        <a class="cap-btn cap-btn--green cap-btn--sm nav__cta" data-wa href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+          <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+          <span class="cap-btn__label">Pedir no WhatsApp</span>
+        </a>
+        <button class="nav__menu" type="button" data-menu-open aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
-    <div class="scrim" data-scrim aria-hidden="true"></div>
-    <nav class="drawer" id="menu" data-menu aria-label="Menu" inert>
-      <ul class="drawer__list">
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#farmacia-popular">Farmácia Popular</a></li>
-        <li><a href="#a-loja">A loja</a></li>
-        <li><a href="#como-pedir">Como pedir</a></li>
-        <li><a href="#horario">Horário</a></li>
-        <li><a href="#duvidas">Dúvidas</a></li>
-      </ul>
-      <div class="drawer__foot">
-        <a class="btn btn--green" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Pedir no WhatsApp
-        </a>
-        <a class="tlink" href="tel:+5583988568654">Ligar (83) 98856-8654</a>
+    <div class="sheet" id="menu" data-menu aria-label="Menu" role="dialog" aria-modal="true" inert>
+      <div class="sheet__scrim" data-menu-close></div>
+      <div class="sheet__panel">
+        <ul class="sheet__list">
+          <li><a href="#servicos" data-menu-link>Serviços</a></li>
+          <li><a href="#farmacia-popular" data-menu-link>Farmácia Popular</a></li>
+          <li><a href="#como-pedir" data-menu-link>Como pedir</a></li>
+          <li><a href="#a-loja" data-menu-link>A loja</a></li>
+          <li><a href="#horario" data-menu-link>Horário e endereço</a></li>
+          <li><a href="#duvidas" data-menu-link>Dúvidas</a></li>
+        </ul>
+        <div class="sheet__foot">
+          <a class="cap-btn cap-btn--green" data-wa href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+            <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+            <span class="cap-btn__label">Pedir no WhatsApp</span>
+          </a>
+          <a class="link" href="tel:+5583988568654">Ligar (83) 98856-8654</a>
+        </div>
       </div>
-    </nav>
+    </div>
 
     <main id="conteudo">
-      <!-- HERO -->
+      <!-- HERO: o nome grande, a cápsula de vidro em cima (3D; o pôster é o primeiro quadro dela) e o pedido embaixo -->
       <section class="hero" id="inicio" data-hero>
-        <div class="hero__stage">
-          <h1 class="hero__word" aria-label="FarmaSousa, farmácia na Roliúde Nordestina em Cabaceiras"><span class="sr-only">FarmaSousa</span><svg class="hero__word-svg" viewBox="8 10 558 77" aria-hidden="true"><path fill="#27C58B" d="M8.4 12.17H44.04V25.5H21.92V38.54H42.04V51.68H21.92V71.56Q21.92 84 8.90 84H8.4ZM89.29 36.73L89.29 30.88L102.58 30.88L102.58 84L89.29 84L89.29 78.38Q85.39 82.10 81.46 83.73Q77.53 85.37 72.94 85.37Q62.63 85.37 55.11 77.38Q47.59 69.40 47.59 57.54Q47.59 45.23 54.87 37.37Q62.15 29.51 72.55 29.51Q77.33 29.51 81.53 31.31Q85.73 33.12 89.29 36.73M75.28 41.81Q69.08 41.81 64.98 46.18Q60.88 50.55 60.88 57.39Q60.88 64.27 65.05 68.72Q69.23 73.16 75.33 73.16Q81.63 73.16 85.78 68.79Q89.93 64.42 89.93 57.34Q89.93 50.41 85.78 46.11Q81.63 41.81 75.28 41.81M110.73 84L110.73 30.88L122.15 30.88L122.15 37.56Q124.01 33.61 127.08 31.56Q130.16 29.51 133.82 29.51Q136.41 29.51 139.24 30.88L135.09 42.35Q132.75 41.18 131.23 41.18Q128.16 41.18 126.03 44.99Q123.91 48.79 123.91 59.93L123.96 62.52L123.96 84M143.54 84L143.54 30.88L156.92 30.88L156.92 36.98Q160.33 33.22 164.51 31.36Q168.68 29.51 173.61 29.51Q178.60 29.51 182.60 31.95Q186.60 34.39 189.04 39.08Q192.22 34.39 196.83 31.95Q201.45 29.51 206.92 29.51Q212.58 29.51 216.88 32.14Q221.17 34.78 223.05 39.03Q224.93 43.28 224.93 52.85L224.93 84L211.51 84L211.51 57.05Q211.51 48.01 209.26 44.82Q207.01 41.62 202.52 41.62Q199.10 41.62 196.39 43.57Q193.68 45.52 192.36 48.97Q191.05 52.41 191.05 60.03L191.05 84L177.62 84L177.62 58.27Q177.62 51.14 176.57 47.94Q175.52 44.74 173.42 43.18Q171.32 41.62 168.34 41.62Q165.02 41.62 162.31 43.59Q159.60 45.57 158.26 49.14Q156.92 52.70 156.92 60.37L156.92 84M274.69 36.73L274.69 30.88L287.97 30.88L287.97 84L274.69 84L274.69 78.38Q270.78 82.10 266.85 83.73Q262.92 85.37 258.33 85.37Q248.03 85.37 240.51 77.38Q232.99 69.40 232.99 57.54Q232.99 45.23 240.26 37.37Q247.54 29.51 257.94 29.51Q262.72 29.51 266.92 31.31Q271.12 33.12 274.69 36.73M260.67 41.81Q254.47 41.81 250.37 46.18Q246.27 50.55 246.27 57.39Q246.27 64.27 250.44 68.72Q254.62 73.16 260.72 73.16Q267.02 73.16 271.17 68.79Q275.32 64.42 275.32 57.34Q275.32 50.41 271.17 46.11Q267.02 41.81 260.67 41.81"/><path fill="#0E3E7C" d="M339.86 21.94L329.75 30.88Q324.43 23.45 318.91 23.45Q316.22 23.45 314.51 24.89Q312.80 26.33 312.80 28.14Q312.80 29.95 314.03 31.56Q315.69 33.71 324.04 40.79Q331.85 47.33 333.51 49.04Q337.66 53.24 339.39 57.07Q341.13 60.90 341.13 65.45Q341.13 74.28 335.02 80.04Q328.92 85.81 319.10 85.81Q311.44 85.81 305.75 82.05Q300.06 78.29 296.01 70.23L307.48 63.30Q312.66 72.82 319.40 72.82Q322.91 72.82 325.30 70.77Q327.70 68.72 327.70 66.03Q327.70 63.59 325.89 61.15Q324.08 58.71 317.93 53.68Q306.21 44.11 302.79 38.91Q299.38 33.71 299.38 28.53Q299.38 21.06 305.07 15.71Q310.75 10.37 319.10 10.37Q324.47 10.37 329.33 12.86Q334.19 15.35 339.86 21.94M375.50 29.51Q383.02 29.51 389.63 33.27Q396.25 37.03 399.96 43.47Q403.67 49.92 403.67 57.39Q403.67 64.91 399.94 71.45Q396.20 77.99 389.76 81.68Q383.31 85.37 375.55 85.37Q364.12 85.37 356.04 77.24Q347.96 69.11 347.96 57.49Q347.96 45.04 357.09 36.73Q365.10 29.51 375.50 29.51M375.69 42.06Q369.49 42.06 365.37 46.38Q361.24 50.70 361.24 57.44Q361.24 64.37 365.32 68.67Q369.39 72.96 375.64 72.96Q381.89 72.96 386.04 68.62Q390.19 64.27 390.19 57.44Q390.19 50.60 386.12 46.33Q382.04 42.06 375.69 42.06M412.31 52.99L412.31 30.88L425.79 30.88L425.79 56.46Q425.79 63.93 426.81 66.84Q427.84 69.74 430.11 71.35Q432.38 72.96 435.70 72.96Q439.02 72.96 441.34 71.38Q443.66 69.79 444.78 66.71Q445.61 64.42 445.61 56.90L445.61 30.88L458.99 30.88L458.99 53.38Q458.99 67.30 456.79 72.43Q454.11 78.68 448.88 82.02Q443.66 85.37 435.60 85.37Q426.86 85.37 421.47 81.46Q416.07 77.55 413.87 70.57Q412.31 65.74 412.31 52.99M502.69 38.30L494.44 46.55Q489.41 41.57 485.31 41.57Q483.06 41.57 481.79 42.52Q480.52 43.47 480.52 44.89Q480.52 45.96 481.33 46.87Q482.13 47.77 485.31 49.33L490.19 51.77Q497.90 55.58 500.78 59.54Q503.67 63.49 503.67 68.81Q503.67 75.89 498.47 80.63Q493.27 85.37 484.53 85.37Q472.90 85.37 465.97 76.29L474.17 67.35Q476.52 70.08 479.67 71.77Q482.82 73.45 485.26 73.45Q487.89 73.45 489.51 72.18Q491.12 70.91 491.12 69.25Q491.12 66.18 485.31 63.25L480.81 61Q467.92 54.51 467.92 44.74Q467.92 38.44 472.78 33.98Q477.64 29.51 485.21 29.51Q490.38 29.51 494.95 31.78Q499.52 34.05 502.69 38.30M551.22 36.73L551.22 30.88L564.50 30.88L564.50 84L551.22 84L551.22 78.38Q547.32 82.10 543.38 83.73Q539.45 85.37 534.86 85.37Q524.56 85.37 517.04 77.38Q509.52 69.40 509.52 57.54Q509.52 45.23 516.80 37.37Q524.07 29.51 534.47 29.51Q539.26 29.51 543.46 31.31Q547.66 33.12 551.22 36.73M537.21 41.81Q531.01 41.81 526.91 46.18Q522.80 50.55 522.80 57.39Q522.80 64.27 526.98 68.72Q531.15 73.16 537.26 73.16Q543.56 73.16 547.71 68.79Q551.86 64.42 551.86 57.34Q551.86 50.41 547.71 46.11Q543.56 41.81 537.21 41.81"/></svg></h1>
-          <div class="hero__art" aria-hidden="true">
-            <img class="hero__poster" src="/3d/hero-capsule.webp" srcset="/3d/hero-capsule-550.webp 550w, /3d/hero-capsule.webp 1100w" sizes="(max-width: 767px) 80vw, 640px" width="1100" height="880" fetchpriority="high" decoding="async" alt="" />
-            <canvas class="hero__canvas" data-capsule></canvas>
+        <div class="hero__sticky">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+          <div class="hero__art" aria-hidden="true" data-hero-art>
+            <picture>
+              <source media="(max-width: 767px)" srcset="/3d/hero-pill-m-360.webp 360w, /3d/hero-pill-m-500.webp 500w" sizes="85vw" width="500" height="571" />
+              <img class="hero__poster" data-hero-poster src="/3d/hero-pill-560.webp" srcset="/3d/hero-pill-400.webp 400w, /3d/hero-pill-560.webp 560w, /3d/hero-pill-800.webp 800w" sizes="(min-width: 768px) 460px, 85vw" width="800" height="913" fetchpriority="high" decoding="async" alt="" />
+            </picture>
           </div>
-        </div>
-        <div class="hero__foot">
-          <p class="st" data-status><b aria-hidden="true"></b><span class="st__long" data-status-label>Consultando horário…</span><span class="st__short" data-status-short aria-hidden="true"></span></p>
-          <p class="hero__lead">Sua farmácia na Roliúde Nordestina: remédios, Farmácia Popular e entrega grátis em Cabaceiras.</p>
-          <a class="btn btn--green btn--lg cta-pill" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Pedir no WhatsApp
-          </a>
-          <a class="hero__alt" href="tel:+5583988568654">ou ligue (83) 98856-8654</a>
-          <a class="hero__cue" href="#atalhos" aria-label="Rolar para ver mais"><span aria-hidden="true"></span></a>
+          <h1 class="hero__word" data-hero-title aria-label="FarmaSousa, farmácia na Roliúde Nordestina em Cabaceiras"><span class="ln"><span><svg class="hero__word-svg" viewBox="8 10 558 77" aria-hidden="true"><path fill="#27C58B" d="M8.4 12.17H44.04V25.5H21.92V38.54H42.04V51.68H21.92V71.56Q21.92 84 8.90 84H8.4ZM89.29 36.73L89.29 30.88L102.58 30.88L102.58 84L89.29 84L89.29 78.38Q85.39 82.10 81.46 83.73Q77.53 85.37 72.94 85.37Q62.63 85.37 55.11 77.38Q47.59 69.40 47.59 57.54Q47.59 45.23 54.87 37.37Q62.15 29.51 72.55 29.51Q77.33 29.51 81.53 31.31Q85.73 33.12 89.29 36.73M75.28 41.81Q69.08 41.81 64.98 46.18Q60.88 50.55 60.88 57.39Q60.88 64.27 65.05 68.72Q69.23 73.16 75.33 73.16Q81.63 73.16 85.78 68.79Q89.93 64.42 89.93 57.34Q89.93 50.41 85.78 46.11Q81.63 41.81 75.28 41.81M110.73 84L110.73 30.88L122.15 30.88L122.15 37.56Q124.01 33.61 127.08 31.56Q130.16 29.51 133.82 29.51Q136.41 29.51 139.24 30.88L135.09 42.35Q132.75 41.18 131.23 41.18Q128.16 41.18 126.03 44.99Q123.91 48.79 123.91 59.93L123.96 62.52L123.96 84M143.54 84L143.54 30.88L156.92 30.88L156.92 36.98Q160.33 33.22 164.51 31.36Q168.68 29.51 173.61 29.51Q178.60 29.51 182.60 31.95Q186.60 34.39 189.04 39.08Q192.22 34.39 196.83 31.95Q201.45 29.51 206.92 29.51Q212.58 29.51 216.88 32.14Q221.17 34.78 223.05 39.03Q224.93 43.28 224.93 52.85L224.93 84L211.51 84L211.51 57.05Q211.51 48.01 209.26 44.82Q207.01 41.62 202.52 41.62Q199.10 41.62 196.39 43.57Q193.68 45.52 192.36 48.97Q191.05 52.41 191.05 60.03L191.05 84L177.62 84L177.62 58.27Q177.62 51.14 176.57 47.94Q175.52 44.74 173.42 43.18Q171.32 41.62 168.34 41.62Q165.02 41.62 162.31 43.59Q159.60 45.57 158.26 49.14Q156.92 52.70 156.92 60.37L156.92 84M274.69 36.73L274.69 30.88L287.97 30.88L287.97 84L274.69 84L274.69 78.38Q270.78 82.10 266.85 83.73Q262.92 85.37 258.33 85.37Q248.03 85.37 240.51 77.38Q232.99 69.40 232.99 57.54Q232.99 45.23 240.26 37.37Q247.54 29.51 257.94 29.51Q262.72 29.51 266.92 31.31Q271.12 33.12 274.69 36.73M260.67 41.81Q254.47 41.81 250.37 46.18Q246.27 50.55 246.27 57.39Q246.27 64.27 250.44 68.72Q254.62 73.16 260.72 73.16Q267.02 73.16 271.17 68.79Q275.32 64.42 275.32 57.34Q275.32 50.41 271.17 46.11Q267.02 41.81 260.67 41.81"/><path fill="#0E3E7C" d="M339.86 21.94L329.75 30.88Q324.43 23.45 318.91 23.45Q316.22 23.45 314.51 24.89Q312.80 26.33 312.80 28.14Q312.80 29.95 314.03 31.56Q315.69 33.71 324.04 40.79Q331.85 47.33 333.51 49.04Q337.66 53.24 339.39 57.07Q341.13 60.90 341.13 65.45Q341.13 74.28 335.02 80.04Q328.92 85.81 319.10 85.81Q311.44 85.81 305.75 82.05Q300.06 78.29 296.01 70.23L307.48 63.30Q312.66 72.82 319.40 72.82Q322.91 72.82 325.30 70.77Q327.70 68.72 327.70 66.03Q327.70 63.59 325.89 61.15Q324.08 58.71 317.93 53.68Q306.21 44.11 302.79 38.91Q299.38 33.71 299.38 28.53Q299.38 21.06 305.07 15.71Q310.75 10.37 319.10 10.37Q324.47 10.37 329.33 12.86Q334.19 15.35 339.86 21.94M375.50 29.51Q383.02 29.51 389.63 33.27Q396.25 37.03 399.96 43.47Q403.67 49.92 403.67 57.39Q403.67 64.91 399.94 71.45Q396.20 77.99 389.76 81.68Q383.31 85.37 375.55 85.37Q364.12 85.37 356.04 77.24Q347.96 69.11 347.96 57.49Q347.96 45.04 357.09 36.73Q365.10 29.51 375.50 29.51M375.69 42.06Q369.49 42.06 365.37 46.38Q361.24 50.70 361.24 57.44Q361.24 64.37 365.32 68.67Q369.39 72.96 375.64 72.96Q381.89 72.96 386.04 68.62Q390.19 64.27 390.19 57.44Q390.19 50.60 386.12 46.33Q382.04 42.06 375.69 42.06M412.31 52.99L412.31 30.88L425.79 30.88L425.79 56.46Q425.79 63.93 426.81 66.84Q427.84 69.74 430.11 71.35Q432.38 72.96 435.70 72.96Q439.02 72.96 441.34 71.38Q443.66 69.79 444.78 66.71Q445.61 64.42 445.61 56.90L445.61 30.88L458.99 30.88L458.99 53.38Q458.99 67.30 456.79 72.43Q454.11 78.68 448.88 82.02Q443.66 85.37 435.60 85.37Q426.86 85.37 421.47 81.46Q416.07 77.55 413.87 70.57Q412.31 65.74 412.31 52.99M502.69 38.30L494.44 46.55Q489.41 41.57 485.31 41.57Q483.06 41.57 481.79 42.52Q480.52 43.47 480.52 44.89Q480.52 45.96 481.33 46.87Q482.13 47.77 485.31 49.33L490.19 51.77Q497.90 55.58 500.78 59.54Q503.67 63.49 503.67 68.81Q503.67 75.89 498.47 80.63Q493.27 85.37 484.53 85.37Q472.90 85.37 465.97 76.29L474.17 67.35Q476.52 70.08 479.67 71.77Q482.82 73.45 485.26 73.45Q487.89 73.45 489.51 72.18Q491.12 70.91 491.12 69.25Q491.12 66.18 485.31 63.25L480.81 61Q467.92 54.51 467.92 44.74Q467.92 38.44 472.78 33.98Q477.64 29.51 485.21 29.51Q490.38 29.51 494.95 31.78Q499.52 34.05 502.69 38.30M551.22 36.73L551.22 30.88L564.50 30.88L564.50 84L551.22 84L551.22 78.38Q547.32 82.10 543.38 83.73Q539.45 85.37 534.86 85.37Q524.56 85.37 517.04 77.38Q509.52 69.40 509.52 57.54Q509.52 45.23 516.80 37.37Q524.07 29.51 534.47 29.51Q539.26 29.51 543.46 31.31Q547.66 33.12 551.22 36.73M537.21 41.81Q531.01 41.81 526.91 46.18Q522.80 50.55 522.80 57.39Q522.80 64.27 526.98 68.72Q531.15 73.16 537.26 73.16Q543.56 73.16 547.71 68.79Q551.86 64.42 551.86 57.34Q551.86 50.41 547.71 46.11Q543.56 41.81 537.21 41.81"/></svg></span></span></h1>
+          <div class="hero__foot">
+            <p class="st" data-status data-hero-in><b aria-hidden="true"></b><span class="st__long" data-status-label>Consultando horário…</span><span class="st__short" data-status-short aria-hidden="true"></span></p>
+            <p class="hero__lead" data-hero-in>Sua farmácia na Roliúde Nordestina: remédios, Farmácia Popular e entrega grátis em Cabaceiras.</p>
+            <div class="hero__actions" data-hero-in>
+              <a class="cap-btn cap-btn--green cap-btn--lg" data-wa data-magnetic href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+                <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+                <span class="cap-btn__label">Pedir no WhatsApp</span>
+              </a>
+            </div>
+            <a class="link hero__alt" data-hero-in href="tel:+5583988568654">ou ligue (83) 98856-8654</a>
+            <a class="hero__cue" data-hero-in href="#servicos" aria-label="Rolar para os serviços"><span aria-hidden="true"></span></a>
+          </div>
         </div>
       </section>
 
-      <!-- ATALHOS -->
-      <section class="quick" id="atalhos" aria-label="Atalhos">
+      <!-- SERVIÇOS EM BENTO -->
+      <section class="sec bento-sec" id="servicos" data-bg="paper">
+        <!-- Letreiro de LED (só no celular): leva o que no desktop fica no rodapé do hero,
+             para o hero do celular caber numa tela só. Repete dados de outras seções. -->
+        <div class="led" aria-hidden="true">
+          <div class="led__track">
+            <p class="led__line"><span data-status-label>Aberto todos os dias</span><i></i><span>5,0 no Google</span><i></i><span>Entrega grátis em Cabaceiras</span><i></i><span>Farmácia Popular</span><i></i><span>Av. 04 de Junho, 237 · Centro</span><i></i></p>
+            <p class="led__line"><span data-status-label>Aberto todos os dias</span><i></i><span>5,0 no Google</span><i></i><span>Entrega grátis em Cabaceiras</span><i></i><span>Farmácia Popular</span><i></i><span>Av. 04 de Junho, 237 · Centro</span><i></i></p>
+          </div>
+        </div>
         <div class="wrap">
-          <ul class="quick__grid">
-            <li>
-              <a class="act act--main" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
-                <img class="ico" src="/3d/ic-chat-128.webp" srcset="/3d/ic-chat-128.webp 128w, /3d/ic-chat-256.webp 256w" sizes="44px" width="44" height="44" alt="" loading="lazy" decoding="async" />
-                <span><b>Pedir pelo WhatsApp</b><span>Mande a receita ou a lista</span></span>
-              </a>
+          <header class="sec__head sec__head--row">
+            <div>
+              <p class="eyebrow" data-reveal><span class="plus" aria-hidden="true"></span>Serviços</p>
+              <h2 class="h2" data-split>Tudo o que você precisa, a um toque.</h2>
+            </div>
+            <p class="lead sec__lead" data-reveal>Peça pelo WhatsApp e receba em casa sem taxa, ou passe no balcão, no Centro de Cabaceiras.</p>
+          </header>
+
+          <ul class="bento">
+            <li class="tile tile--wa" data-tile>
+              <a class="tile__hit" data-wa href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp: mande a receita ou a lista"></a>
+              <span class="tile__tag"><i class="live" aria-hidden="true"></i>Resposta na hora</span>
+              <div class="mini-chat" aria-hidden="true" data-mini-chat>
+                <p class="mini-chat__b mini-chat__b--in">Tem esse? Mandei a receita.</p>
+                <p class="mini-chat__b mini-chat__b--in mini-chat__b--photo"><span></span>receita.jpg</p>
+                <p class="mini-chat__b mini-chat__b--out">Temos sim! Entrega sem taxa. Mando agora?</p>
+              </div>
+              <div class="tile__copy">
+                <h3 class="tile__title">Peça pelo WhatsApp</h3>
+                <p class="tile__text">Mande a foto da receita ou a lista. A gente confere o estoque e passa o valor.</p>
+              </div>
+              <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg></span>
             </li>
-            <li>
-              <a class="act" href="#farmacia-popular">
-                <img class="ico" src="/3d/ic-pill-128.webp" srcset="/3d/ic-pill-128.webp 128w, /3d/ic-pill-256.webp 256w" sizes="44px" width="44" height="44" alt="" loading="lazy" decoding="async" />
-                <span><b>Farmácia Popular</b><span>Remédios sem custo</span></span>
-              </a>
+
+            <li class="tile tile--fp" data-tile>
+              <a class="tile__hit" href="#farmacia-popular" aria-label="Farmácia Popular: remédios sem custo"></a>
+              <img class="tile__seal" src="/brand/farmacia-popular-icon.png" alt="" width="96" height="96" loading="lazy" decoding="async" />
+              <div class="tile__copy">
+                <h3 class="tile__title">Farmácia Popular</h3>
+                <p class="tile__text">Remédio de pressão, diabetes, asma e mais, sem custo no balcão.</p>
+              </div>
+              <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg></span>
             </li>
-            <li>
-              <a class="act" href="tel:+5583988568654">
-                <img class="ico" src="/3d/ic-phone-128.webp" srcset="/3d/ic-phone-128.webp 128w, /3d/ic-phone-256.webp 256w" sizes="44px" width="44" height="44" alt="" loading="lazy" decoding="async" />
-                <span><b>Ligar agora</b><span>(83) 98856-8654</span></span>
-              </a>
+
+            <li class="tile tile--route" data-tile>
+              <svg class="route" viewBox="0 0 220 120" aria-hidden="true">
+                <path class="route__path" d="M14 96 C 56 96, 58 30, 104 34 S 158 92, 206 26" />
+                <circle class="route__a" cx="14" cy="96" r="6" />
+                <g class="route__b"><circle cx="206" cy="26" r="11" /><path d="M201 26h10M206 21v10" /></g>
+              </svg>
+              <div class="tile__copy">
+                <h3 class="tile__title">Entrega grátis</h3>
+                <p class="tile__text">Da farmácia até a sua porta em Cabaceiras, sem taxa.</p>
+              </div>
             </li>
-            <li>
-              <a class="act" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">
-                <img class="ico" src="/3d/ic-pin-128.webp" srcset="/3d/ic-pin-128.webp 128w, /3d/ic-pin-256.webp 256w" sizes="44px" width="44" height="44" alt="" loading="lazy" decoding="async" />
-                <span><b>Como chegar</b><span>Av. 04 de Junho, 237</span></span>
-              </a>
+
+            <li class="tile tile--week" data-tile>
+              <ol class="week" data-week aria-label="Dias de funcionamento"></ol>
+              <div class="tile__copy">
+                <h3 class="tile__title">Aberto todos os dias</h3>
+                <p class="tile__text" data-status-label>Consultando horário…</p>
+              </div>
+            </li>
+
+            <li class="tile tile--care" data-tile>
+              <span class="tile__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus" /></svg></span>
+              <div class="tile__copy">
+                <h3 class="tile__title">Atenção farmacêutica</h3>
+                <p class="tile__text">Dúvida de dose, horário ou se dois remédios combinam? Pergunte à farmacêutica Marina (CRF-PB 03287).</p>
+              </div>
+            </li>
+
+            <li class="tile tile--cards" data-tile>
+              <div class="cards" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="tile__copy">
+                <h3 class="tile__title">Todos os cartões</h3>
+                <p class="tile__text">Crédito, débito e dinheiro.</p>
+              </div>
+            </li>
+
+            <li class="tile tile--map" data-tile>
+              <a class="tile__hit" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer" aria-label="Como chegar: Av. 04 de Junho, 237, Centro, abre no Google Maps"></a>
+              <div class="pin" aria-hidden="true"><span></span></div>
+              <div class="tile__copy">
+                <h3 class="tile__title">Como chegar</h3>
+                <p class="tile__text">Av. 04 de Junho, 237 · Centro. A fachada verde de toldo vermelho.</p>
+              </div>
+              <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg></span>
+            </li>
+
+            <li class="tile tile--shelf" data-tile>
+              <h3 class="tile__title">Também no balcão</h3>
+              <ul class="chips">
+                <li class="chip">Genéricos e de referência</li>
+                <li class="chip">Vitaminas e suplementos</li>
+                <li class="chip">Dermocosméticos</li>
+                <li class="chip">Cabelo e higiene</li>
+                <li class="chip">Infantil e fraldas</li>
+              </ul>
             </li>
           </ul>
         </div>
-      </section>
 
-      <!-- LABORATÓRIOS: Marquee infinito das principais marcas -->
-      <section class="labs" id="laboratorios" aria-label="Principais laboratórios disponíveis na FarmaSousa">
-        <div class="wrap labs__head">
-          <span class="label">Principais laboratórios</span>
-          <p class="labs__desc">Referência, genéricos e dermocosméticos das indústrias farmacêuticas que você confia.</p>
-        </div>
-        <div class="marquee" data-marquee data-pause-on-hover="true" data-direction="left" data-speed="34">
-          <div class="marquee__viewport">
-            <div class="marquee__track" data-marquee-track>
-              <div class="marquee__group" data-marquee-group>
-                <div class="marquee__item"><img class="lab-logo lab-logo--ems" src="/labs/ems.svg" alt="EMS" width="110" height="48" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--medley" src="/labs/medley.svg" alt="Medley" width="116" height="42" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--ache" src="/labs/ache.svg" alt="Aché" width="122" height="26" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--cimed" src="/labs/cimed.svg" alt="Cimed" width="118" height="28" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--neo" src="/labs/neoquimica.svg" alt="Neo Química" width="104" height="48" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--bayer" src="/labs/bayer.svg" alt="Bayer" width="44" height="44" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--sanofi" src="/labs/sanofi.svg" alt="Sanofi" width="116" height="31" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--pfizer" src="/labs/pfizer.svg" alt="Pfizer" width="92" height="38" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--novartis" src="/labs/novartis.svg" alt="Novartis" width="146" height="22" loading="lazy" decoding="async" /></div>
-                <div class="marquee__item"><img class="lab-logo lab-logo--germed" src="/labs/germed.svg" alt="Germed" width="52" height="52" loading="lazy" decoding="async" /></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SERVIÇOS -->
-      <section class="sec" id="servicos">
-        <div class="wrap row">
-          <div class="row__text">
-            <h2 data-split>Como a gente cuida de você</h2>
-            <ul class="lines">
-              <li data-item>
-                <img class="ico" src="/3d/ic-chat-128.webp" srcset="/3d/ic-chat-128.webp 128w, /3d/ic-chat-256.webp 256w" sizes="40px" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div><h3>Atenção farmacêutica</h3><p>Dúvida sobre dose, horário ou se dois remédios podem ser tomados juntos? Pergunte no balcão ou pelo WhatsApp.</p></div>
-              </li>
-              <li data-item>
-                <img class="ico" src="/3d/ic-truck-128.webp" srcset="/3d/ic-truck-128.webp 128w, /3d/ic-truck-256.webp 256w" sizes="40px" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div><h3>Entrega gratuita</h3><p>Mande a lista ou a foto da receita e receba em casa, sem pagar entrega.</p></div>
-              </li>
-              <li data-item>
-                <img class="ico" src="/3d/ic-clock-128.webp" srcset="/3d/ic-clock-128.webp 128w, /3d/ic-clock-256.webp 256w" sizes="40px" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div><h3>Aberto todos os dias</h3><p>De segunda a sábado o dia todo, e domingo pela manhã.</p></div>
-              </li>
-              <li data-item>
-                <img class="ico" src="/3d/ic-card-128.webp" srcset="/3d/ic-card-128.webp 128w, /3d/ic-card-256.webp 256w" sizes="40px" width="40" height="40" alt="" loading="lazy" decoding="async" />
-                <div><h3>Todos os cartões</h3><p>Crédito e débito, nas principais bandeiras.</p></div>
-              </li>
-            </ul>
-            <div class="also" data-reveal>
-              <span class="also__t">Também no balcão:</span>
-              <ul>
-                <li>Medicamentos genéricos e de referência</li>
-                <li>Vitaminas e suplementos</li>
-                <li>Dermocosméticos</li>
-                <li>Cabelo e higiene</li>
-                <li>Infantil e fraldas</li>
+        <div class="labs" aria-label="Principais laboratórios disponíveis na FarmaSousa">
+          <p class="labs__t">Laboratórios que você confia</p>
+          <div class="marquee" data-marquee>
+            <div class="marquee__track">
+              <ul class="marquee__group">
+                <li><img src="/labs/ems.svg" alt="EMS" width="110" height="48" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/medley.svg" alt="Medley" width="116" height="42" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/ache.svg" alt="Aché" width="122" height="26" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/cimed.svg" alt="Cimed" width="118" height="28" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/neoquimica.svg" alt="Neo Química" width="104" height="48" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/bayer.svg" alt="Bayer" width="44" height="44" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/sanofi.svg" alt="Sanofi" width="116" height="31" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/pfizer.svg" alt="Pfizer" width="92" height="38" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/novartis.svg" alt="Novartis" width="146" height="22" loading="lazy" decoding="async" /></li>
+                <li><img src="/labs/germed.svg" alt="Germed" width="52" height="52" loading="lazy" decoding="async" /></li>
               </ul>
             </div>
-          </div>
-          <div class="block block--mint">
-            <div class="obj obj--tablet" data-parallax><img data-float src="/3d/tablet-1200.webp" srcset="/3d/tablet-600.webp 600w, /3d/tablet-1200.webp 1200w" sizes="(max-width: 767px) 80vw, (max-width: 1279px) 44vw, 520px" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </section>
 
       <!-- FARMÁCIA POPULAR -->
-      <section class="sec sec--fp" id="farmacia-popular" data-fp-section>
+      <section class="fp" id="farmacia-popular" data-bg="red-600">
         <div class="wrap">
-          <div class="fp-block block">
-            <div class="fp-top">
-              <div class="fp-copy">
-                <div class="fp-brand" data-reveal>
-                  <span class="seal" data-fp-dock><img src="/brand/farmacia-popular-icon.png" alt="Aqui tem Farmácia Popular" width="192" height="192" loading="lazy" decoding="async" /></span>
-                  <div class="fp-brand__txt">
-                    <strong>Farmácia Popular do Brasil</strong>
-                    <span>Unidade credenciada · retirada gratuita</span>
-                  </div>
-                </div>
-                <h2 data-split>Remédio de graça é <em>direito seu.</em></h2>
-                <p class="lead fp-lead" data-reveal>Medicamentos para doenças crônicas, absorventes e fraldas geriátricas retirados direto no balcão, sem custo nenhum.</p>
-
-                <ul class="list" id="fp-list" data-fp-list>
-                  <li><strong>Hipertensão</strong><span>Losartana, Atenolol, Captopril e outros</span></li>
-                  <li><strong>Diabetes</strong><span>Metformina, Gliben&shy;clamida, insulinas</span></li>
-                  <li><strong>Asma</strong><span>Salbutamol, Beclo&shy;metasona, Ipra&shy;trópio</span></li>
-                  <li><strong>Colesterol</strong><span>Sinvas&shy;tatina</span></li>
-                  <li class="is-extra"><strong>Anticon&shy;cepção</strong><span>Medroxi&shy;progesterona e outros</span></li>
-                  <li class="is-extra"><strong>Parkinson</strong><span>Carbi&shy;dopa + Levodopa</span></li>
-                  <li class="is-extra"><strong>Glaucoma</strong><span>Maleato de Timolol</span></li>
-                  <li class="is-extra"><strong>Rinite</strong><span>Budeso&shy;nida, Beclo&shy;metasona</span></li>
-                  <li class="is-extra"><strong>Osteoporose</strong><span>Alendro&shy;nato de sódio</span></li>
-                  <li class="is-extra"><strong>Absorventes</strong><span>Programa Dignidade Menstrual</span></li>
-                  <li class="is-extra"><strong>Fraldas geriátricas</strong><span>A partir de 60 anos</span></li>
-                </ul>
-                <button class="more" type="button" data-fp-more aria-expanded="false" aria-controls="fp-list" hidden><span data-fp-more-label>Ver as 11 indicações</span><i aria-hidden="true">+</i></button>
-
-                <div class="fp-actions">
-                  <a class="btn btn--fp-white btn--lg" data-wa data-wa-msg-attr="Olá! Quero retirar pelo Farmácia Popular. Quais documentos preciso levar?" href="https://wa.me/5583988568654?text=Ol%C3%A1%21%20Quero%20retirar%20pelo%20Farm%C3%A1cia%20Popular.%20Quais%20documentos%20preciso%20levar%3F" target="_blank" rel="noopener noreferrer">
-                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Consultar pelo WhatsApp
-                  </a>
-                  <a class="tlink tlink--light" href="#fp-docs">O que levar para retirar ↓</a>
-                </div>
-              </div>
-
-              <div class="fp-visual" aria-hidden="true">
-                <div class="obj obj--capsule" data-parallax><img data-float src="/3d/capsule-red-1200.webp" srcset="/3d/capsule-red-600.webp 600w, /3d/capsule-red-1200.webp 1200w" sizes="(max-width: 767px) 84vw, (max-width: 1279px) 44vw, 520px" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></div>
-              </div>
-            </div>
-
-            <div class="docs" id="fp-docs" data-tabs>
-              <div class="docs__aside">
-                <h3 class="docs__title">O que levar para retirar</h3>
-                <p class="docs__note">A disponibilidade segue as regras do programa. Confirme pelo WhatsApp antes de vir.</p>
-              </div>
-              <div class="docs__main">
-                <div class="docs__tabs" role="tablist" aria-label="Documentos necessários">
-                  <button type="button" role="tab" aria-selected="true" aria-controls="doc-med" id="tab-med">Medicamentos</button>
-                  <button type="button" role="tab" aria-selected="false" aria-controls="doc-fra" id="tab-fra" tabindex="-1">Fraldas</button>
-                  <button type="button" role="tab" aria-selected="false" aria-controls="doc-abs" id="tab-abs" tabindex="-1">Absorventes</button>
-                  <button type="button" role="tab" aria-selected="false" aria-controls="doc-pro" id="tab-pro" tabindex="-1">Procuração</button>
-                </div>
-                <div class="docs__panels">
-                  <div role="tabpanel" id="doc-med" aria-labelledby="tab-med" tabindex="0"><ul>
-                    <li>Documento com foto e CPF do paciente</li>
-                    <li>Receita médica válida (com nome, data, carimbo e assinatura do profissional)</li>
-                  </ul></div>
-                  <div role="tabpanel" id="doc-fra" aria-labelledby="tab-fra" hidden tabindex="0"><ul>
-                    <li>Documento com foto e CPF do paciente</li>
-                    <li>Receita médica e indicação de uso das fraldas</li>
-                    <li>Idade a partir de 60 anos</li>
-                  </ul></div>
-                  <div role="tabpanel" id="doc-abs" aria-labelledby="tab-abs" hidden tabindex="0"><ul>
-                    <li>Documento com foto e CPF da paciente</li>
-                    <li>Laudo emitido pelo Meu SUS Digital (Dignidade Menstrual)</li>
-                  </ul></div>
-                  <div role="tabpanel" id="doc-pro" aria-labelledby="tab-pro" hidden tabindex="0"><ul>
-                    <li>Documento com foto e CPF do paciente</li>
-                    <li>Documento com foto e CPF de quem consta na procuração</li>
-                    <li>Procuração válida e assinada, autorizando a retirada</li>
-                  </ul></div>
-                </div>
-              </div>
-            </div>
+          <div class="fp__brand" data-reveal>
+            <img src="/brand/farmacia-popular-icon.png" alt="Aqui tem Farmácia Popular" width="96" height="96" loading="lazy" decoding="async" />
+            <p><b>Farmácia Popular do Brasil</b><span>Unidade credenciada · retirada gratuita</span></p>
           </div>
-        </div>
-      </section>
 
-      <!-- A LOJA -->
-      <section class="sec sec--store" id="a-loja" data-store>
-        <div class="wrap">
-          <div class="store__head">
-            <div class="store__title">
-              <p class="store__eyebrow" data-reveal>A loja por dentro</p>
-              <h2 data-split>Tudo num balcão só, no Centro de Cabaceiras.</h2>
-            </div>
-          </div>
-          <div class="store__bar" data-reveal>
-            <div class="filters" role="group" aria-label="Filtrar fotos por setor">
-              <button type="button" class="fil" data-filter="all" aria-pressed="true">Todos</button>
-              <button type="button" class="fil" data-filter="med" aria-pressed="false">Medicamentos</button>
-              <button type="button" class="fil" data-filter="hig" aria-pressed="false">Higiene</button>
-              <button type="button" class="fil" data-filter="bebe" aria-pressed="false">Mamãe e bebê</button>
-              <button type="button" class="fil" data-filter="fralda" aria-pressed="false">Fraldas</button>
-              <button type="button" class="fil" data-filter="balcao" aria-pressed="false">Balcão</button>
-            </div>
-            <div class="arrows">
-              <button type="button" class="arrow" data-prev aria-label="Fotos anteriores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left" /></svg></button>
-              <button type="button" class="arrow" data-next aria-label="Próximas fotos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right" /></svg></button>
-            </div>
-          </div>
-        </div>
-        <div class="gallery" data-gallery role="region" aria-label="Fotos da loja" tabindex="0">
-          <ul class="gallery__track" data-track>
-            <li class="shot" data-cat="med">
-              <figure>
-                <div class="shot__img"><img src="/photos/medicamentos-900.webp" srcset="/photos/medicamentos-560.webp 560w, /photos/medicamentos-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="800" loading="lazy" decoding="async" draggable="false" alt="Prateleiras de medicamentos atrás do balcão da FarmaSousa" /></div>
-                <figcaption>
-                  <span class="shot__idx" aria-hidden="true">01</span>
-                  <span class="shot__name">Medicamentos</span>
-                  <span class="shot__sub">Receituário e genéricos</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="shot" data-cat="hig">
-              <figure>
-                <div class="shot__img"><img src="/photos/gondola-900.webp" srcset="/photos/gondola-560.webp 560w, /photos/gondola-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Gôndola de higiene e absorventes na FarmaSousa" /></div>
-                <figcaption>
-                  <span class="shot__idx" aria-hidden="true">02</span>
-                  <span class="shot__name">Higiene e absorventes</span>
-                  <span class="shot__sub">Cuidado diário</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="shot" data-cat="bebe">
-              <figure>
-                <div class="shot__img"><img src="/photos/mamae-bebe-900.webp" srcset="/photos/mamae-bebe-560.webp 560w, /photos/mamae-bebe-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Corredor de mamãe e bebê na FarmaSousa" /></div>
-                <figcaption>
-                  <span class="shot__idx" aria-hidden="true">03</span>
-                  <span class="shot__name">Mamãe e bebê</span>
-                  <span class="shot__sub">Linha infantil</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="shot" data-cat="fralda">
-              <figure>
-                <div class="shot__img"><img src="/photos/fraldas-900.webp" srcset="/photos/fraldas-560.webp 560w, /photos/fraldas-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Prateleira de fraldas infantis e geriátricas na FarmaSousa" /></div>
-                <figcaption>
-                  <span class="shot__idx" aria-hidden="true">04</span>
-                  <span class="shot__name">Fraldas</span>
-                  <span class="shot__sub">Infantis e geriátricas</span>
-                </figcaption>
-              </figure>
-            </li>
-            <li class="shot" data-cat="balcao">
-              <figure>
-                <div class="shot__img"><img src="/photos/balcao-900.webp" srcset="/photos/balcao-560.webp 560w, /photos/balcao-900.webp 900w" sizes="(max-width: 600px) 78vw, 380px" width="900" height="1277" loading="lazy" decoding="async" draggable="false" alt="Balcão, caixa e corredores da FarmaSousa" /></div>
-                <figcaption>
-                  <span class="shot__idx" aria-hidden="true">05</span>
-                  <span class="shot__name">Balcão e caixa</span>
-                  <span class="shot__sub">Atendimento no centro</span>
-                </figcaption>
-              </figure>
-            </li>
+          <h2 class="fp__read" data-read>Remédio de graça é direito seu. Remédios para doenças crônicas, absorventes e fraldas geriátricas, retirados direto no balcão, sem custo nenhum.</h2>
+
+          <ul class="fp__grid" data-fp-grid>
+            <li><b>Hipertensão</b><span>Losartana, Atenolol, Captopril e outros</span></li>
+            <li><b>Diabetes</b><span>Metformina, Glibenclamida, insulinas</span></li>
+            <li><b>Asma</b><span>Salbutamol, Beclometasona, Ipratrópio</span></li>
+            <li><b>Colesterol</b><span>Sinvastatina</span></li>
+            <li><b>Anticoncepção</b><span>Medroxiprogesterona e outros</span></li>
+            <li><b>Parkinson</b><span>Carbidopa + Levodopa</span></li>
+            <li><b>Glaucoma</b><span>Maleato de Timolol</span></li>
+            <li><b>Rinite</b><span>Budesonida, Beclometasona</span></li>
+            <li><b>Osteoporose</b><span>Alendronato de sódio</span></li>
+            <li><b>Absorventes</b><span>Programa Dignidade Menstrual</span></li>
+            <li><b>Fraldas geriátricas</b><span>A partir de 60 anos</span></li>
           </ul>
-        </div>
-        <div class="wrap">
-          <div class="rate" data-reveal>
-            <div class="rate__score">
-              <strong class="rate__n">5,0</strong>
-              <div class="rate__stars-wrap">
-                <span class="rate__stars" aria-label="5 estrelas">★★★★★</span>
-                <span class="rate__src">Google · 2 avaliações</span>
+
+          <div class="docs" id="fp-docs">
+            <div class="docs__head">
+              <h3 class="docs__title">O que levar para retirar</h3>
+              <p class="docs__note">A disponibilidade segue as regras do programa. Confirme pelo WhatsApp antes de vir.</p>
+            </div>
+            <div class="docs__body" data-tabs>
+              <div class="seg" role="tablist" aria-label="Documentos necessários">
+                <span class="seg__ind" data-seg-ind aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" aria-controls="doc-med" id="tab-med">Medicamentos</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="doc-fra" id="tab-fra" tabindex="-1">Fraldas</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="doc-abs" id="tab-abs" tabindex="-1">Absorventes</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="doc-pro" id="tab-pro" tabindex="-1">Procuração</button>
+              </div>
+              <div class="docs__panels">
+                <div role="tabpanel" id="doc-med" aria-labelledby="tab-med" tabindex="0"><ul class="checks">
+                  <li>Documento com foto e CPF do paciente</li>
+                  <li>Receita médica válida (com nome, data, carimbo e assinatura do profissional)</li>
+                </ul></div>
+                <div role="tabpanel" id="doc-fra" aria-labelledby="tab-fra" hidden tabindex="0"><ul class="checks">
+                  <li>Documento com foto e CPF do paciente</li>
+                  <li>Receita médica e indicação de uso das fraldas</li>
+                  <li>Idade a partir de 60 anos</li>
+                </ul></div>
+                <div role="tabpanel" id="doc-abs" aria-labelledby="tab-abs" hidden tabindex="0"><ul class="checks">
+                  <li>Documento com foto e CPF da paciente</li>
+                  <li>Laudo emitido pelo Meu SUS Digital (Dignidade Menstrual)</li>
+                </ul></div>
+                <div role="tabpanel" id="doc-pro" aria-labelledby="tab-pro" hidden tabindex="0"><ul class="checks">
+                  <li>Documento com foto e CPF do paciente</li>
+                  <li>Documento com foto e CPF de quem consta na procuração</li>
+                  <li>Procuração válida e assinada, autorizando a retirada</li>
+                </ul></div>
               </div>
             </div>
-            <q class="rate__quote">“Preço justo. Atendimento nota 10. Recomendo.”</q>
-            <a class="tlink" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver no Google ↗</a>
+            <a class="cap-btn cap-btn--white cap-btn--lg" data-wa data-wa-msg="Olá! Quero retirar pelo Farmácia Popular. Quais documentos preciso levar?" href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+              <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+              <span class="cap-btn__label">Consultar pelo WhatsApp</span>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- COMO PEDIR -->
-      <section class="sec sec--order" id="como-pedir">
-        <div class="wrap">
-          <div class="order block block--green" data-order data-stage="1">
-            <div class="order__copy">
-              <p class="order__live" data-reveal><b aria-hidden="true"></b><span>Atendimento imediato · sempre alguém disponível</span></p>
-              <h2 data-split>Chamou no WhatsApp, a gente responde na hora.</h2>
-              <p class="order__lead" data-reveal>Sem fila e sem ficar esperando horas por retorno. Nossa equipe acompanha o WhatsApp o tempo todo para conferir sua receita, passar o valor e liberar sua entrega grátis.</p>
-              <ol class="steps" data-steps>
-                <li data-step tabindex="0">
-                  <span class="steps__n" aria-hidden="true">01</span>
-                  <div>
-                    <h3>Mande o pedido ou a foto da receita</h3>
-                    <p>Escreva o que precisa ou envie uma foto pelo (83) 98856-8654. Direto no WhatsApp, sem cadastro.</p>
-                  </div>
-                </li>
-                <li data-step tabindex="0">
-                  <span class="steps__n" aria-hidden="true">02</span>
-                  <div>
-                    <h3>Resposta imediata, sem espera</h3>
-                    <p>Sempre tem alguém disponível para conferir o estoque, tirar dúvidas e passar o valor na hora.</p>
-                  </div>
-                </li>
-                <li data-step tabindex="0">
-                  <span class="steps__n" aria-hidden="true">03</span>
-                  <div>
-                    <h3>Separado e entregue sem taxa</h3>
-                    <p>Confirmou? Já sai do balcão direto para a sua porta em Cabaceiras, com entrega gratuita.</p>
-                  </div>
-                </li>
-              </ol>
-              <ul class="order__pills" data-reveal aria-label="Diferenciais do atendimento">
-                <li>Sem espera</li>
-                <li>Equipe sempre disponível</li>
-                <li>Entrega gratuita</li>
-              </ul>
-              <div class="order__ctas">
-                <a class="btn btn--white btn--lg" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Chamar agora no WhatsApp
-                </a>
-                <a class="tlink tlink--light" data-ig href="https://www.instagram.com/farmaciafarmasousacabaceiras/" target="_blank" rel="noopener noreferrer">Ofertas da semana no Instagram ↗</a>
-              </div>
+      <section class="sec order" id="como-pedir" data-bg="mint-50" data-order>
+        <div class="wrap order__grid">
+          <div class="order__copy">
+            <p class="eyebrow" data-reveal><span class="plus" aria-hidden="true"></span>Como pedir</p>
+            <h2 class="h2" data-split>Chamou no WhatsApp, a gente responde na hora.</h2>
+            <p class="lead" data-reveal>Enquanto a loja está aberta, a equipe confere sua receita pelo WhatsApp, passa o valor e libera a entrega grátis.</p>
+            <ol class="steps">
+              <li class="step" data-step="1">
+                <span class="step__n" aria-hidden="true">1</span>
+                <div><h3>Mande o pedido ou a foto da receita</h3><p>Escreva o que precisa ou envie uma foto pelo (83) 98856-8654. Direto no WhatsApp, sem cadastro.</p></div>
+              </li>
+              <li class="step" data-step="2">
+                <span class="step__n" aria-hidden="true">2</span>
+                <div><h3>A gente confere e passa o valor</h3><p>Alguém da equipe olha o estoque, tira suas dúvidas e diz quanto fica.</p></div>
+              </li>
+              <li class="step" data-step="3">
+                <span class="step__n" aria-hidden="true">3</span>
+                <div><h3>Separado e entregue sem taxa</h3><p>Confirmou? O pedido sai do balcão direto para a sua porta em Cabaceiras.</p></div>
+              </li>
+            </ol>
+            <div class="order__ctas">
+              <a class="cap-btn cap-btn--green cap-btn--lg" data-wa data-magnetic href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+                <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+                <span class="cap-btn__label">Chamar agora no WhatsApp</span>
+              </a>
+              <a class="link" data-ig href="https://www.instagram.com/farmaciafarmasousacabaceiras/" target="_blank" rel="noopener noreferrer">Ofertas da semana no Instagram ↗</a>
             </div>
+          </div>
 
-            <div class="order__stage">
-              <figure class="phone" data-chat aria-label="Exemplo de conversa rápida de pedido pelo WhatsApp">
-                <div class="phone__notch" aria-hidden="true"></div>
-                <div class="phone__screen">
-                  <div class="chat__head">
-                    <img src="/brand/farmasousa-mark.svg" alt="" width="121" height="102" />
-                    <div>
-                      <b>FarmaSousa</b>
-                      <span class="chat__online"><i aria-hidden="true"></i>online agora</span>
-                    </div>
-                    <em class="chat__tag">exemplo</em>
-                  </div>
-                  <div class="chat__body">
-                    <p class="msg msg--in" data-msg data-from="1"><span class="sr-only">Cliente: </span>Boa tarde! Vocês têm esse remédio? Mandei a foto da receita.<time class="msg__t">14:02</time></p>
-                    <p class="msg msg--in msg--photo" data-msg data-from="1"><span class="sr-only">Cliente: </span><span class="msg__rx" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>receita.jpg</span><time class="msg__t">14:02</time></p>
-                    <p class="msg msg--out" data-msg data-from="2"><span class="sr-only">FarmaSousa: </span>Boa tarde! Temos sim, já conferi no estoque. Fica R$ 28,90 e a entrega é sem taxa.<time class="msg__t">14:03 <span class="msg__ck" aria-hidden="true">✓✓</span></time><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
-                    <p class="msg msg--out" data-msg data-from="2"><span class="sr-only">FarmaSousa: </span>Quer que a gente mande levar agora aí no Centro?<time class="msg__t">14:03 <span class="msg__ck" aria-hidden="true">✓✓</span></time><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></p>
-                    <p class="msg msg--in" data-msg data-from="3"><span class="sr-only">Cliente: </span>Nossa, que rápido! Pode mandar sim, obrigada.<time class="msg__t">14:03</time></p>
-                  </div>
-                  <div class="chat__bar" aria-hidden="true">
-                    <span>Mensagem</span>
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                  </div>
+          <div class="order__stage">
+            <figure class="phone" data-chat data-stage="0" aria-label="Exemplo de conversa de pedido pelo WhatsApp">
+              <div class="phone__screen">
+                <div class="chat__head">
+                  <span class="chat__avatar" aria-hidden="true"><img src="/brand/farmasousa-mark.svg" alt="" width="58" height="50" /></span>
+                  <div><b>FarmaSousa</b><span class="chat__online"><i aria-hidden="true"></i>online agora</span></div>
+                  <em class="chat__tag">exemplo</em>
                 </div>
-              </figure>
-              <div class="obj obj--box" data-parallax aria-hidden="true"><img data-float src="/3d/scooter-box-1200.webp" srcset="/3d/scooter-box-600.webp 600w, /3d/scooter-box-1200.webp 1200w" sizes="(max-width: 767px) 52vw, 300px" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></div>
-            </div>
+                <div class="chat__body">
+                  <p class="msg msg--in" data-at="1"><span class="sr-only">Cliente: </span>Boa tarde! Vocês têm esse remédio? Mandei a foto da receita.<time>14:02</time></p>
+                  <p class="msg msg--in msg--photo" data-at="1"><span class="sr-only">Cliente: </span><span class="msg__rx" aria-hidden="true"><i></i><i></i><i></i></span><span>receita.jpg</span><time>14:02</time></p>
+                  <p class="msg msg--typing" data-at="2" data-only="2" aria-hidden="true"><i></i><i></i><i></i></p>
+                  <p class="msg msg--out" data-at="2"><span class="sr-only">FarmaSousa: </span>Boa tarde! Temos sim, já conferi no estoque. Fica R$ 28,90 e a entrega é sem taxa.<time>14:03 <b aria-hidden="true">✓✓</b></time></p>
+                  <p class="msg msg--out" data-at="2"><span class="sr-only">FarmaSousa: </span>Quer que a gente mande levar agora aí no Centro?<time>14:03 <b aria-hidden="true">✓✓</b></time></p>
+                  <p class="msg msg--in" data-at="3"><span class="sr-only">Cliente: </span>Nossa, que rápido! Pode mandar sim, obrigada.<time>14:03</time></p>
+                  <p class="msg msg--sys" data-at="3"><span class="msg__sys-dot" aria-hidden="true"></span>Pedido saiu para entrega · sem taxa</p>
+                </div>
+                <div class="chat__bar" aria-hidden="true"><span>Mensagem</span><i><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" /></svg></i></div>
+              </div>
+            </figure>
           </div>
         </div>
       </section>
 
-      <!-- HORÁRIO E ENDEREÇO -->
-      <section class="sec where" id="horario" data-where>
-        <div class="where__sky" aria-hidden="true">
-          <i style="left:6%;top:14%"></i><i style="left:14%;top:38%"></i><i style="left:23%;top:9%"></i><i style="left:31%;top:30%"></i>
-          <i style="left:42%;top:12%"></i><i style="left:51%;top:34%"></i><i style="left:60%;top:8%"></i><i style="left:68%;top:26%"></i>
-          <i style="left:76%;top:12%"></i><i style="left:84%;top:36%"></i><i style="left:91%;top:10%"></i><i style="left:96%;top:28%"></i>
+      <!-- A LOJA -->
+      <section class="sec store" id="a-loja" data-bg="sand-50">
+        <div class="wrap">
+          <header class="sec__head sec__head--row">
+            <div>
+              <p class="eyebrow" data-reveal><span class="plus" aria-hidden="true"></span>A loja por dentro</p>
+              <h2 class="h2" data-split>Tudo num balcão só, no Centro de Cabaceiras.</h2>
+            </div>
+            <div class="store__ctrl" data-reveal>
+              <div class="arrows">
+                <button type="button" class="arrow" data-prev aria-label="Fotos anteriores"><svg viewBox="0 0 24 24"><use href="#i-left" /></svg></button>
+                <button type="button" class="arrow" data-next aria-label="Próximas fotos"><svg viewBox="0 0 24 24"><use href="#i-right" /></svg></button>
+              </div>
+            </div>
+          </header>
+        </div>
+        <div class="gallery" data-gallery role="region" aria-label="Fotos da loja" tabindex="0">
+          <ul class="gallery__track" data-track>
+            <li class="shot">
+              <figure>
+                <div class="shot__img"><img src="/photos/medicamentos-900.webp" srcset="/photos/medicamentos-560.webp 560w, /photos/medicamentos-900.webp 900w" sizes="(max-width: 600px) 78vw, 420px" width="900" height="800" loading="lazy" decoding="async" draggable="false" alt="Prateleiras de medicamentos atrás do balcão da FarmaSousa" /></div>
+                <figcaption><b>Medicamentos</b><span>Receituário e genéricos</span></figcaption>
+              </figure>
+            </li>
+            <li class="shot">
+              <figure>
+                <div class="shot__img"><img src="/photos/gondola-900.webp" srcset="/photos/gondola-560.webp 560w, /photos/gondola-900.webp 900w" sizes="(max-width: 600px) 78vw, 420px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Gôndola de higiene e absorventes na FarmaSousa" /></div>
+                <figcaption><b>Higiene e absorventes</b><span>Cuidado diário</span></figcaption>
+              </figure>
+            </li>
+            <li class="shot">
+              <figure>
+                <div class="shot__img"><img src="/photos/mamae-bebe-900.webp" srcset="/photos/mamae-bebe-560.webp 560w, /photos/mamae-bebe-900.webp 900w" sizes="(max-width: 600px) 78vw, 420px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Corredor de mamãe e bebê na FarmaSousa" /></div>
+                <figcaption><b>Mamãe e bebê</b><span>Linha infantil</span></figcaption>
+              </figure>
+            </li>
+            <li class="shot">
+              <figure>
+                <div class="shot__img"><img src="/photos/fraldas-900.webp" srcset="/photos/fraldas-560.webp 560w, /photos/fraldas-900.webp 900w" sizes="(max-width: 600px) 78vw, 420px" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="Prateleira de fraldas infantis e geriátricas na FarmaSousa" /></div>
+                <figcaption><b>Fraldas</b><span>Infantis e geriátricas</span></figcaption>
+              </figure>
+            </li>
+            <li class="shot">
+              <figure>
+                <div class="shot__img"><img src="/photos/balcao-900.webp" srcset="/photos/balcao-560.webp 560w, /photos/balcao-900.webp 900w" sizes="(max-width: 600px) 78vw, 420px" width="900" height="1277" loading="lazy" decoding="async" draggable="false" alt="Balcão, caixa e corredores da FarmaSousa" /></div>
+                <figcaption><b>Balcão e caixa</b><span>Atendimento no Centro</span></figcaption>
+              </figure>
+            </li>
+          </ul>
         </div>
         <div class="wrap">
-          <h2 data-split>A fachada verde de toldo vermelho, no Centro.</h2>
+          <figure class="review" data-reveal>
+            <div class="review__score">
+              <b>5,0</b>
+              <div><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><span class="review__src">Google · 2 avaliações</span></div>
+            </div>
+            <blockquote class="review__q">“Preço justo. Atendimento nota 10. Recomendo.”</blockquote>
+            <a class="link" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver no Google ↗</a>
+          </figure>
+        </div>
+      </section>
+
+      <!-- HORÁRIO E ENDEREÇO -->
+      <section class="sec where" id="horario" data-bg="navy-900" data-where>
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="eyebrow" data-reveal><span class="plus" aria-hidden="true"></span>Horário e endereço</p>
+            <h2 class="h2" data-split>A fachada verde de toldo vermelho, no Centro.</h2>
+          </header>
           <div class="where__grid">
-            <div class="scene">
-              <div class="sun" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+            <div class="scene" data-scene>
+              <div class="scene__sky" aria-hidden="true"><span class="sun"></span><span class="moon"></span></div>
               <svg class="facade" viewBox="0 0 640 450" role="img" aria-label="Ilustração da entrada da FarmaSousa: pilares verdes com marca oficial e placa 237, toldo vermelho, letreiro FarmaSousa e portas de vidro">
                 <defs>
                   <clipPath id="glass"><rect x="120" y="202" width="400" height="204" /></clipPath>
@@ -773,14 +733,14 @@
                   <!-- Pilar esquerdo: marca oficial FS+ + FarmaSousa + placa 237 -->
                   <rect x="44" y="180" width="56" height="64" rx="10" fill="#f6fbf9" opacity=".96" />
                   <image href="/brand/farmasousa-mark.svg" x="54" y="186" width="36" height="31" preserveAspectRatio="xMidYMid meet" />
-                  <text x="72" y="232" text-anchor="middle" fill="#16b376" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="9.2" aria-hidden="true">Farma<tspan fill="#0e3b7a">Sousa</tspan></text>
+                  <text x="72" y="232" text-anchor="middle" fill="#16b376" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="9.2" aria-hidden="true">Farma<tspan fill="#0e3b7a">Sousa</tspan></text>
                   <rect x="48" y="254" width="48" height="24" rx="5" fill="#0d1d35" />
-                  <text x="72" y="271" text-anchor="middle" fill="#f3f7f6" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="14" letter-spacing="0.06em" aria-hidden="true">237</text>
+                  <text x="72" y="271" text-anchor="middle" fill="#f3f7f6" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="14" letter-spacing="0.06em" aria-hidden="true">237</text>
 
                   <!-- Pilar direito: marca oficial FS+ + FarmaSousa + nicho do medidor -->
                   <rect x="540" y="180" width="56" height="64" rx="10" fill="#f6fbf9" opacity=".96" />
                   <image href="/brand/farmasousa-mark.svg" x="550" y="186" width="36" height="31" preserveAspectRatio="xMidYMid meet" />
-                  <text x="568" y="232" text-anchor="middle" fill="#16b376" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="9.2" aria-hidden="true">Farma<tspan fill="#0e3b7a">Sousa</tspan></text>
+                  <text x="568" y="232" text-anchor="middle" fill="#16b376" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="9.2" aria-hidden="true">Farma<tspan fill="#0e3b7a">Sousa</tspan></text>
                   <rect x="546" y="256" width="44" height="50" rx="5" fill="#2d3b46" stroke="#1b2630" stroke-width="1.2" />
                   <rect x="551" y="261" width="34" height="40" rx="3" fill="#687a86" opacity=".48" />
                   <rect x="557" y="267" width="22" height="15" rx="2" fill="#dce4e9" />
@@ -817,10 +777,10 @@
                   <rect x="120" y="328" width="400" height="2" fill="#27c58b" opacity=".8" />
 
                   <!-- Conteúdo da faixa jateada: WhatsApp | Logo Oficial | Logo Oficial | Instagram -->
-                  <text x="170" y="316" text-anchor="middle" fill="#0d1d35" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="8.4" aria-hidden="true">83 98856-8654</text>
+                  <text x="170" y="316" text-anchor="middle" fill="#0d1d35" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="8.4" aria-hidden="true">83 98856-8654</text>
                   <image href="/brand/farmasousa-logo.svg" x="229" y="303" width="76" height="20" preserveAspectRatio="xMidYMid meet" />
                   <image href="/brand/farmasousa-logo.svg" x="335" y="303" width="76" height="20" preserveAspectRatio="xMidYMid meet" />
-                  <text x="471" y="316" text-anchor="middle" fill="#0d1d35" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="6.1" aria-hidden="true">@FARMASOUSACABACEIRAS</text>
+                  <text x="471" y="316" text-anchor="middle" fill="#0d1d35" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="6.1" aria-hidden="true">@FARMASOUSACABACEIRAS</text>
 
                   <!-- Adesivos PUXE / EMPURRE + puxadores cromados das portas -->
                   <rect x="278" y="287" width="24" height="7" rx="1.5" fill="#c6282e" />
@@ -866,26 +826,35 @@
                 </g>
 
                 <!-- Textos das placas ABERTO (atualizados ao vivo para FECHADO fora do horário) -->
-                <g class="fill" fill="#fff" font-family="'Jost', 'Century Gothic', system-ui, sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.04em" text-anchor="middle" aria-hidden="true">
+                <g class="fill" fill="#fff" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.04em" text-anchor="middle" aria-hidden="true">
                   <text x="270" y="386" data-sign>ABERTO</text>
                   <text x="370" y="386" data-sign>ABERTO</text>
                 </g>
               </svg>
             </div>
             <div class="hours">
-              <h3>Horário de funcionamento</h3>
-              <p class="st st--lg" data-status><b aria-hidden="true"></b><span data-status-label>Consultando horário…</span></p>
+              <p class="status-card status-card--lg" data-status>
+                <i class="pill-status__dot" aria-hidden="true"></i>
+                <span data-status-label>Consultando horário…</span>
+              </p>
+              <div class="dayline" data-dayline aria-hidden="true">
+                <span class="dayline__open" data-dayline-open></span>
+                <span class="dayline__now" data-dayline-now><i>agora</i></span>
+                <span class="dayline__ticks"><b>0h</b><b>6h</b><b>12h</b><b>18h</b><b>24h</b></span>
+              </div>
               <ul class="hours__list" data-hours></ul>
               <address class="hours__addr">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>
                 <span><b>Av. 04 de Junho, 237</b>Centro, <span class="nowrap">Cabaceiras – PB</span></span>
               </address>
               <div class="hours__ctas">
-                <a class="btn btn--green" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg>Abrir no mapa
+                <a class="cap-btn cap-btn--navy" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">
+                  <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin" /></svg></span>
+                  <span class="cap-btn__label">Abrir no mapa</span>
                 </a>
-                <a class="btn btn--soft" href="tel:+5583988568654">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>Ligar
+                <a class="cap-btn cap-btn--ghost" href="tel:+5583988568654">
+                  <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone" /></svg></span>
+                  <span class="cap-btn__label">Ligar</span>
                 </a>
               </div>
               <p class="hours__note">Horário de Cabaceiras (PB). Feriados podem ter horário especial: confira no Instagram.</p>
@@ -895,39 +864,41 @@
       </section>
 
       <!-- DÚVIDAS -->
-      <section class="sec" id="duvidas">
-        <div class="wrap faq-wrap">
-          <div class="faq-head">
-            <h2 data-split>Antes de vir, vale saber.</h2>
-          </div>
+      <section class="sec faq-sec" id="duvidas" data-bg="paper">
+        <div class="wrap faq-grid">
+          <header class="sec__head">
+            <p class="eyebrow" data-reveal><span class="plus" aria-hidden="true"></span>Dúvidas</p>
+            <h2 class="h2" data-split>Antes de vir, vale saber.</h2>
+          </header>
           <div class="faq" data-faq>
-            <details class="qa" open><summary><h3>A entrega tem taxa?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Não. A entrega é gratuita: peça pelo WhatsApp e combine o endereço.</p></div></div></details>
-            <details class="qa"><summary><h3>Preciso de receita?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Medicamentos sob prescrição só são dispensados mediante receita válida. Mande a foto pelo WhatsApp para a gente conferir o que tem antes de você vir.</p></div></div></details>
-            <details class="qa"><summary><h3>Abre no domingo?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Abre, das 8h às 12h. De segunda a sexta, das 8h às 20h; no sábado, das 8h às 19h.</p></div></div></details>
-            <details class="qa"><summary><h3>Quais formas de pagamento vocês aceitam?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Dinheiro e cartões de crédito e débito, nas principais bandeiras.</p></div></div></details>
-            <details class="qa"><summary><h3>O que preciso para retirar pelo Farmácia Popular?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Documento com foto e CPF do paciente e a receita médica válida. Para fraldas, absorventes e retirada por procuração, veja a lista completa em <a class="ulink" href="#farmacia-popular">Farmácia Popular</a>.</p></div></div></details>
-            <details class="qa"><summary><h3>Posso tirar dúvida sobre um remédio?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><div><p>Pode. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287).</p></div></div></details>
+            <details class="qa" open><summary><h3>A entrega tem taxa?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Não. A entrega é gratuita: peça pelo WhatsApp e combine o endereço.</p></div></details>
+            <details class="qa"><summary><h3>Preciso de receita?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Medicamentos sob prescrição só são dispensados mediante receita válida. Mande a foto pelo WhatsApp para a gente conferir o que tem antes de você vir.</p></div></details>
+            <details class="qa"><summary><h3>Abre no domingo?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Abre, das 8h às 12h. De segunda a sexta, das 8h às 20h; no sábado, das 8h às 19h.</p></div></details>
+            <details class="qa"><summary><h3>Quais formas de pagamento vocês aceitam?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Dinheiro e cartões de crédito e débito, nas principais bandeiras.</p></div></details>
+            <details class="qa"><summary><h3>O que preciso para retirar pelo Farmácia Popular?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Documento com foto e CPF do paciente e a receita médica válida. Para fraldas, absorventes e retirada por procuração, veja a lista completa em <a class="link" href="#fp-docs">Farmácia Popular</a>.</p></div></details>
+            <details class="qa"><summary><h3>Posso tirar dúvida sobre um remédio?</h3><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Pode. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287).</p></div></details>
           </div>
         </div>
       </section>
 
       <!-- CTA FINAL -->
-      <section class="sec sec--cta">
+      <section class="sec sec--tight">
         <div class="wrap">
-          <div class="cta block block--navy" data-cta>
-            <div class="cta__copy">
-              <h2 data-split>Precisa de algo agora? Chama a gente.</h2>
-              <p class="st st--light" data-status><b aria-hidden="true"></b><span data-status-label>Consultando horário…</span></p>
-              <div class="cta__actions">
-                <a class="btn btn--green btn--lg" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>Chamar no WhatsApp
-                </a>
-                <a class="btn btn--outline" href="tel:+5583988568654">
-                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg>Ligar (83) 98856-8654
-                </a>
-              </div>
+          <div class="final" data-final>
+            <div class="final__granules" aria-hidden="true"></div>
+            <img class="final__cross" src="/3d/cross-600.webp" srcset="/3d/cross-600.webp 600w, /3d/cross-1200.webp 1200w" sizes="420px" width="600" height="600" alt="" loading="lazy" decoding="async" />
+            <h2 class="final__title" data-split>Precisa de algo agora? Chama a gente.</h2>
+            <p class="status-card status-card--dark" data-status><i class="pill-status__dot" aria-hidden="true"></i><span data-status-label>Consultando horário…</span></p>
+            <div class="final__ctas">
+              <a class="cap-btn cap-btn--green cap-btn--lg" data-wa data-magnetic href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">
+                <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa" /></svg></span>
+                <span class="cap-btn__label">Chamar no WhatsApp</span>
+              </a>
+              <a class="cap-btn cap-btn--outline-light cap-btn--lg" href="tel:+5583988568654">
+                <span class="cap-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone" /></svg></span>
+                <span class="cap-btn__label">Ligar (83) 98856-8654</span>
+              </a>
             </div>
-            <div class="cta__art obj obj--cross" data-parallax aria-hidden="true"><img data-float src="/3d/cross-1200.webp" srcset="/3d/cross-600.webp 600w, /3d/cross-1200.webp 1200w" sizes="(max-width: 767px) 62vw, 420px" width="1200" height="1200" alt="" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </section>
@@ -936,9 +907,9 @@
     <footer class="footer">
       <div class="wrap footer__grid">
         <div class="footer__brand">
-          <img class="footer__logo" src="/brand/farmasousa-logo.svg" alt="FarmaSousa" width="150" height="30" />
+          <img class="footer__logo" src="/brand/farmasousa-logo.svg" alt="FarmaSousa" width="150" height="29" loading="lazy" />
           <p>Saúde e bem-estar sempre com você.</p>
-          <img class="footer__fp" src="/brand/farmacia-popular.webp" alt="Aqui tem Farmácia Popular" width="240" height="242" loading="lazy" decoding="async" />
+          <img class="footer__fp" src="/brand/farmacia-popular.webp" alt="Aqui tem Farmácia Popular" width="120" height="121" loading="lazy" decoding="async" />
         </div>
         <div class="footer__col">
           <h3>Endereço</h3>
@@ -950,65 +921,52 @@
         </div>
         <div class="footer__col">
           <h3>Contato</h3>
-          <ul class="footer__links">
-            <li><a data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <ul>
+            <li><a data-wa href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="tel:+5583988568654">(83) 98856-8654</a></li>
             <li><a data-ig href="https://www.instagram.com/farmaciafarmasousacabaceiras/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a data-fb href="https://www.facebook.com/people/farmasouzacabaceiras/100070269153716/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
           </ul>
         </div>
       </div>
-      <div class="wrap">
-        <div class="footer__legal">
-          <h3>Informações legais</h3>
-          <dl class="footer__reg" aria-label="Dados legais da farmácia">
-            <div><dt>Farmacêutica responsável</dt><dd>Marina Sousa Pinheiro Mota · CRF-PB 03287</dd></div>
-            <div><dt>Razão social</dt><dd>M D de Fatima Sousa</dd></div>
-            <div><dt>CNPJ</dt><dd>70.103.494/0001-15</dd></div>
-            <div><dt>CNES</dt><dd>8257566</dd></div>
-          </dl>
-          <p>Ao persistirem os sintomas, um médico deverá ser consultado. Medicamentos sob prescrição são dispensados somente mediante receita.</p>
-          <p>© <span data-year>2026</span> FarmaSousa · <span class="nowrap">Cabaceiras – PB</span></p>
-        </div>
+      <div class="wrap footer__legal">
+        <dl class="footer__reg" aria-label="Dados legais da farmácia">
+          <div><dt>Farmacêutica responsável</dt><dd>Marina Sousa Pinheiro Mota · CRF-PB 03287</dd></div>
+          <div><dt>Razão social</dt><dd>M D de Fatima Sousa</dd></div>
+          <div><dt>CNPJ</dt><dd>70.103.494/0001-15</dd></div>
+          <div><dt>CNES</dt><dd>8257566</dd></div>
+        </dl>
+        <p>Ao persistirem os sintomas, um médico deverá ser consultado. Medicamentos sob prescrição são dispensados somente mediante receita.</p>
       </div>
-
       <div class="credit">
         <div class="wrap credit__inner">
-          <span class="credit__label">Desenvolvido por</span>
-          <a class="credit__logo" href="https://barrossoftware.com.br/" target="_blank" rel="noopener noreferrer" aria-label="BarrosSoftware">
-            <img src="/brand/barros-software-dark.svg" alt="" width="1037" height="126" />
-          </a>
+          <p>© <span data-year>2026</span> FarmaSousa · <span class="nowrap">Cabaceiras – PB</span></p>
+          <p class="credit__by">
+            <span>Desenvolvido por</span>
+            <a href="https://barrossoftware.com.br/" target="_blank" rel="noopener noreferrer" aria-label="BarrosSoftware">
+              <img src="/brand/barros-software-dark.svg" alt="" width="1037" height="126" loading="lazy" />
+            </a>
+          </p>
         </div>
       </div>
     </footer>
-    </div><!-- /.site-shell -->
+    </div>
 
-    <a class="fp-badge is-hero" href="#farmacia-popular" data-fp-badge aria-label="Aqui tem Farmácia Popular — ver medicamentos gratuitos">
-      <span class="fp-badge__disc" aria-hidden="true">
-        <img src="/brand/farmacia-popular-icon.png" alt="" width="192" height="192" decoding="async" />
-      </span>
-      <span class="fp-badge__tip" aria-hidden="true">Aqui tem Farmácia Popular</span>
-    </a>
-
-    <a class="fab" data-wa href="https://wa.me/5583988568654?text=Ol%C3%A1%2C%20FarmaSousa%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <a class="fab" data-wa data-fab href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg>
-    </a>
-
-    <a class="to-top" href="#inicio" data-to-top aria-label="Voltar ao topo">
-      <svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
-        <circle class="to-top__track" cx="24" cy="24" r="22.5" pathLength="100" />
-        <circle class="to-top__bar" data-to-top-ring cx="24" cy="24" r="22.5" pathLength="100" />
-      </svg>
-      <svg class="to-top__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M5.75 11.5 12 5.25l6.25 6.25" /></svg>
+      <span><span class="fab__more">Pedir no </span>WhatsApp</span>
     </a>
 
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
-      <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
-      <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.690-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" /></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8.5 7H17v8.5" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" /></symbol>
     </svg>
 
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/app.ts"></script>
   </body>
 </html>

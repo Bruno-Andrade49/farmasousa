@@ -1,0 +1,847 @@
+/* ==========================================================================
+   Celular (até 767px): redesenho por cima da base mobile-first de app.css.
+   Tudo aqui fica dentro de @media (max-width: 767px), então o desktop não muda.
+
+   Regras do celular:
+   - Escala de texto menor que a base (títulos ~25% menores, texto corrido 14-15px).
+   - O hero é exatamente uma tela (descontada a barra de cima): cápsula em cima, o nome
+     FarmaSousa, e o status, a frase e o botão embaixo, no alcance do polegar.
+   - Cartões e fotos encostam na largura da barra do header (12px da borda);
+     o texto começa 8px para dentro, alinhado ao logo.
+   - Listas longas viram trilhos de deslizar (Farmácia Popular, fotos da loja).
+   - WhatsApp e voltar ao topo dividem uma barra no pé da tela.
+   ========================================================================== */
+
+/* o letreiro só existe no celular */
+.led {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  :root {
+    /* escala do celular: títulos ~25% e texto ~1px menores que a base; 12px continua sendo o mínimo */
+    --fs-16: 0.9375rem;
+    --fs-18: 0.9375rem;
+    --fs-20: 1rem;
+    --fs-24: 1.0625rem;
+    --fs-32: 1.25rem;
+    --fs-48: clamp(1.375rem, 5.6vw, 1.625rem);
+    --fs-64: clamp(1.5rem, 7vw, 1.875rem);
+    --fs-96: clamp(1.875rem, 8.4vw, 2.25rem);
+    --section: 72px;
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+  }
+  .sec__head {
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .h2 {
+    line-height: 1.08;
+  }
+
+  /* botões que ocupam a largura toda: ícone encostado à esquerda, texto centralizado no botão */
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn {
+    width: 100%;
+  }
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn__label {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  /* contrapeso do ícone para o texto ficar no meio do botão; encolhe se faltar espaço
+     e não conta na largura mínima (senão o botão alarga a coluna e a página rola de lado) */
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn::after {
+    content: '';
+    flex: 0 1 38px;
+    min-width: 0;
+  }
+  /* colunas que nunca passam da largura da tela */
+  .order__grid,
+  .hero__actions,
+  .order__ctas,
+  .hours__ctas,
+  .final__ctas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ------------------------------------------------------------------------
+     HERO: uma tela só. Cápsula em cima, o nome, e o pedido no alcance do polegar
+     ------------------------------------------------------------------------ */
+  .hero__sticky {
+    min-height: 520px;
+    padding-top: 80px;
+  }
+  .hero__art {
+    width: calc(100% + 2 * var(--edge));
+    max-height: 380px;
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .hero__foot {
+    gap: 10px;
+  }
+  .hero__lead {
+    max-width: 30ch;
+    font-size: 0.875rem;
+  }
+  .hero__cue {
+    width: 20px;
+    height: 32px;
+  }
+  .hero__cue span {
+    top: 7px;
+    height: 7px;
+  }
+
+  /* ------------------------------------------------------------------------
+     Letreiro de LED: os dados do rodapé do hero, rolando como na placa da farmácia
+     ------------------------------------------------------------------------ */
+  .led {
+    display: block;
+    position: relative;
+    height: 52px;
+    margin: 0 var(--edge) 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 140% at 50% 50%, rgba(39, 197, 139, 0.14), transparent 70%),
+      var(--ink);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+      inset 0 3px 12px rgba(0, 0, 0, 0.35),
+      0 16px 30px -20px rgba(11, 31, 58, 0.7);
+  }
+  /* os LEDs apagados do painel */
+  .led::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(183, 255, 224, 0.09) 0.9px, transparent 1.2px);
+    background-size: 2.6px 2.6px;
+  }
+  /* moldura: o texto some nas pontas do painel */
+  .led::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--ink), transparent 12%, transparent 88%, var(--ink));
+    pointer-events: none;
+  }
+  .led__track {
+    position: relative;
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: led-run 42s linear infinite;
+    /* cada letra vira uma grade de pontos acesos */
+    -webkit-mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px);
+    -webkit-mask-size: 2.6px 2.6px;
+    mask-image: radial-gradient(circle, #000 1.05px, transparent 1.3px);
+    mask-size: 2.6px 2.6px;
+  }
+  .led__line {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-right: 22px;
+    white-space: nowrap;
+    color: #c4ffe6;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .led__line i {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background: #2ee59d;
+    clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+  }
+
+  /* ------------------------------------------------------------------------
+     SERVIÇOS: bento de duas colunas com proporções de celular
+     ------------------------------------------------------------------------ */
+  .bento-sec {
+    padding-top: 16px;
+    padding-bottom: 56px;
+  }
+  .bento {
+    gap: 10px;
+  }
+  .tile {
+    min-height: 0;
+    padding: 18px;
+    gap: 8px;
+    border-radius: 24px;
+  }
+  .tile__title {
+    font-size: 0.9375rem;
+  }
+  .tile__text {
+    font-size: 0.8125rem;
+  }
+  .tile__go {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+  }
+  .tile__go svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .tile--wa {
+    min-height: 0;
+    padding: 20px;
+  }
+  .tile--wa .tile__title {
+    font-size: 1.375rem;
+  }
+  .tile--wa .tile__text {
+    font-size: 0.875rem;
+  }
+  .mini-chat {
+    width: 100%;
+    gap: 7px;
+    padding-block: 20px 24px;
+  }
+  .mini-chat__b {
+    font-size: 0.8125rem;
+    padding: 8px 12px;
+  }
+
+  /* Farmácia Popular: faixa deitada, selo à esquerda */
+  .tile--fp {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    min-height: 0;
+    padding: 18px 60px 18px 18px;
+  }
+  .tile--fp .tile__seal {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    padding: 4px;
+  }
+  .tile--fp .tile__copy {
+    margin: 0;
+    gap: 4px;
+  }
+  .tile--fp .tile__title {
+    font-size: 1.0625rem;
+  }
+  .tile--fp .tile__go {
+    top: 50%;
+    margin-top: -18px;
+  }
+
+  /* entrega e horário: quadrados lado a lado */
+  .tile--route,
+  .tile--week {
+    min-height: 0;
+    padding: 16px;
+  }
+  .tile--route .tile__text {
+    font-size: 0.8125rem;
+  }
+  .route {
+    margin-bottom: 18px;
+  }
+  .week {
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  .week i {
+    height: 40px;
+  }
+  .week li.is-short i {
+    height: 22px;
+    margin-top: 18px;
+  }
+
+  /* atenção farmacêutica e cartões: faixas deitadas, desenho à esquerda */
+  .tile--care,
+  .tile--cards {
+    grid-column: span 2;
+    display: grid;
+    align-items: center;
+    column-gap: 14px;
+    min-height: 0;
+    padding: 18px;
+  }
+  .tile--care {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: start;
+  }
+  .tile--care .tile__ico {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  .tile--care .tile__text {
+    font-size: 0.8125rem;
+  }
+  .tile--cards {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .tile--care .tile__copy,
+  .tile--cards .tile__copy {
+    margin: 0;
+    gap: 4px;
+  }
+  .cards {
+    height: 70px;
+    margin: 0;
+    transform: scale(0.7);
+    transform-origin: 0 50%;
+  }
+
+  .tile--map {
+    min-height: 176px;
+  }
+  .tile--map .tile__copy {
+    max-width: 64%;
+  }
+  .tile--map .tile__title {
+    font-size: 1.0625rem;
+  }
+
+  .tile--shelf {
+    gap: 14px;
+  }
+  .tile--shelf .tile__title {
+    font-size: 0.9375rem;
+  }
+  .tile--shelf .chips {
+    gap: 6px;
+  }
+  .tile--shelf .chip {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 0.8125rem;
+  }
+
+  .labs {
+    padding-top: 52px;
+  }
+  .labs__t {
+    font-size: 0.8125rem;
+    margin-bottom: 18px;
+  }
+  .marquee__group {
+    gap: 36px;
+    padding-right: 36px;
+  }
+  .marquee__group img {
+    height: 24px;
+    max-width: 104px;
+  }
+
+  /* ------------------------------------------------------------------------
+     FARMÁCIA POPULAR: indicações num trilho de duas linhas
+     ------------------------------------------------------------------------ */
+  .fp {
+    padding-block: 64px 72px;
+    border-radius: 32px 32px 0 0;
+    margin-top: -32px;
+  }
+  .fp__brand {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .fp__brand img {
+    width: 50px;
+    height: 50px;
+    padding: 4px;
+  }
+  .fp__brand p {
+    font-size: 0.8125rem;
+  }
+  .fp__brand b {
+    font-size: 0.875rem;
+  }
+  .fp__read {
+    font-size: 1.1875rem;
+    line-height: 1.24;
+  }
+  .fp__grid {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 10px;
+    margin: 32px calc(var(--edge) * -1) 0;
+    padding: 0 var(--edge) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .fp__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .fp__grid li {
+    position: relative;
+    align-content: start;
+    gap: 6px;
+    padding: 16px 34px 16px 16px;
+    border-radius: 18px;
+    scroll-snap-align: start;
+  }
+  .fp__grid li:last-child {
+    grid-column: auto;
+  }
+  /* a cruz da farmácia em cada cartão */
+  .fp__grid li::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    width: 11px;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.42);
+    clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+  }
+  .fp__grid b {
+    font-size: 0.9375rem;
+  }
+  .fp__grid span {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .docs {
+    gap: 18px;
+    margin-top: 36px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .docs__note {
+    font-size: 0.8125rem;
+  }
+  /* as quatro abas cabem em duas linhas, sem rolar escondido */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    overflow: visible;
+    border-radius: 24px;
+  }
+  .seg__ind {
+    display: none;
+  }
+  .seg button {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 0.8125rem;
+    transition: color var(--dur-ui) ease, background-color var(--dur-ui) ease;
+  }
+  .seg button[aria-selected='true'] {
+    background: var(--ink);
+  }
+  .docs__panels {
+    margin-top: 16px;
+  }
+  .checks li {
+    font-size: 0.875rem;
+  }
+  .docs > .cap-btn {
+    justify-self: stretch;
+  }
+
+  /* ------------------------------------------------------------------------
+     COMO PEDIR: título, a conversa no celular, as etapas acendendo junto, o botão
+     ------------------------------------------------------------------------ */
+  .order__grid {
+    gap: 0;
+  }
+  .order__copy {
+    display: contents;
+  }
+  .order__copy > .eyebrow {
+    order: 1;
+    justify-self: start;
+  }
+  .order__copy > .h2 {
+    order: 2;
+    margin-top: 14px;
+  }
+  .order__copy > .lead {
+    order: 3;
+    margin-top: 14px;
+  }
+  .order__stage {
+    order: 4;
+    margin-top: 36px;
+  }
+  .phone {
+    width: min(80%, 310px);
+  }
+  .steps {
+    order: 5;
+    gap: 0;
+    margin-top: 40px;
+  }
+  .order__ctas {
+    order: 6;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  /* etapas numa linha do tempo */
+  .step,
+  .step.is-on {
+    position: relative;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px var(--inset);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--inset) + 19px);
+    top: 32px;
+    bottom: -32px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .step:not(:last-child)::after {
+    background: var(--green-500);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform 900ms var(--ease-out);
+  }
+  .step__n {
+    position: relative;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    background: var(--mint-50);
+  }
+  .step h3 {
+    font-size: 0.9375rem;
+  }
+  .step p {
+    font-size: 0.8125rem;
+  }
+  /* acende cada etapa já mostrada na conversa (data-stage no telefone) */
+  .order:has([data-stage='1'], [data-stage='2'], [data-stage='3']) .step[data-step='1'] .step__n,
+  .order:has([data-stage='2'], [data-stage='3']) .step[data-step='2'] .step__n,
+  .order:has([data-stage='3']) .step[data-step='3'] .step__n {
+    background: var(--green-500);
+    box-shadow: none;
+  }
+  .order:has([data-stage='2'], [data-stage='3']) .step[data-step='1']::after,
+  .order:has([data-stage='3']) .step[data-step='2']::after {
+    transform: scaleY(1);
+  }
+
+  /* ------------------------------------------------------------------------
+     A LOJA: fotos grandes com a legenda dentro da foto
+     ------------------------------------------------------------------------ */
+  .store__ctrl {
+    display: none;
+  }
+  .shot {
+    width: 80vw;
+  }
+  .shot figure {
+    position: relative;
+  }
+  .shot__img {
+    border-radius: 24px;
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+  .js .shot:not(.is-in) .shot__img {
+    clip-path: inset(100% 0 0 0 round 24px);
+  }
+  .shot figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 2px;
+    padding: 56px 18px 16px;
+    border-radius: 0 0 24px 24px;
+    background: linear-gradient(rgba(11, 31, 58, 0), rgba(11, 31, 58, 0.78));
+    color: var(--white);
+    font-size: 0.8125rem;
+    pointer-events: none;
+    transition: opacity 600ms var(--ease-out) 400ms;
+  }
+  .shot figcaption b {
+    font-size: 0.9375rem;
+  }
+  .shot figcaption span {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .js .shot:not(.is-in) figcaption {
+    opacity: 0;
+  }
+  .review {
+    gap: 14px;
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+  .review__score > b {
+    font-size: 2.25rem;
+  }
+  .review__q {
+    font-size: 1.0625rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     HORÁRIO
+     ------------------------------------------------------------------------ */
+  .where {
+    --where-m: 0px;
+    border-radius: 32px;
+  }
+  .where__grid {
+    gap: 24px;
+  }
+  .scene {
+    border-radius: 20px;
+  }
+  .hours {
+    gap: 16px;
+  }
+  .dayline {
+    margin: 28px 0 26px;
+  }
+  .hours__list li {
+    padding: 11px 2px;
+    font-size: 0.875rem;
+  }
+  .hours__addr {
+    font-size: 0.875rem;
+  }
+  .hours__ctas {
+    display: grid;
+    gap: 10px;
+  }
+
+  /* ------------------------------------------------------------------------
+     DÚVIDAS: lista agrupada num cartão
+     ------------------------------------------------------------------------ */
+  .faq {
+    padding: 2px 18px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .qa {
+    border-bottom: 1px solid var(--line);
+  }
+  .qa:last-child {
+    border-bottom: 0;
+  }
+  .qa summary {
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .qa h3 {
+    font-size: 0.9375rem;
+  }
+  .qa__ic {
+    width: 32px;
+    height: 32px;
+  }
+  .qa__ic::before {
+    width: 12px;
+  }
+  .qa__ic::after {
+    height: 12px;
+  }
+  .qa__a p {
+    padding: 0 44px 18px 0;
+    font-size: 0.875rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     CHAMADA FINAL
+     ------------------------------------------------------------------------ */
+  .sec--tight {
+    padding-bottom: 56px;
+  }
+  .final {
+    gap: 20px;
+    padding: 32px 22px 24px;
+    border-radius: 32px;
+  }
+  .final__title {
+    max-width: 11ch;
+  }
+  .final__ctas {
+    display: grid;
+    width: 100%;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  /* ------------------------------------------------------------------------
+     RODAPÉ
+     ------------------------------------------------------------------------ */
+  .footer {
+    padding-top: 40px;
+  }
+  .footer__grid {
+    gap: 28px 20px;
+  }
+  .footer__brand {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .footer__brand p {
+    grid-column: 1;
+  }
+  .footer__fp {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 60px;
+  }
+  .footer__col:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer__col ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer__col li a {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--line);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .footer__legal {
+    margin-top: 32px;
+  }
+  .footer__reg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+  }
+  .footer__reg > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .credit {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  /* ------------------------------------------------------------------------
+     Barra do pé da tela: WhatsApp largo + voltar ao topo
+     ------------------------------------------------------------------------ */
+  .fab {
+    left: var(--edge);
+    right: var(--edge);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    height: 56px;
+    gap: 0;
+    padding: 5px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      transform var(--dur-panel) var(--ease-drawer),
+      right var(--dur-panel) var(--ease-out),
+      background-color 400ms ease,
+      color 400ms ease,
+      box-shadow 400ms ease;
+  }
+  .fab svg {
+    box-sizing: content-box;
+    width: 21px;
+    height: 21px;
+    padding: 12.5px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--green-500);
+  }
+  .fab > span {
+    flex: 1;
+    text-align: center;
+    margin-right: 46px;
+  }
+  [data-tone='red-600'] .fab svg {
+    background: var(--green-500);
+    color: var(--ink);
+  }
+  body:has(.totop.is-on) .fab {
+    right: calc(var(--edge) + 64px);
+  }
+  .totop,
+  .fab.is-on ~ .totop.is-on {
+    right: var(--edge);
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+  }
+  .fab.is-on ~ .totop.is-on {
+    transform: none;
+  }
+  .fab.is-on ~ .totop.is-on:active {
+    transform: scale(0.94);
+  }
+}
+
+/* header em telas estreitas: o desenho é o mesmo, só cabe (antes o botão do menu era espremido) */
+@media (max-width: 400px) {
+  .nav__bar {
+    gap: 10px;
+    padding-left: 16px;
+  }
+  .nav__menu {
+    flex: none;
+  }
+  .nav .pill-status {
+    gap: 6px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 359px) {
+  /* abaixo de 360px não cabe tudo: o status sai do header (está no letreiro e em Horário) */
+  .nav .pill-status {
+    display: none;
+  }
+  .nav__menu {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .fab__more {
+    display: none;
+  }
+}
+
+@keyframes led-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .led__track {
+    animation: none;
+  }
+}

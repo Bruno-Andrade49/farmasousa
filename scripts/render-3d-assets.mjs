@@ -1,4 +1,5 @@
-// Renders the pre-rendered 3D images in public/3d/: the hero poster, the section objects and the small icons.
+// Renders the pre-rendered 3D images in public/3d/: the section objects and the small icons.
+// (The hero poster comes from the live hero scene instead: scripts/render-hero-poster.mjs.)
 // All of them are procedural Three.js objects (scripts/render-3d.js + src/scene/*) lit like the live hero scene.
 // It must run on a machine with a real GPU: software WebGL (SwiftShader) gives a wrong-looking render, so the script
 // refuses to write anything in that case.
@@ -9,7 +10,6 @@
 //   CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" node scripts/render-3d-assets.mjs
 //
 // Output (WebP with alpha, quality 82):
-//   hero-capsule.webp (1100x880) and hero-capsule-550.webp
 //   <object>-1200.webp and <object>-600.webp    for capsule-red, tablet, bottle, cross, scooter-box
 //   <icon>-256.webp and <icon>-128.webp         for ic-chat, ic-pill, ic-clock, ic-card, ic-truck, ic-pin, ic-phone
 import fs from 'node:fs';
@@ -23,7 +23,6 @@ const PORT = 5199;
 
 /** [name, [[width, height, file suffix], ...]] */
 const JOBS = [
-  ['hero-capsule', [[1100, 880, ''], [550, 440, '-550']]],
   ['capsule-red', [[1200, 1200, '-1200'], [600, 600, '-600']]],
   ['tablet', [[1200, 1200, '-1200'], [600, 600, '-600']]],
   ['bottle', [[1200, 1200, '-1200'], [600, 600, '-600']]],

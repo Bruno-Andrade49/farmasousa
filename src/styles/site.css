@@ -1,0 +1,4 @@
+/* Entrada única das folhas do site: a base (mobile-first) e o redesenho do celular,
+   nessa ordem, num arquivo só no build */
+@import './app.css';
+@import './mobile.css';

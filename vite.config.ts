@@ -92,6 +92,6 @@ export default defineConfig({
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 900,
-    rollupOptions: { input: { main: 'index.html', notFound: '404.html' } },
+    rollupOptions: { input: { main: 'index.html', notFound: '404.html', designSystem: 'design-system.html' } },
   },
 });

@@ -1,0 +1,122 @@
+/* ==========================================================================
+   DOSE · design system da FarmaSousa
+   Tokens. Tudo o que o site usa de cor, tipo, espaço, forma e movimento
+   sai daqui. Nomes descrevem o papel, não o valor.
+   ========================================================================== */
+
+@import '@fontsource/poppins/latin-300.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+
+:root {
+  /* ---------- Cor · marca ---------- */
+  --green-500: #27c58b; /* Verde Cápsula: o verde do logo. Superfícies e CTA (texto navy por cima, 7,4:1) */
+  --green-400: #52d6a4;
+  --green-300: #8fe6c2;
+  --green-700: #0b7f55; /* verde para texto e ícone sobre claro (5,0:1 no branco, 4,7:1 no papel) */
+  --green-900: #064a33;
+
+  --navy-900: #0b1f3a; /* Navy Noite: tinta principal */
+  --navy-700: #0e3e7c; /* Navy do "Sousa" no logo */
+  --navy-500: #2b5ea7;
+
+  --red-600: #c6242b; /* Vermelho Toldo: só Farmácia Popular e o toldo (branco por cima, 5,7:1) */
+  --red-700: #a11a20;
+  --red-100: #fbe3e4;
+
+  --sun-400: #ffc83d; /* Sol do Cariri: destaque pontual (estrelas, "agora") */
+
+  /* ---------- Cor · neutros ---------- */
+  --paper: #f6f7f4; /* fundo do site: branco de balcão, levemente quente */
+  --white: #ffffff;
+  --mint-50: #ecf8f2;
+  --mint-100: #d6f2e5;
+  --sand-50: #f4efe6; /* pedra do lajedo, para respiros quentes */
+
+  --ink: var(--navy-900);
+  --ink-2: #3d4e66; /* texto secundário (7,9:1 no papel) */
+  --ink-3: #5c6b80; /* legendas e metadados (5,0:1 no papel) */
+  --line: rgba(11, 31, 58, 0.1);
+  --line-strong: rgba(11, 31, 58, 0.18);
+  --on-dark: #f3f7fb;
+  --on-dark-2: rgba(243, 247, 251, 0.72);
+
+  /* ---------- Tipografia ----------
+     Uma família só, a do logo. Peso regular no grande, médio na interface. */
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-12: 0.75rem; /* mínimo absoluto */
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --fs-24: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-32: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  --fs-48: clamp(2rem, 1.45rem + 2.4vw, 3rem);
+  --fs-64: clamp(2.4rem, 1.6rem + 3.6vw, 4rem);
+  --fs-96: clamp(2.9rem, 1.6rem + 5.8vw, 6rem);
+  --fs-display: clamp(3.2rem, 1.2rem + 8.6vw, 9.5rem);
+
+  --lh-tight: 1.02;
+  --lh-head: 1.08;
+  --lh-body: 1.55;
+  --track-display: -0.05em;
+  --track-head: -0.035em;
+  --track-ui: -0.01em;
+  --track-caps: 0.08em;
+
+  /* ---------- Espaço (base 4) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --section: clamp(80px, 6vw + 56px, 160px);
+  /* Largura: o conteúdo ocupa exatamente a largura da barra do header */
+  --util-h: 34px; /* barra de cima (horário, entrega, telefone, endereço) */
+  --maxw: 1280px; /* largura máxima da barra do header e de todo o conteúdo */
+  --edge: 12px; /* distância da barra até a borda da tela */
+  --inset: clamp(8px, 1.6vw + 2px, 20px); /* onde o texto começa dentro dessa largura (alinha com o logo no desktop) */
+
+  /* ---------- Forma ----------
+     O DNA é a cápsula: tudo que é tocável tem ponta redonda. */
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  /* ---------- Profundidade ---------- */
+  --shadow-1: 0 1px 2px rgba(11, 31, 58, 0.06), 0 6px 18px -10px rgba(11, 31, 58, 0.2);
+  --shadow-2: 0 2px 4px rgba(11, 31, 58, 0.05), 0 18px 40px -18px rgba(11, 31, 58, 0.28);
+  --shadow-3: 0 30px 80px -30px rgba(11, 31, 58, 0.45);
+  --shadow-green: 0 14px 34px -14px rgba(39, 197, 139, 0.75);
+
+  /* ---------- Movimento ----------
+     Curvas e tempos de Emil Kowalski. Nunca ease-in em interface. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrar e sair */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* mover o que já está na tela */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* gavetas e folhas */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1); /* revelações no scroll */
+  --ease-flip: cubic-bezier(0.22, 1, 0.36, 1); /* troca de palavras */
+
+  --dur-press: 140ms;
+  --dur-hover: 200ms;
+  --dur-ui: 240ms;
+  --dur-panel: 420ms;
+  --dur-reveal: 900ms;
+
+  /* ---------- Camadas ---------- */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-nav: 50;
+  --z-fab: 60;
+  --z-sheet: 80;
+}

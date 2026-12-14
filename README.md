@@ -170,7 +170,15 @@ Para regerar os objetos 3D em `public/3d/` após alterar `src/scene/capsule.ts` 
 ```bash
 npm i --no-save puppeteer-core
 node scripts/render-3d-assets.mjs                        # todos os objetos
-node scripts/render-3d-assets.mjs hero-capsule capsule-red # apenas as cápsulas
+node scripts/render-3d-assets.mjs tablet cross           # apenas alguns objetos
+```
+
+O pôster do hero (`public/3d/hero-pill-*.webp`) é o primeiro quadro da cena 3D do hero (`src/fx/hero3d.ts`). Depois de mudar a cápsula, a pose ou o enquadramento dela, gere de novo (também requer GPU real):
+
+As duas metades da cápsula da abertura (`public/preloader/capsule-{cap,glass}-*.webp`) também saem da cena 3D: rode `node scripts/render-preloader-capsule.mjs` (também precisa de GPU de verdade) depois de mudar a cápsula.
+
+```bash
+node scripts/render-hero-poster.mjs
 ```
 
 ## Publicação e SEO
