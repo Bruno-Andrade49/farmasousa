@@ -3,7 +3,7 @@
    Tudo aqui fica dentro de @media (max-width: 767px), então o desktop não muda.
 
    Regras do celular:
-   - Escala de texto um pouco menor que a base (títulos ~20% menores, texto 15px).
+   - Escala de texto menor que a base (títulos ~25% menores, texto corrido 14-15px).
    - O hero é exatamente uma tela (descontada a barra de cima): cápsula em cima, o nome
      FarmaSousa, e o status, a frase e o botão embaixo, no alcance do polegar.
    - Cartões e fotos encostam na largura da barra do header (12px da borda);
@@ -19,14 +19,15 @@
 
 @media (max-width: 767px) {
   :root {
-    /* escala do celular: só os tamanhos grandes encolhem; 12px continua sendo o mínimo */
-    --fs-18: 1rem;
-    --fs-20: 1.0625rem;
-    --fs-24: 1.1875rem;
-    --fs-32: 1.375rem;
-    --fs-48: clamp(1.5rem, 6.4vw, 1.875rem);
-    --fs-64: clamp(1.75rem, 8.2vw, 2.125rem);
-    --fs-96: clamp(2.125rem, 9.6vw, 2.625rem);
+    /* escala do celular: títulos ~25% e texto ~1px menores que a base; 12px continua sendo o mínimo */
+    --fs-16: 0.9375rem;
+    --fs-18: 0.9375rem;
+    --fs-20: 1rem;
+    --fs-24: 1.0625rem;
+    --fs-32: 1.25rem;
+    --fs-48: clamp(1.375rem, 5.6vw, 1.625rem);
+    --fs-64: clamp(1.5rem, 7vw, 1.875rem);
+    --fs-96: clamp(1.875rem, 8.4vw, 2.25rem);
     --section: 72px;
   }
 
@@ -82,7 +83,7 @@
   }
   .hero__lead {
     max-width: 30ch;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .hero__cue {
     width: 20px;
@@ -146,7 +147,7 @@
     padding-right: 22px;
     white-space: nowrap;
     color: #c4ffe6;
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -176,7 +177,7 @@
     border-radius: 24px;
   }
   .tile__title {
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
   }
   .tile__text {
     font-size: 0.8125rem;
@@ -197,10 +198,10 @@
     padding: 20px;
   }
   .tile--wa .tile__title {
-    font-size: 1.75rem;
+    font-size: 1.375rem;
   }
   .tile--wa .tile__text {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .mini-chat {
     width: 100%;
@@ -232,7 +233,7 @@
     gap: 4px;
   }
   .tile--fp .tile__title {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
   }
   .tile--fp .tile__go {
     top: 50%;
@@ -307,14 +308,14 @@
     max-width: 64%;
   }
   .tile--map .tile__title {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
   }
 
   .tile--shelf {
     gap: 14px;
   }
   .tile--shelf .tile__title {
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
   }
   .tile--shelf .chips {
     gap: 6px;
@@ -362,10 +363,11 @@
     font-size: 0.8125rem;
   }
   .fp__brand b {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .fp__read {
-    line-height: 1.2;
+    font-size: 1.1875rem;
+    line-height: 1.24;
   }
   .fp__grid {
     grid-template-columns: none;
@@ -407,7 +409,7 @@
     clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
   }
   .fp__grid b {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
   .fp__grid span {
     font-size: 0.8125rem;
@@ -447,7 +449,7 @@
     margin-top: 16px;
   }
   .checks li {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .docs > .cap-btn {
     justify-self: stretch;
@@ -529,10 +531,10 @@
     background: var(--mint-50);
   }
   .step h3 {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
   .step p {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
   /* acende cada etapa já mostrada na conversa (data-stage no telefone) */
   .order:has([data-stage='1'], [data-stage='2'], [data-stage='3']) .step[data-step='1'] .step__n,
@@ -579,7 +581,7 @@
     transition: opacity 600ms var(--ease-out) 400ms;
   }
   .shot figcaption b {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
   .shot figcaption span {
     color: rgba(255, 255, 255, 0.82);
@@ -594,10 +596,10 @@
     border-radius: 24px;
   }
   .review__score > b {
-    font-size: 2.75rem;
+    font-size: 2.25rem;
   }
   .review__q {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
   }
 
   /* ------------------------------------------------------------------------
@@ -621,10 +623,10 @@
   }
   .hours__list li {
     padding: 11px 2px;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .hours__addr {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
   .hours__ctas {
     display: grid;
@@ -652,7 +654,7 @@
     padding: 18px 0;
   }
   .qa h3 {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
   .qa__ic {
     width: 32px;
@@ -666,7 +668,7 @@
   }
   .qa__a p {
     padding: 0 44px 18px 0;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   /* ------------------------------------------------------------------------
@@ -757,7 +759,7 @@
     height: 56px;
     gap: 0;
     padding: 5px;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     transition:
       transform var(--dur-panel) var(--ease-drawer),
