@@ -1,4 +1,5 @@
 import { $, $$ } from '../lib/dom';
+import { lockScroll } from '../lib/scroll';
 
 /** Barra flutuante sempre visível; marca a seção atual; menu em folha no celular. */
 export function initNav() {
@@ -50,6 +51,7 @@ export function initNav() {
     sheet.classList.toggle('is-open', open);
     sheet.toggleAttribute('inert', !open);
     root.style.overflow = open ? 'hidden' : '';
+    lockScroll(open);
     if (open) $<HTMLAnchorElement>('a', sheet)?.focus({ preventScroll: true });
   };
   btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));

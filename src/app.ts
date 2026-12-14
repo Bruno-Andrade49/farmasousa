@@ -1,4 +1,5 @@
 import { $, isPhone, reducedMotion } from './lib/dom';
+import { initSmoothScroll, jumpTo } from './lib/scroll';
 import { initStatus } from './ui/status';
 import { initNav } from './ui/nav';
 import { initProgress } from './ui/progress';
@@ -7,6 +8,7 @@ import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, in
 import { heroIntro, heroScroll, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
 
+initSmoothScroll();
 initLinks();
 initStatus();
 initNav();
@@ -32,7 +34,8 @@ const introDone = initPreloader(heroIntro).then(() => {
   refreshScroll();
   // quem chegou por um link com #âncora: o navegador rolou com o site ainda em escala 0,84; agora acerta o lugar
   const id = decodeURIComponent(location.hash.slice(1));
-  if (id && id !== 'inicio') document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
+  const target = id && id !== 'inicio' ? document.getElementById(id) : null;
+  if (target) jumpTo(target);
 });
 wordFlip();
 reveals();

@@ -1,5 +1,6 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, reducedMotion } from '../lib/dom';
+import { $ } from '../lib/dom';
+import { scrollToTop } from '../lib/scroll';
 
 /**
  * Progresso da leitura: barra fina no topo da tela e botão de voltar ao topo
@@ -40,7 +41,7 @@ export function initProgress() {
   });
 
   btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    scrollToTop();
     // quem usa teclado continua no começo da página, não perdido no rodapé
     $<HTMLElement>('.nav__logo')?.focus({ preventScroll: true });
   });
