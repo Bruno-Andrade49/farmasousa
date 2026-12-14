@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Dose · Design system da FarmaSousa</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="./preinit.js"></script>
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <link rel="stylesheet" href="/src/styles/ds.css" />
+    <script type="module" src="/src/ds.ts"></script>
+  </head>
+  <body class="ds">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.28.19-.53.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53.12.17 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.18 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.17-.47-.29Z" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" /></symbol>
+    </svg>
+
+    <header class="ds-hero">
+      <div class="wrap">
+        <a class="ds-back link" href="/">← Voltar ao site</a>
+        <p class="eyebrow"><span class="plus" aria-hidden="true"></span>FarmaSousa · v1</p>
+        <h1 class="ds-hero__title">Dose</h1>
+        <p class="ds-hero__lead">O design system da FarmaSousa. Nasce da cápsula do logo: duas metades, uma verde e uma de vidro, e dos grânulos que ela carrega. Tudo aqui é medido na dose certa: cor, texto e movimento.</p>
+        <nav class="ds-toc" aria-label="Seções">
+          <a href="#principios">Princípios</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#forma">Forma</a><a href="#movimento">Movimento</a><a href="#componentes">Componentes</a><a href="#regras">Regras</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Princípios -->
+      <section class="ds-sec" id="principios">
+        <div class="wrap">
+          <h2 class="ds-h2">Quatro traços que se repetem em tudo</h2>
+          <ul class="ds-grid ds-grid--4">
+            <li class="ds-card">
+              <span class="ds-demo-cap" aria-hidden="true"><i></i><i></i></span>
+              <h3>Cápsula</h3>
+              <p>Tudo que se clica tem forma de cápsula. O botão principal tem duas metades: o ícone num círculo e o rótulo.</p>
+            </li>
+            <li class="ds-card">
+              <span class="ds-demo-plus" aria-hidden="true"><span class="plus"></span></span>
+              <h3>A cruz</h3>
+              <p>O "+" do logo marca o início de cada seção e os acordeões. É a assinatura discreta da marca.</p>
+            </li>
+            <li class="ds-card">
+              <span class="ds-demo-gran" aria-hidden="true"></span>
+              <h3>Grânulos</h3>
+              <p>A textura de pontos lembra o que vai dentro da cápsula. Aparece só em fundos de cor (vermelho e navy), nunca sobre texto.</p>
+            </li>
+            <li class="ds-card">
+              <span class="ds-demo-live" aria-hidden="true"><span class="pill-status" data-status data-open="true"><i class="pill-status__dot"></i><span data-status-short>Aberto</span></span></span>
+              <h3>Ao vivo</h3>
+              <p>O site sabe que horas são em Cabaceiras. Status, relógio, fachada de dia ou de noite: tudo responde ao horário real.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Cores -->
+      <section class="ds-sec ds-sec--white" id="cores">
+        <div class="wrap">
+          <h2 class="ds-h2">Cores</h2>
+          <p class="ds-note">O verde e o navy vêm do logo. O vermelho é do toldo e da Farmácia Popular, e só aparece nesses dois lugares. Contraste medido pela WCAG 2.</p>
+          <ul class="ds-swatches">
+            <li class="sw" style="--c: var(--green-500); --t: var(--ink)"><b>Verde Cápsula</b><code>--green-500 · #27C58B</code><span>Fundo de CTA e superfícies. Navy por cima: 7,4:1</span></li>
+            <li class="sw" style="--c: var(--navy-900); --t: var(--white)"><b>Navy Noite</b><code>--navy-900 · #0B1F3A</code><span>Tinta principal. No papel: 15,4:1</span></li>
+            <li class="sw" style="--c: var(--red-600); --t: var(--white)"><b>Vermelho Toldo</b><code>--red-600 · #C6242B</code><span>Só Farmácia Popular e toldo. Branco por cima: 5,7:1</span></li>
+            <li class="sw" style="--c: var(--sun-400); --t: var(--ink)"><b>Sol do Cariri</b><code>--sun-400 · #FFC83D</code><span>Destaque pontual: estrelas, "agora". Navy por cima: 10,7:1</span></li>
+            <li class="sw" style="--c: var(--green-700); --t: var(--white)"><b>Verde Texto</b><code>--green-700 · #0B7F55</code><span>Verde para texto sobre claro: 5,0:1 no branco, 4,7:1 no papel</span></li>
+            <li class="sw" style="--c: var(--navy-700); --t: var(--white)"><b>Navy Sousa</b><code>--navy-700 · #0E3E7C</code><span>O azul do "Sousa" no logo. Foco e marca.</span></li>
+          </ul>
+          <ul class="ds-swatches ds-swatches--sm">
+            <li class="sw" style="--c: var(--paper); --t: var(--ink)"><b>Papel</b><code>#F6F7F4</code><span>Fundo do site</span></li>
+            <li class="sw" style="--c: var(--white); --t: var(--ink)"><b>Branco</b><code>#FFFFFF</code><span>Cartões</span></li>
+            <li class="sw" style="--c: var(--mint-50); --t: var(--ink)"><b>Menta 50</b><code>#ECF8F2</code><span>Respiro verde</span></li>
+            <li class="sw" style="--c: var(--mint-100); --t: var(--ink)"><b>Menta 100</b><code>#D6F2E5</code><span>Trilhos e ícones</span></li>
+            <li class="sw" style="--c: var(--sand-50); --t: var(--ink)"><b>Lajedo</b><code>#F4EFE6</code><span>Respiro quente</span></li>
+            <li class="sw" style="--c: var(--ink-2); --t: var(--white)"><b>Tinta 2</b><code>#3D4E66</code><span>Texto secundário: 7,9:1</span></li>
+            <li class="sw" style="--c: var(--ink-3); --t: var(--white)"><b>Tinta 3</b><code>#5C6B80</code><span>Legendas: 5,0:1</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tipografia -->
+      <section class="ds-sec" id="tipografia">
+        <div class="wrap">
+          <h2 class="ds-h2">Tipografia</h2>
+          <p class="ds-note">Uma família só: Poppins, a mesma do logo. Títulos grandes em peso regular com espaçamento apertado; peso 500 para rótulos e botões. Nunca abaixo de 12 px.</p>
+          <div class="ds-type">
+            <div class="ds-type__row"><code>display · 400 · -0,05em</code><p style="font-size: var(--fs-display); letter-spacing: var(--track-display); line-height: 0.96">Roliúde</p></div>
+            <div class="ds-type__row"><code>96 · 400 · -0,05em</code><p style="font-size: var(--fs-96); letter-spacing: var(--track-display); line-height: 1">Chama a gente.</p></div>
+            <div class="ds-type__row"><code>64 · 400 · -0,035em</code><p class="h2" style="max-width: none">Tudo a um toque.</p></div>
+            <div class="ds-type__row"><code>48 · 400 · -0,035em</code><p style="font-size: var(--fs-48); letter-spacing: var(--track-head); line-height: 1.12">Remédio de graça é direito seu.</p></div>
+            <div class="ds-type__row"><code>24 · 500</code><p style="font-size: var(--fs-24); font-weight: 500; letter-spacing: var(--track-head)">Entrega grátis em Cabaceiras</p></div>
+            <div class="ds-type__row"><code>18 · 400 · corpo grande</code><p class="lead">Mande a foto da receita no WhatsApp: a gente confere o estoque e passa o valor.</p></div>
+            <div class="ds-type__row"><code>16 · 400 · corpo</code><p>Remédios de referência e genéricos, Farmácia Popular e atenção farmacêutica.</p></div>
+            <div class="ds-type__row"><code>14 · 500 · rótulo</code><p class="eyebrow"><span class="plus" aria-hidden="true"></span>Rótulo de seção</p></div>
+            <div class="ds-type__row"><code>12 · mínimo</code><p style="font-size: var(--fs-12); color: var(--ink-3)">Legenda e dados legais. Nada menor que isto.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forma -->
+      <section class="ds-sec ds-sec--white" id="forma">
+        <div class="wrap">
+          <h2 class="ds-h2">Forma e profundidade</h2>
+          <div class="ds-grid ds-grid--2">
+            <div>
+              <h3 class="ds-h3">Raios</h3>
+              <ul class="ds-radii">
+                <li><i style="border-radius: var(--r-xs)"></i><code>xs · 10</code></li>
+                <li><i style="border-radius: var(--r-sm)"></i><code>sm · 14</code></li>
+                <li><i style="border-radius: var(--r-md)"></i><code>md · 20</code></li>
+                <li><i style="border-radius: var(--r-lg)"></i><code>lg · 28</code></li>
+                <li><i style="border-radius: var(--r-xl)"></i><code>xl · 40</code></li>
+                <li><i style="border-radius: var(--r-pill)"></i><code>pill</code></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="ds-h3">Sombras</h3>
+              <ul class="ds-shadows">
+                <li style="box-shadow: var(--shadow-1)"><code>shadow-1</code><span>cartão de status</span></li>
+                <li style="box-shadow: var(--shadow-2)"><code>shadow-2</code><span>hover, etapa ativa</span></li>
+                <li style="box-shadow: var(--shadow-3)"><code>shadow-3</code><span>celular, folha do menu</span></li>
+                <li style="box-shadow: var(--shadow-green)"><code>shadow-green</code><span>só o CTA verde</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Movimento -->
+      <section class="ds-sec" id="movimento">
+        <div class="wrap">
+          <h2 class="ds-h2">Movimento</h2>
+          <p class="ds-note">Baseado nas regras de Emil Kowalski: nada entra com ease-in, nada nasce de escala zero, interface responde em menos de 300 ms. Passe o mouse ou toque numa linha para ver a curva.</p>
+          <ul class="ds-curves" data-curves>
+            <li style="--e: var(--ease-out); --d: 600ms"><button type="button"><b>ease-out</b><code>.23, 1, .32, 1</code><span>Entrar e sair. A curva padrão.</span><i class="ds-ball"></i></button></li>
+            <li style="--e: var(--ease-in-out); --d: 600ms"><button type="button"><b>ease-in-out</b><code>.77, 0, .175, 1</code><span>Mover o que já está na tela.</span><i class="ds-ball"></i></button></li>
+            <li style="--e: var(--ease-drawer); --d: 600ms"><button type="button"><b>drawer</b><code>.32, .72, 0, 1</code><span>Folhas e gavetas (menu, botão fixo).</span><i class="ds-ball"></i></button></li>
+            <li style="--e: var(--ease-expo); --d: 900ms"><button type="button"><b>expo</b><code>.16, 1, .3, 1</code><span>Revelações no scroll e títulos.</span><i class="ds-ball"></i></button></li>
+            <li style="--e: var(--ease-flip); --d: 700ms"><button type="button"><b>flip</b><code>.22, 1, .36, 1</code><span>Troca de palavras no hero.</span><i class="ds-ball"></i></button></li>
+          </ul>
+          <div class="ds-grid ds-grid--2 ds-mt">
+            <table class="ds-table">
+              <caption class="ds-h3">Durações</caption>
+              <tbody>
+                <tr><th scope="row">press</th><td>140 ms</td><td>Botão afundando: <code>scale(0.97)</code></td></tr>
+                <tr><th scope="row">hover</th><td>200 ms</td><td>Cor, sublinhado, ícone girando</td></tr>
+                <tr><th scope="row">ui</th><td>240 ms</td><td>Abas, troca de estado</td></tr>
+                <tr><th scope="row">panel</th><td>420 ms</td><td>Folha do menu, acordeão, indicador</td></tr>
+                <tr><th scope="row">reveal</th><td>900 ms</td><td>Entradas no scroll (uma vez só)</td></tr>
+              </tbody>
+            </table>
+            <ul class="ds-rules">
+              <li>Entradas: de <code>opacity 0 · y 16px</code> ou <code>scale(.95)</code>, nunca de zero.</li>
+              <li>Cascatas de 30 a 80 ms entre itens.</li>
+              <li>Hover só com mouse: <code>@media (hover: hover) and (pointer: fine)</code>.</li>
+              <li>Só <code>transform</code> e <code>opacity</code>. Nada de <code>transition: all</code>.</li>
+              <li>Movimento reduzido: mantém o fade, tira o deslocamento, para o 3D.</li>
+              <li>GSAP para o que depende do scroll; Motion para molas e entradas; three.js só com GPU de verdade.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Componentes -->
+      <section class="ds-sec ds-sec--white" id="componentes">
+        <div class="wrap">
+          <h2 class="ds-h2">Componentes</h2>
+
+          <h3 class="ds-h3">Botão cápsula</h3>
+          <div class="ds-row">
+            <a class="cap-btn cap-btn--green cap-btn--lg" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-wa" /></svg></span>Pedir no WhatsApp</a>
+            <a class="cap-btn cap-btn--green" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-wa" /></svg></span>Padrão</a>
+            <a class="cap-btn cap-btn--green cap-btn--sm" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-wa" /></svg></span>Pequeno</a>
+          </div>
+          <div class="ds-row">
+            <a class="cap-btn cap-btn--navy" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-pin" /></svg></span>Navy</a>
+            <a class="cap-btn cap-btn--ghost" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-phone" /></svg></span>Fantasma</a>
+            <a class="cap-btn cap-btn--white" href="#componentes" style="box-shadow: var(--shadow-1)"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-wa" /></svg></span>Branco</a>
+          </div>
+          <div class="ds-row ds-row--dark">
+            <a class="cap-btn cap-btn--green" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-wa" /></svg></span>No escuro</a>
+            <a class="cap-btn cap-btn--outline-light" href="#componentes"><span class="cap-btn__ico"><svg aria-hidden="true"><use href="#i-phone" /></svg></span>Contorno claro</a>
+          </div>
+
+          <h3 class="ds-h3">Status ao vivo</h3>
+          <div class="ds-row">
+            <p class="pill-status" data-status><i class="pill-status__dot" aria-hidden="true"></i><span data-status-short>Consultando…</span><time class="pill-status__clock" data-clock-time>--:--</time></p>
+            <p class="status-card" data-status><i class="pill-status__dot" aria-hidden="true"></i><span data-status-label>Consultando horário…</span></p>
+            <p class="pill-status" data-open="false"><i class="pill-status__dot" aria-hidden="true"></i><span>Fechado · abre 8h</span></p>
+          </div>
+
+          <h3 class="ds-h3">Controle segmentado</h3>
+          <div class="ds-row ds-row--block" data-tabs>
+            <div class="seg" role="tablist" aria-label="Exemplo">
+              <span class="seg__ind" data-seg-ind aria-hidden="true"></span>
+              <button type="button" role="tab" id="ds-t1" aria-selected="true" aria-controls="ds-p1">Medicamentos</button>
+              <button type="button" role="tab" id="ds-t2" aria-selected="false" aria-controls="ds-p2" tabindex="-1">Fraldas</button>
+              <button type="button" role="tab" id="ds-t3" aria-selected="false" aria-controls="ds-p3" tabindex="-1">Absorventes</button>
+            </div>
+            <div class="docs__panels">
+              <ul class="checks" id="ds-p1" role="tabpanel" aria-labelledby="ds-t1"><li>O indicador desliza com a curva ease-out em 420 ms.</li></ul>
+              <ul class="checks" id="ds-p2" role="tabpanel" aria-labelledby="ds-t2" hidden><li>Setas do teclado trocam de aba.</li></ul>
+              <ul class="checks" id="ds-p3" role="tabpanel" aria-labelledby="ds-t3" hidden><li>O painel entra com fade e 6 px de subida.</li></ul>
+            </div>
+          </div>
+
+          <h3 class="ds-h3">Chips e links</h3>
+          <div class="ds-row">
+            <ul class="chips"><li class="chip">Genéricos e de referência</li><li class="chip">Dermocosméticos</li><li class="chip">Infantil e fraldas</li></ul>
+            <a class="link" href="#componentes">Link com sublinhado que recolhe</a>
+          </div>
+
+          <h3 class="ds-h3">Blocos</h3>
+          <ul class="bento ds-bento">
+            <li class="tile tile--wa">
+              <span class="tile__tag"><i class="live" aria-hidden="true"></i>Resposta na hora</span>
+              <h4 class="tile__title">Tile principal</h4>
+              <p class="tile__text">Verde cheio, título grande, uma conversa de exemplo.</p>
+              <span class="tile__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
+            </li>
+            <li class="tile tile--fp">
+              <div>
+                <h4 class="tile__title">Tile de destaque</h4>
+                <p class="tile__text">Vermelho só para Farmácia Popular.</p>
+              </div>
+              <span class="tile__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
+            </li>
+            <li class="tile">
+              <span class="tile__ico" aria-hidden="true"><span class="plus"></span></span>
+              <h4 class="tile__title">Tile simples</h4>
+              <p class="tile__text">Branco com linha fina.</p>
+            </li>
+            <li class="tile tile--map">
+              <span class="pin" aria-hidden="true"><span></span></span>
+              <h4 class="tile__title">Tile de mapa</h4>
+            </li>
+          </ul>
+
+          <h3 class="ds-h3">Acordeão</h3>
+          <div class="faq ds-faq" data-faq>
+            <details class="qa" open>
+              <summary><h4 class="ds-qa-h">O "+" gira 135° e vira um "x" verde</h4><span class="qa__ic" aria-hidden="true"></span></summary>
+              <div class="qa__a"><p>A altura anima com Motion; sem JavaScript continua funcionando como &lt;details&gt; comum.</p></div>
+            </details>
+            <details class="qa">
+              <summary><h4 class="ds-qa-h">Abra este</h4><span class="qa__ic" aria-hidden="true"></span></summary>
+              <div class="qa__a"><p>Abre em 420 ms e fecha em 280 ms: sair é sempre mais rápido que entrar.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Regras -->
+      <section class="ds-sec" id="regras">
+        <div class="wrap">
+          <h2 class="ds-h2">Faça e evite</h2>
+          <div class="ds-grid ds-grid--2">
+            <ul class="ds-do">
+              <li>Um CTA verde por tela; o resto em navy, fantasma ou link.</li>
+              <li>Títulos grandes em peso 400, com no máximo uma palavra em verde.</li>
+              <li>Dados reais: horário, nota do Google, registro da farmacêutica. Nada inventado.</li>
+              <li>Fotos reais da loja, com cantos de 28 px.</li>
+              <li>Mobile primeiro: botão fixo do WhatsApp depois do hero.</li>
+            </ul>
+            <ul class="ds-dont">
+              <li>Vermelho fora da Farmácia Popular e do toldo.</li>
+              <li>Fonte mono, serifada ou qualquer família além da Poppins.</li>
+              <li>Texto menor que 12 px ou cinza abaixo de 4,5:1.</li>
+              <li>Vidro fosco em tudo, gradiente roxo, ícones genéricos de IA.</li>
+              <li>Animação que trava a leitura ou se repete em cada visita.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ds-foot">
+      <div class="wrap"><p>Dose · design system da FarmaSousa · tokens em <code>src/styles/tokens.css</code> · documentação em <code>docs/design-system.md</code></p></div>
+    </footer>
+  </body>
+</html>
