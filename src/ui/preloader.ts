@@ -10,6 +10,11 @@
  * Devolve uma promessa que resolve no fim: a cena 3D só sobe depois, para não disputar a GPU.
  */
 
+// medidas das metades renderizadas (public/preloader/capsule-*-1000.webp), em fração do comprimento
+const CAP_EDGE = 0.536; // onde acaba a tampa
+const GLASS_EDGE = 0.38; // onde começa o vidro
+const GLASS_DIA = 0.82; // diâmetro do vidro em fração da altura da imagem
+
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
 const easeInOutCubic = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -147,32 +152,24 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       const pDive = easeInOutQuart(clamp01((t - HOLD_END) / (DIVE_END - HOLD_END)));
       const maxDia = Math.hypot(vw, vh) + 48;
 
-      let portalW = 0;
-      let portalH = 0;
-      let shift = 0;
-      if (phone) {
-        // em pé: abre na vertical, janela em pílula alta que vira círculo
-        const capDia = stage ? stage.width : Math.min(vw * 0.3, 118);
-        const capLen = stage ? stage.height : capDia * 2.6;
-        const peekHalf = Math.min(vh * 0.27, Math.max(capLen * 0.56, 138));
-        const split = peekHalf * pSplit;
-        shift = split + vh * 0.62 * pDive;
-        const overlap = Math.min(10, split * 0.25);
-        const baseH = split > 1 ? (split + overlap) * 2 : 0;
-        portalW = capDia * 0.9 + (maxDia - capDia * 0.9) * pDive;
-        portalH = baseH + (maxDia - baseH) * pDive;
-      } else {
-        // deitada: abre para os lados, janela em pílula larga que vira círculo
-        const capH = stage ? stage.height : Math.min(vw * 0.24, 170);
-        const capW = stage ? stage.width : capH * 2.6;
-        const peekHalf = Math.min(vw * 0.36, Math.max(capW * 0.68, 150));
-        const split = peekHalf * pSplit;
-        shift = split + vw * 0.68 * pDive;
-        const overlap = Math.min(10, split * 0.25);
-        const baseW = split > 1 ? (split + overlap) * 2 : 0;
-        portalW = baseW + (maxDia - baseW) * pDive;
-        portalH = capH * 0.9 + (maxDia - capH * 0.9) * pDive;
-      }
+      // a janela vai da borda aberta da tampa até a borda aberta do vidro. A emenda não fica no
+      // meio da imagem: a tampa acaba em 53,6% do comprimento e o vidro começa em 38% (por baixo da
+      // tampa). As pontas ficam retas, escondidas sob as duas bordas, e só arredondam no mergulho.
+      const len = stage ? (phone ? stage.height : stage.width) : phone ? 300 : 440;
+      const dia = stage ? (phone ? stage.width : stage.height) : len * 0.452;
+      const mid = stage ? (phone ? stage.top + stage.height / 2 : stage.left + stage.width / 2) : phone ? cy : cx;
+      const peekHalf = phone ? Math.min(vh * 0.27, Math.max(len * 0.56, 138)) : Math.min(vw * 0.36, Math.max(len * 0.68, 150));
+      const split = peekHalf * pSplit;
+      const shift = split + (phone ? vh * 0.62 : vw * 0.68) * pDive;
+      const capEdge = mid + (CAP_EDGE - 0.5) * len - shift - 3;
+      const glassEdge = mid + (GLASS_EDGE - 0.5) * len + shift + 2;
+      const gapLen = Math.max(0, glassEdge - capEdge);
+      const gapMid = (capEdge + glassEdge) / 2;
+      const along = gapLen + (maxDia - gapLen) * pDive;
+      const across = dia * GLASS_DIA + (maxDia - dia * GLASS_DIA) * pDive;
+      const centerAlong = gapMid + ((phone ? vh * 0.5 : cx) - gapMid) * pDive;
+      const portalW = phone ? across : along;
+      const portalH = phone ? along : across;
 
       // as metades (no eixo da cápsula: esquerda/direita, que no celular girado vira cima/baixo)
       const scale = 1 + 0.44 * pDive;
@@ -190,11 +187,14 @@ export function initPreloader(onOpen: () => void): Promise<void> {
         shadowEl.style.transform = `scaleX(${(1 + pSplit * 0.9).toFixed(3)})`;
       }
 
-      // a janela (pílula -> círculo) acompanha as metades
-      const pcy = cy + (vh * 0.5 - cy) * pDive;
-      const r = Math.min(portalW, portalH) * 0.5;
+      // a janela (faixa reta -> círculo) acompanha as metades
+      const r = (Math.min(portalW, portalH) * 0.5) * clamp01(pDive * 2.2);
       const rim = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 1.45));
-      setPortal(cx - portalW * 0.5, pcy - portalH * 0.5, portalW, portalH, r, rim);
+      if (phone) setPortal(cx - portalW * 0.5, centerAlong - portalH * 0.5, portalW, portalH, r, rim);
+      else {
+        const pcy = cy + (vh * 0.5 - cy) * pDive;
+        setPortal(centerAlong - portalW * 0.5, pcy - portalH * 0.5, portalW, portalH, r, rim);
+      }
 
       // o site lá dentro chega perto (0,85 -> 1) e o nome sai do centro da janela para o lugar dele
       if (shell) shell.style.transform = `translateY(${(-lift * (1 - pDive)).toFixed(1)}px) scale(${(0.85 + 0.04 * pSplit + 0.11 * pDive).toFixed(4)})`;
