@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
-<title>BarrosChat · FarmaSousa · Demonstração da 1ª entrega</title>
-<meta name="claude:search" content="Demonstração interativa de um atendimento por WhatsApp para farmácia: de um lado o celular do cliente com menu de opções, do outro o painel da equipe com fila, conversa, receita e pesquisa de satisfação. Um roteiro de cinco passos guia quem testa. Parecido com um chatbot com central de atendimento.">
+<title>BarrosChat · FarmaSousa · Demonstração do atendimento</title>
+<meta name="claude:search" content="Demonstração interativa de um atendimento por WhatsApp para farmácia: de um lado o celular do cliente com menu de opções, do outro o painel da equipe com fila, conversa, receita e pesquisa de satisfação. A conversa pode rodar sozinha ou ser testada à mão. Parecido com um chatbot com central de atendimento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,6 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 
 /* roteiro guiado */
 .guide{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
-.guide b{flex:none;font-family:var(--display);font-size:12px;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
 .guide p{flex:1;min-width:0;font-size:13.5px}
 .guide button{flex:none;display:none;border:0;background:var(--ink);color:#fff;border-radius:8px;padding:0 12px;min-height:36px;font-size:13px;font-weight:600}
 
@@ -48,25 +47,48 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 .col{display:flex;flex-direction:column;min-height:0;min-width:0}
 .col>h2{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px 2px;font-family:var(--sans);letter-spacing:0}
 
+/* simulação */
+.player{display:flex;align-items:center;gap:8px;padding:10px 16px 0;background:var(--surface)}
+.player button{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:40px;padding:0 12px;font-weight:600;font-size:13px}
+.player #play{background:var(--carmim);border-color:var(--carmim);color:#fff;min-width:172px}
+.steps{display:flex;gap:6px;flex:1;min-width:0;list-style:none;margin-left:8px}
+.steps li{flex:1;min-width:0;border-top:3px solid var(--line);padding-top:5px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps li.past{border-color:var(--ink)}
+.steps li[aria-current]{border-color:var(--carmim);color:var(--ink);font-weight:600}
+
 /* celular do cliente */
-.phone{flex:1;min-height:0;display:flex;flex-direction:column;background:#efe9e1;border:8px solid #0e0e11;border-radius:34px;overflow:hidden}
-.wa-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#075e54;color:#fff}
-.avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
-.wa-head strong{display:block;font-size:14px}
-.wa-head small{display:block;font-size:11.5px;opacity:.85}
+.phone{flex:1;min-height:0;display:flex;flex-direction:column;background:#efeae2;border:8px solid #0e0e11;border-radius:34px;overflow:hidden}
+.phone,.sheet{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wa-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f6f6f6;color:#111;border-bottom:1px solid #dcdcdc}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e4e4e0;display:grid;place-items:center;flex:none}
+.avatar img{display:block;width:26px;height:auto}
+.wa-head strong{display:block;font-size:15px;line-height:1.25}
+.wa-head small{display:block;font-size:12px;color:#5d6468}
+.wa-head small.on{color:#0b7a5f;font-weight:600}
 .wa-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
-.wa{max-width:86%;background:#fff;border-radius:10px;padding:8px 10px;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-line;overflow-wrap:anywhere;flex:none}
+.day{align-self:center;flex:none;background:#fff;border-radius:8px;padding:4px 12px;font-size:11.5px;font-weight:600;color:#54656f;margin-bottom:4px}
+.hint{margin:auto;color:#54656f;font-size:13px;text-align:center}
+.wa{max-width:86%;background:#fff;border-radius:12px;padding:7px 10px;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line;overflow-wrap:anywhere;flex:none}
 .wa.me{align-self:flex-end;background:#d9fdd3}
 .wa.bot,.wa.staff{align-self:flex-start}
-.wa em{display:block;font-style:normal;font-size:11px;font-weight:700;color:#075e54;margin-bottom:2px}
+.wa em{display:table;font-style:normal;font-size:11.5px;font-weight:600;color:#0b6b54;background:#e3f5ee;border-radius:5px;padding:1px 7px;margin-bottom:4px}
+.wa .at{float:right;margin:5px 0 -2px 10px;font-size:11px;color:#5f6f78;white-space:nowrap}
+.ticks{color:#1c8fd1;letter-spacing:-4px;margin:0 4px}
+.stage-tag{align-self:flex-start;flex:none;font-size:11.5px;color:#54656f;padding:0 4px}
 .wa-opts{display:flex;flex-direction:column;gap:4px;flex:none;width:86%}
-.wa-opts button{background:#fff;border:0;border-radius:10px;min-height:40px;padding:6px 10px;color:#026aa7;font-weight:600;font-size:13.5px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-.wa-bar{display:flex;gap:8px;padding:8px;background:#f0f2f5}
-.wa-bar input{flex:1;min-width:0;border:0;border-radius:999px;padding:0 14px;min-height:42px;background:#fff;font-size:16px}
-.wa-bar button{border:0;border-radius:999px;background:#075e54;color:#fff;min-height:42px;padding:0 16px;font-weight:600}
-.rx{width:170px;background:#fffdf7;border:1px solid #d8d2c0;border-radius:6px;padding:10px;font-size:11px;color:#444;white-space:normal}
-.rx strong{display:block;font-size:10px;letter-spacing:.08em;color:var(--carmim);margin-bottom:6px}
-.rx i{display:block;height:6px;border-radius:3px;background:#ddd8ca;margin:6px 0}
+.wa-opts button{background:#fff;border:0;border-radius:10px;min-height:42px;padding:6px 10px;color:#0068c9;font-weight:600;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.08);transition:background-color .15s}
+.wa-opts button:hover{background:#f5faff}
+.wa-opts button.tapped{background:#d5eafc}
+.typing{display:flex;gap:5px;align-items:center;min-height:34px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8b969c}
+.wa-bar{display:flex;gap:8px;padding:8px;background:#f6f6f6;border-top:1px solid #dcdcdc}
+.wa-bar input{flex:1;min-width:0;border:1px solid #dcdcdc;border-radius:999px;padding:0 14px;min-height:42px;background:#fff;font-size:16px}
+.wa-bar button{border:0;border-radius:999px;background:#0068c9;color:#fff;min-height:42px;padding:0 16px;font-weight:600}
+.rx{width:210px;max-width:100%;background:#fafdfb;border:1px solid #d5e2db;border-radius:8px;padding:10px;font-size:11px;color:#555;white-space:normal;margin-bottom:5px}
+.rx-h{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #dfe8e3;padding-bottom:6px}
+.rx strong{font-size:11px;color:#0b6b54}
+.rx small{display:block;text-align:right;font-size:11px;font-style:italic}
+.rx i{display:block;height:6px;border-radius:3px;background:#c6d3cc;margin:7px 0}
 .rx i:nth-of-type(2){width:80%}.rx i:nth-of-type(3){width:55%}
 
 /* painel: responde à largura dele mesmo, não à da janela */
@@ -99,10 +121,12 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 .queue{border-right:1px solid var(--line);overflow-y:auto;min-height:0}
 .queue h3,.page h3{font-size:15px}
 .queue h3{padding:14px 14px 10px}
+.queue h3 small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.item.waiting strong::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--carmim);align-self:center}
 .item{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px}
 .item[aria-current="true"]{background:#efefea;box-shadow:inset 3px 0 0 var(--ink)}
 .item strong{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.item strong small{font-weight:400;color:var(--muted);font-size:12px}
+.item strong small{margin-left:auto;font-weight:400;color:var(--muted);font-size:12px}
 .item .prev{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}
 .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:1px 7px;margin-right:4px;background:#ececea}
 .tag.rec{background:var(--red-bg);color:#a30d25}.tag.con{background:var(--blue-bg);color:var(--blue)}
@@ -126,7 +150,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 .sheet{position:absolute;inset:0;z-index:5;background:rgba(14,14,17,.55);display:grid;place-items:center;padding:12px}
 .sheet .box{width:100%;max-width:420px;height:100%;max-height:560px;min-height:0;display:flex;flex-direction:column;background:#efe9e1;border-radius:14px;overflow:hidden}
 .sheet .wa-head div{flex:1;min-width:0}
-.sheet .wa-head button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;min-height:36px;padding:0 10px;font-size:12.5px}
+.sheet .wa-head button{background:#fff;border:1px solid #ccc;color:#111;border-radius:8px;min-height:36px;padding:0 10px;font-size:12.5px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 8px 0;background:#f0f2f5}
 .quick button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font-size:12.5px}
 .detail{border-left:1px solid var(--line);overflow-y:auto;padding:14px;background:#fff;min-height:0}
@@ -134,7 +158,16 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 .card h4{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
 .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}
 .row strong{text-align:right}
-.card .rx{width:100%}
+.card .rx{width:100%;margin:0}
+.row.total{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:14px}
+.log{list-style:none}
+.log li{display:flex;gap:10px;font-size:12.5px;padding:4px 0}
+.log span{color:var(--muted);font-variant-numeric:tabular-nums}
+.log b{font-weight:500}
+.switch{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.switch b{display:block;color:var(--ink)}
+.switch input{width:20px;height:20px;flex:none;accent-color:var(--green);margin-top:1px}
+.rating.fresh{border-color:var(--green);background:var(--green-bg)}
 .note{font-size:12.5px;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--red-bg);color:#8f0c20}
 .note.phase{background:var(--blue-bg);color:#16398f}
 .empty{padding:24px;color:var(--muted);text-align:center;margin:auto}
@@ -186,6 +219,8 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
   .tabs button{border:0;background:transparent;border-radius:8px;min-height:40px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
   .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
   .stage{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  .steps li{font-size:0;padding:0}
+  .steps{align-self:center}
   .col>h2{display:none}
   .stage[data-side="client"] .col.staff-side,.stage[data-side="staff"] .col.client-side{display:none}
   .phone{border:0;border-radius:0;width:100%;max-width:560px;margin:0 auto}
@@ -196,13 +231,17 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
   .top p{display:none}
   .top .brand{flex:1}
   .guide{padding:8px 10px;gap:8px}
+  .player{padding:8px 10px 0}
+  .player #play{min-width:0}
   .guide p{font-size:12.5px}
   .wa-bar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 }
 /* celular deitado: libera altura para a conversa */
 @media (max-height:520px){
   .top{display:none}
-  .guide{padding:4px 10px}
+  .guide{display:none}
+  .player{padding:4px 10px}
+  .player button{min-height:34px}
   .tabs{padding:3px 10px}
   .col>h2{display:none}
   .stage{padding:6px}
@@ -214,7 +253,10 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
   .replybar p{display:none}
 }
 @media (prefers-reduced-motion:no-preference){
-  .wa,.m{animation:in .18s ease-out}
+  .wa.new,.m.new,.wa-opts.new{animation:in .22s ease-out}
+  .typing i{animation:dot 1s ease-in-out infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
   @keyframes in{from{opacity:0;transform:translateY(6px)}}
 }
 .dot{width:8px;height:8px;border-radius:50%;background:var(--carmim)}
@@ -225,12 +267,16 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 <div class="shell">
   <header class="top">
     <div class="brand">Barros<i></i><span>Chat</span></div>
-    <p>Demonstração da 1ª entrega para a FarmaSousa · conversas e nomes fictícios</p>
+    <p>Demonstração para a FarmaSousa · conversas, clientes e preços de exemplo</p>
     <button type="button" id="restart">Recomeçar</button>
   </header>
 
+  <div class="player">
+    <button type="button" id="play">▶ Assistir à conversa</button>
+    <button type="button" id="speed" data-v="1" aria-label="Velocidade 1x">1x</button>
+    <ol class="steps" id="steps" hidden></ol>
+  </div>
   <div class="guide" aria-live="polite">
-    <b id="guideStep">Passo 1</b>
     <p id="guideText"></p>
     <button type="button" id="guideGo"></button>
   </div>
@@ -245,8 +291,8 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
       <h2>WhatsApp do cliente</h2>
       <div class="phone">
         <div class="wa-head">
-          <div class="avatar" aria-hidden="true">FS</div>
-          <div><strong>FarmaSousa</strong><small>Conta comercial</small></div>
+          <div class="avatar"><img src="data:image/webp;base64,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" alt="" width="28" height="24"></div>
+          <div><strong>FarmaSousa</strong><small id="waState">online</small></div>
         </div>
         <div class="wa-msgs" id="waMsgs" aria-live="polite"></div>
         <form class="wa-bar" id="waForm">
@@ -298,7 +344,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
           <div class="main">
             <section class="view" id="view-inbox">
               <div class="inbox" id="inbox">
-                <div class="queue"><h3>Conversas de hoje</h3><div id="queue"></div></div>
+                <div class="queue"><h3>Conversas de hoje<small id="queueSum"></small></h3><div id="queue"></div></div>
                 <div class="chat">
                   <div class="chat-head">
                     <button type="button" class="btn back" id="back" aria-label="Voltar para a fila">←</button>
@@ -332,6 +378,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
                   <button class="btn primary">Salvar</button><span class="saved" id="saved" role="status"></span>
                 </form>
                 <div>
+                  <label class="card switch"><input type="checkbox" id="trier" role="switch"><span><b>Consulta automática de preço e estoque</b>2ª etapa: depende da integração com a Trier. Desligada, o robô anota o produto e chama a equipe.</span></label>
                   <div class="card"><h4>Como o cliente vê</h4>
                     <div class="preview"><div class="wa bot" id="pvWelcome"></div><div class="wa bot" id="pvInfo"></div></div>
                   </div>
@@ -358,40 +405,60 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.2}
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const now = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+/* *negrito* como no WhatsApp; sempre por nós de texto, nunca por HTML */
+const rich = (node, text) => { String(text).split(/(\*[^*\n]+\*)/).forEach(p => node.append(/^\*[^*]+\*$/.test(p) ? el('b', '', p.slice(1, -1)) : document.createTextNode(p))); return node; };
+const plain = t => String(t || '').replace(/\*([^*\n]+)\*/g, '$1').replace(/\s+/g, ' ');
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 
 const ADDRESS = 'Av. 04 de Junho, 237 · Centro, Cabaceiras-PB';
 const DEFAULT_CFG = {
   status: 'Aberta normalmente',
   horario: 'Seg a Sex: 8h às 20h · Sáb: 8h às 19h · Dom: 8h às 12h',
-  entrega: 'Entregamos em Cabaceiras. Taxa e regras a confirmar com a farmácia.',
-  welcome: 'Olá! Bem-vindo à FarmaSousa. Como podemos ajudar? Escolha uma opção:',
-  receita: 'Mande a foto da receita aqui 📷\nA farmacêutica confere e a equipe responde em seguida.',
-  consulta: 'Escreva o nome do medicamento ou produto.\nA equipe confirma preço e estoque em seguida.',
-  popular: 'Temos Farmácia Popular! 🇧🇷\nTraga documento com foto, CPF e receita dentro da validade.'
+  entrega: 'Entrega grátis em Cabaceiras',
+  welcome: 'Olá! 😊 Bem-vindo à *FarmaSousa*.',
+  receita: 'Mande a foto da receita aqui 📷\nA equipe confere e responde em seguida.',
+  consulta: 'Perfeito! Digite o nome do medicamento ou produto que você procura 👇',
+  popular: 'Temos *Farmácia Popular*!\nTraga documento com foto, CPF e receita dentro da validade.'
 };
-const SILENT = /^(\s|ok|okay|certo|blz|beleza|valeu|vlw|obrigad[oa]|brigad[oa]|muito obrigad[oa]|[!.,]|\p{Extended_Pictographic}|\uFE0F|\u200D)+$/iu;
-const MENU = ['📋 Enviar receita', '💊 Consultar medicamento', '🇧🇷 Farmácia Popular', '🕗 Horário, endereço e entrega'];
-const RATE = ['5 · Excelente', '4 · Bom', '3 · Regular', '2 · Ruim', '1 · Péssimo'];
-const TYPE = { rec: ['Receita', 'rec'], con: ['Consulta', 'con'], pop: ['Farmácia Popular', 'con'], info: ['Dúvida', ''] };
+/* preços de exemplo, os mesmos do vídeo de demonstração */
+const CATALOG = [
+  { re: /dipirona/i, name: 'Dipirona 1g (10 comp.)', price: 11.9 },
+  { re: /fralda|pampers/i, name: 'Fralda Pampers G', price: 49.9 }
+];
+const SILENT = /^(\s|ok|okay|certo|blz|beleza|valeu|vlw|obrigad[oa]|brigad[oa]|muito obrigad[oa]|[!.,]|\p{Extended_Pictographic}|️|‍)+$/iu;
+const O = { preco: '💊 Consultar preço / estoque', rec: '📋 Enviar receita médica', pop: '🏥 Farmácia Popular', rec2: '📋 Enviar receita', foto: '📷 Enviar foto da receita', fechar: '✅ Fechar pedido', equipe: '💬 Falar com a equipe', menu: 'Voltar ao menu', fim: 'Era só isso', google: '⭐ Avaliar no Google Maps ↗', novo: 'Começar de novo' };
+const MENU = [O.preco, O.rec, O.pop];
+const RATE = ['⭐⭐⭐⭐⭐ 5 · Excelente', '⭐⭐⭐⭐ 4 · Bom', '⭐⭐⭐ 3 ou menos'];
+const TYPE = { ped: ['Pedido', 'con'], rec: ['Receita', 'rec'], con: ['Consulta', 'con'], pop: ['Farmácia Popular', 'con'], info: ['Dúvida', ''] };
 const STATUS = { bot: ['Com o robô', ''], wait: ['Aguardando', 'wait'], staff: ['Em atendimento', 'con'], done: ['Encerrado', 'done'] };
-const QUICK = ['Recebemos sua receita, já estamos conferindo.', 'Temos sim! Quer retirar ou receber?', 'Saiu para entrega.'];
-const BOT = 'FarmaSousa · automático', STAFF = 'Marina · FarmaSousa';
+const STAFF_LINE = 'Oi! Aqui é a Marina da FarmaSousa 😊 Já conferi sua receita e temos tudo aqui! Posso mandar entregar no seu endereço?';
+const QUICK = [STAFF_LINE, 'Temos sim! Quer retirar ou receber?', 'Saiu para entrega.'];
 
-let S;
+let S, run = 0, sim = null, drawn;
 const infoTextFor = c => `Situação hoje: ${c.status}\n🕗 ${c.horario}\n📍 ${ADDRESS}\n🛵 ${c.entrega}`;
-const infoText = () => infoTextFor(S.cfg);
+function todayLine(c) {
+  if (c.status.startsWith('Fechada')) return 'Hoje estamos *fechados* por causa do feriado.';
+  if (c.horario !== DEFAULT_CFG.horario) return `🕗 ${c.horario}`;
+  const d = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Fortaleza', weekday: 'short' }).format(new Date());
+  return `Hoje funcionamos até *${d === 'Sun' ? '12h' : d === 'Sat' ? '19h' : '20h'}* (Av. 04 de Junho, 237 · Centro).`;
+}
+const greeting = c => `${c.welcome}\n${todayLine(c)}\n\nComo posso ajudar agora?`;
 
-function reset() {
+function reset(keepCfg) {
+  run++; sim = null;
+  const keep = keepCfg === true && S;
   S = {
     side: 'client', logged: false, view: 'inbox', sel: 'live', open: false, detail: false,
-    cfg: { ...DEFAULT_CFG }, awaiting: null, rated: false, hinted: false, sheet: false, seen: { client: true, staff: true },
+    cfg: keep ? S.cfg : { ...DEFAULT_CFG }, trier: keep ? S.trier : true,
+    awaiting: null, rated: false, hinted: false, sheet: false, typing: null, seen: { client: true, staff: true },
     chats: [
-      { id: 'live', live: true, name: 'Cliente de teste', phone: '(83) 9••••-0000', time: now(), type: null, status: 'bot',
-        msgs: [{ from: 'client', text: 'Oi, boa tarde!' }, { from: 'bot', text: DEFAULT_CFG.welcome }], opts: MENU },
-      { id: 'c2', name: 'João Batista', phone: '(83) 9••••-4402', time: '14:05', type: 'con', status: 'wait', item: 'Losartana 50 mg',
-        msgs: [{ from: 'client', text: 'Boa tarde! Tem Losartana 50 mg?' }, { from: 'bot', text: DEFAULT_CFG.consulta }, { from: 'client', text: 'Losartana 50 mg' }] },
-      { id: 'c3', name: 'Ana Cláudia', phone: '(83) 9••••-1099', time: '13:42', type: 'info', status: 'done', byBot: true,
-        msgs: [{ from: 'client', text: 'Até que horas vocês ficam abertos hoje?' }, { from: 'bot', text: infoTextFor(DEFAULT_CFG) }, { from: 'client', text: 'Era só isso' }] }
+      { id: 'live', live: true, name: 'Cliente de teste', phone: '(83) 9••••-0000', time: now(), type: null, status: 'bot', msgs: [], opts: [], items: [], log: [] },
+      { id: 'c2', name: 'João Batista', phone: '(83) 9••••-4402', time: '14:05', type: 'con', status: 'wait', items: [{ name: 'Losartana 50 mg' }], opts: [],
+        log: [['14:04', 'Robô respondeu'], ['14:05', 'Entrou na fila da equipe']],
+        msgs: [{ from: 'client', text: 'Boa tarde! Tem Losartana 50 mg?', at: '14:04' }, { from: 'bot', text: 'Anotado! ✅\nA equipe já vai confirmar preço e estoque pra você.', at: '14:05' }] },
+      { id: 'c3', name: 'Ana Cláudia', phone: '(83) 9••••-1099', time: '13:42', type: 'info', status: 'done', byBot: true, items: [], opts: [],
+        log: [['13:42', 'Robô respondeu'], ['13:42', 'Encerrado pelo robô']],
+        msgs: [{ from: 'client', text: 'Até que horas vocês ficam abertos hoje?', at: '13:42' }, { from: 'bot', text: greeting(DEFAULT_CFG), at: '13:42' }, { from: 'client', text: 'Era só isso, obrigada', at: '13:42' }] }
     ],
     surveys: [
       { name: 'José R.', rating: 5, when: 'Hoje · 11:20', comment: 'Separaram minha receita sem fila.' },
@@ -399,99 +466,187 @@ function reset() {
       { name: 'Terezinha S.', rating: 3, when: '05/12 · 10:15', comment: 'A entrega demorou.' }
     ]
   };
+  drawn = { wa: 0, m: 0, key: '' };
   $('#waInput').value = ''; $('#staffInput').value = ''; $('#saved').textContent = '';
   render();
 }
 
 const live = () => S.chats.find(c => c.live);
 const chat = id => S.chats.find(c => c.id === id);
-function notify(side) { if (S.side !== side) S.seen[side] = false; }
+const notify = side => { if (S.side !== side) S.seen[side] = false; };
+const log = (c, text) => c.log.push([now(), text]);
+
+/* ---------- tempo: pausa, velocidade e cancelamento valem para tudo ---------- */
+const wait = ms => new Promise((ok, stop) => {
+  const id = run; let left = ms, last = performance.now();
+  const tick = setInterval(() => {
+    if (id !== run) { clearInterval(tick); return stop('cancelado'); }
+    const t = performance.now();
+    if (!sim || !sim.paused) left -= (t - last) * (sim ? sim.speed : 1);
+    last = t;
+    if (left <= 0) { clearInterval(tick); ok(); }
+  }, 30);
+});
+const quiet = p => Promise.resolve(p).catch(e => { if (e !== 'cancelado') throw e; });
 
 /* ---------- lado do cliente ---------- */
 function clientSays(text, extra) {
   const l = live();
-  l.msgs.push({ from: 'client', text, ...extra });
+  l.msgs.push({ from: 'client', text, at: now(), ...extra });
   l.opts = []; l.time = now();
   if (l.status === 'wait' || l.status === 'staff') notify('staff');
   render();
 }
-function bot(text, opts = []) {
-  setTimeout(() => { const l = live(); l.msgs.push({ from: 'bot', text }); l.opts = opts; render(); }, 450);
-}
-function forward(type) { const l = live(); l.type = type; l.status = 'wait'; notify('staff'); }
-function choose(opt) {
-  const rating = S.awaiting === 'rate';
-  clientSays(opt, opt.startsWith('📷') ? { rx: true } : undefined);
+async function botSays(text, opts = [], extra = {}) {
   const l = live();
-  if (rating) return rate(parseInt(opt, 10));
-  if (opt === '📋 Enviar receita') return bot(S.cfg.receita, ['📷 Enviar foto da receita']);
-  if (opt.startsWith('📷')) { forward('rec'); return render(); }
-  if (opt === '💊 Consultar medicamento') { S.awaiting = 'item'; return bot(S.cfg.consulta, ['Dipirona 1 g, 10 comprimidos']); }
-  if (S.awaiting === 'item') return askItem(opt);
-  if (opt === '🇧🇷 Farmácia Popular') return bot(S.cfg.popular, ['Falar com a equipe', 'Era só isso']);
-  if (opt === 'Falar com a equipe') { forward('pop'); return bot('Certo! Escreva o nome do medicamento que a equipe responde em seguida.'); }
-  if (opt === '🕗 Horário, endereço e entrega') { l.type = l.type || 'info'; return bot(infoText(), ['Voltar ao menu', 'Era só isso']); }
-  if (opt === 'Voltar ao menu') return bot(S.cfg.welcome, MENU);
-  if (opt === 'Era só isso') { l.status = 'done'; l.byBot = true; l.type = l.type || 'info'; return survey(); }
-  if (opt === 'Começar de novo') { restartTalk(); return bot(S.cfg.welcome, MENU); }
+  S.typing = 'bot'; render();
+  await wait(sim ? 1300 : 700);
+  S.typing = null;
+  if (!l.msgs.some(m => m.from === 'bot')) log(l, 'Robô respondeu');
+  l.msgs.push({ from: 'bot', text, at: now(), ...extra }); l.opts = opts; l.time = now();
+  render();
 }
-function askItem(text) { S.awaiting = null; live().item = text; forward('con'); render(); }
-function restartTalk() { const l = live(); l.status = 'bot'; l.type = null; l.item = null; l.byBot = false; S.rated = false; S.hinted = false; }
-function survey() {
-  S.awaiting = 'rate';
-  setTimeout(() => { const l = live(); l.msgs.push({ from: 'bot', text: 'Antes de encerrar: de 1 a 5, como foi o atendimento?' }); l.opts = RATE; notify('client'); render(); }, 450);
+function forward(type) { const l = live(); l.type = type; if (l.status !== 'wait') log(l, 'Entrou na fila da equipe'); l.status = 'wait'; notify('staff'); render(); }
+function restartTalk() { const l = live(); Object.assign(l, { status: 'bot', type: null, items: [], byBot: false, log: [] }); S.rated = false; S.hinted = false; S.awaiting = null; }
+
+async function choose(opt) {
+  if (opt === O.google) return;
+  if (S.awaiting === 'rate') { clientSays(opt); return rate(opt === RATE[0] ? 5 : opt === RATE[1] ? 4 : 3); }
+  if (opt === O.foto) return sendRx('');
+  clientSays(opt);
+  const l = live();
+  S.awaiting = null;
+  if (opt === O.preco) { S.awaiting = 'item'; return botSays(S.cfg.consulta); }
+  if (opt === O.rec || opt === O.rec2) return botSays(S.cfg.receita, [O.foto]);
+  if (opt === O.pop) { l.type = 'pop'; return botSays(S.cfg.popular, [O.equipe, O.menu, O.fim]); }
+  if (opt === O.equipe) { forward(l.type || 'con'); return botSays('Certo! Já chamei a equipe. Escreva o que você precisa que alguém responde em seguida.'); }
+  if (opt === O.fechar) { forward('ped'); return botSays('Pedido anotado! ✅\nA equipe confirma tudo com você em instantes.'); }
+  if (opt === O.menu) return botSays('Como posso ajudar agora?', MENU);
+  if (opt === O.novo) { restartTalk(); return botSays(greeting(S.cfg), MENU); }
+  if (opt === O.fim) { l.status = 'done'; l.byBot = true; l.type = l.type || 'info'; log(l, 'Encerrado pelo robô'); return survey(); }
 }
-function rate(n) {
+async function askItem(text) {
+  const l = live(); S.awaiting = null; l.type = 'con';
+  const found = S.trier ? CATALOG.filter(p => p.re.test(text)) : [];
+  if (!found.length) {
+    l.items = [{ name: text }]; forward('con');
+    return botSays('Anotado! ✅\nA equipe já vai confirmar preço e estoque pra você.');
+  }
+  l.items = found;
+  return botSays(`Consultei aqui pra você! ✅\n\n${found.map(p => `• *${p.name}*: Em estoque · ${brl(p.price)}`).join('\n')}\n\n🚚 *Entrega grátis* em Cabaceiras! Deseja fechar ou enviar receita?`, [O.fechar, O.rec2], { trier: true });
+}
+function sendRx(caption) {
+  const order = live().items.length > 0;
+  clientSays(caption, { rx: true }); forward(order ? 'ped' : 'rec');
+  return botSays(order
+    ? 'Receita recebida! 📋✅\nJá organizei seu pedido e encaminhei para a equipe no balcão. Em instantes confirmamos sua entrega grátis!'
+    : 'Receita recebida! 📋✅\nJá encaminhei para a equipe no balcão. Em instantes alguém responde você por aqui.');
+}
+async function survey() {
+  S.awaiting = 'rate'; notify('client');
+  return botSays('Antes de encerrar, numa escala de *1 a 5*, como você avalia nosso atendimento hoje?', RATE, { tag: 'Pesquisa de Satisfação' });
+}
+async function rate(n) {
   S.awaiting = null; S.rated = true;
   S.surveys.unshift({ name: 'Cliente de teste', rating: n, when: 'Agora', comment: '—' });
   notify('staff');
-  bot((n <= 3 ? 'Obrigado por avisar. A gerência vai entrar em contato. 🙏\n\n' : 'Obrigado pela nota! 💚\n\n') + 'Se puder, conte como foi no Google. Sua opinião ajuda outras pessoas de Cabaceiras.', ['⭐ Avaliar no Google', 'Começar de novo']);
+  return botSays((n <= 3 ? 'Obrigado por avisar. A equipe vai conferir o que aconteceu. 🙏' : `Muito obrigado pela nota ${n}! 💚`) + '\nSe puder, deixe sua avaliação no Google para ajudar mais pessoas em Cabaceiras 👇', [O.google, O.novo]);
 }
+/* quem mexe durante a simulação assume a conversa */
+function takeOver() { if (!sim) return; run++; sim = null; S.typing = null; $('#waInput').value = ''; render(); }
+
 $('#waForm').addEventListener('submit', e => {
   e.preventDefault();
-  const text = $('#waInput').value.trim(); if (!text) return;
-  $('#waInput').value = '';
-  if (S.awaiting === 'item') { clientSays(text); return askItem(text); }
-  if (S.awaiting === 'rate') { if (/^[1-5]$/.test(text)) choose(text); return; }
-  clientSays(text);
-  if (SILENT.test(text)) return;
-  if (live().status === 'done') { restartTalk(); return bot(S.cfg.welcome, MENU); }
-  if (live().status === 'bot') {
-    if (S.hinted) { live().opts = MENU; return render(); }
-    S.hinted = true; bot('Para agilizar, escolha uma opção abaixo 👇', MENU);
-  }
+  const text = $('#waInput').value.trim(); if (!text || S.typing === 'bot' || sim) return;
+  $('#waInput').value = ''; const l = live();
+  if (S.awaiting === 'rate') { const n = +text; clientSays(text); if (n >= 1 && n <= 5) quiet(rate(n)); else { l.opts = RATE; render(); } return; }
+  const opts = l.opts; clientSays(text);
+  if (S.awaiting === 'item') return quiet(askItem(text));
+  if (SILENT.test(text)) { if (l.status === 'bot') { l.opts = opts; render(); } return; } // “ok” não gasta mensagem, e as opções continuam
+  if (l.status === 'done') { restartTalk(); return quiet(botSays(greeting(S.cfg), MENU)); }
+  if (l.status !== 'bot') return;
+  if (!l.msgs.some(m => m.from === 'bot')) return quiet(botSays(greeting(S.cfg), MENU));
+  if (/hor[aá]rio|que horas|abert|fecha|endere[cç]o|onde fica|entrega/i.test(text)) { l.type = l.type || 'info'; return quiet(botSays(infoTextFor(S.cfg), [O.menu, O.fim])); }
+  if (S.hinted) { forward('con'); return quiet(botSays('Vou chamar alguém da equipe para te ajudar. 😊')); }
+  S.hinted = true; quiet(botSays('Para agilizar, escolha uma opção abaixo 👇', MENU));
 });
+$('#waInput').addEventListener('focus', takeOver);
+
+/* ---------- simulação: a conversa do vídeo, com o painel reagindo ---------- */
+const STEPS = ['Cliente pergunta', 'Robô mostra preço', 'Receita vai para a fila', 'Marina assume', 'Pesquisa e Google'];
+const STEP_TEXT = ['O cliente pergunta o horário e o robô responde na hora.', 'Preço e estoque direto do sistema da farmácia (2ª etapa, com a Trier).', 'A receita chega e o pedido entra na fila da equipe, já organizado.', 'Marina responde pelo WhatsApp. O robô para de falar nessa conversa.', 'No fim, o cliente dá uma nota e recebe o convite para o Google.'];
+async function typeIn(input, text) {
+  input.value = '';
+  for (const ch of text) { input.value += ch; await wait(42); }
+  await wait(350); input.value = '';
+}
+async function tap(label) {
+  const b = [...document.querySelectorAll('#waMsgs .wa-opts button')].find(x => x.textContent === label);
+  if (b) b.classList.add('tapped');
+  await wait(650);
+}
+async function play() {
+  reset(true);
+  sim = { step: 0, paused: false, speed: +$('#speed').dataset.v }; S.logged = true; S.trier = true; S.open = true; render();
+  const input = $('#waInput'), step = n => { sim.step = n; render(); };
+  try {
+    await wait(700);
+    await typeIn(input, 'Oi, boa tarde! Vocês abrem até que horas hoje?');
+    clientSays('Oi, boa tarde! Vocês abrem até que horas hoje?'); await wait(500);
+    await botSays(greeting(S.cfg), MENU); await wait(2600);
+    step(1); await tap(O.preco); await choose(O.preco); await wait(1100);
+    await typeIn(input, 'Dipirona 1g (10 comp.) e fralda Pampers G');
+    clientSays('Dipirona 1g (10 comp.) e fralda Pampers G'); await wait(400);
+    await askItem('Dipirona 1g (10 comp.) e fralda Pampers G'); await wait(3400);
+    step(2); await tap(O.rec2); await sendRx('Também preciso desse da receita 😊'); await wait(1800);
+    step(3); setSide('staff'); await wait(1500);
+    S.typing = 'staff'; render(); await wait(2600); S.typing = null;
+    staffSays(STAFF_LINE); await wait(2600);
+    setSide('client'); await wait(700);
+    await typeIn(input, 'Pode sim, muito obrigado! 😊');
+    clientSays('Pode sim, muito obrigado! 😊'); await wait(1600);
+    step(4); live().status = 'done'; log(live(), 'Marina finalizou');
+    await survey(); await wait(1700);
+    await tap(RATE[0]); clientSays(RATE[0]); await wait(300); await rate(5); await wait(2600);
+    S.view = 'pesquisa'; setSide('staff'); await wait(2600);
+    sim = null; render();
+  } catch (e) { if (e !== 'cancelado') throw e; }
+}
+$('#play').addEventListener('click', () => { if (!sim) return play(); sim.paused = !sim.paused; render(); });
+$('#speed').addEventListener('click', e => { const b = e.currentTarget, v = b.dataset.v === '1' ? 2 : 1; b.dataset.v = v; b.textContent = v + 'x'; b.setAttribute('aria-label', `Velocidade ${v}x`); if (sim) sim.speed = v; });
 
 /* ---------- lado da farmácia ---------- */
 $('#loginForm').addEventListener('submit', e => { e.preventDefault(); S.logged = true; S.view = 'inbox'; render(); });
-$('#logout').addEventListener('click', () => { S.logged = false; S.sheet = false; render(); });
+$('#logout').addEventListener('click', () => { takeOver(); S.logged = false; S.sheet = false; render(); });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
   S.view = b.dataset.view; S.sheet = false; if (S.view === 'robo') fillCfg(); render();
 }));
 $('#back').addEventListener('click', () => { S.open = false; render(); });
 $('#infoBtn').addEventListener('click', () => { S.detail = true; render(); });
-const openSheet = on => { S.sheet = on; render(); if (on) $('#staffInput').focus(); };
+const openSheet = on => { if (on) takeOver(); S.sheet = on; render(); if (on) $('#staffInput').focus(); else $('#goWa').focus(); };
 $('#goWa').addEventListener('click', () => openSheet(true));
 $('#sheetClose').addEventListener('click', () => openSheet(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) openSheet(false); });
-function finish() { const c = chat(S.sel); c.status = 'done'; S.sheet = false; if (c.live) survey(); render(); }
+function finish() { takeOver(); const c = chat(S.sel); c.status = 'done'; log(c, 'Marina finalizou'); S.sheet = false; render(); if (c.live) quiet(survey()); }
 // a resposta sai pelo WhatsApp da farmácia; o painel recebe a cópia e o robô para
 function staffSays(text) {
   const c = chat(S.sel); if (!text) return;
   if (c.status === 'done') c.byBot = false;
-  c.status = 'staff'; c.msgs.push({ from: 'staff', text }); c.time = now();
-  if (c.live) { c.opts = []; S.awaiting = null; S.rated = false; notify('client'); }
+  if (c.status !== 'staff') log(c, 'Marina assumiu · robô pausado');
+  c.status = 'staff'; c.msgs.push({ from: 'staff', text, at: now() }); c.time = now();
+  if (c.live) { if (S.typing === 'bot') { run++; S.typing = null; } c.opts = []; S.awaiting = null; S.rated = false; notify('client'); }
   render();
 }
 $('#staffForm').addEventListener('submit', e => { e.preventDefault(); staffSays($('#staffInput').value.trim()); $('#staffInput').value = ''; });
 
-function fillCfg() { const f = $('#cfgForm'); for (const k in S.cfg) f.elements[k].value = S.cfg[k]; $('#saved').textContent = ''; preview(); }
+function fillCfg() { const f = $('#cfgForm'); for (const k in S.cfg) f.elements[k].value = S.cfg[k]; $('#trier').checked = S.trier; $('#saved').textContent = ''; preview(); }
 function preview() {
-  const f = $('#cfgForm'), v = k => f.elements[k].value.trim();
-  $('#pvWelcome').textContent = v('welcome');
-  $('#pvInfo').textContent = infoTextFor({ status: v('status'), horario: v('horario'), entrega: v('entrega') });
+  const f = $('#cfgForm'), c = {}; for (const k in DEFAULT_CFG) c[k] = f.elements[k].value.trim();
+  const w = $('#pvWelcome'), i = $('#pvInfo'); w.replaceChildren(); i.replaceChildren();
+  rich(w, greeting(c)); rich(i, infoTextFor(c));
 }
 $('#cfgForm').addEventListener('input', () => { $('#saved').textContent = ''; preview(); });
+$('#trier').addEventListener('change', e => { S.trier = e.target.checked; render(); });
 $('#cfgForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target; for (const k in S.cfg) S.cfg[k] = f.elements[k].value.trim() || DEFAULT_CFG[k];
@@ -500,107 +655,125 @@ $('#cfgForm').addEventListener('submit', e => {
 
 /* ---------- troca de lado e roteiro ---------- */
 function setSide(side) { S.side = side; S.seen[side] = true; render(); }
-document.querySelectorAll('[data-side]').forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
-$('#guideGo').addEventListener('click', () => setSide(guide()[2]));
-$('#restart').addEventListener('click', reset);
+document.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => setSide(b.dataset.side)));
+$('#guideGo').addEventListener('click', () => setSide(guide()[1]));
+$('#restart').addEventListener('click', () => reset());
 
 function guide() {
   const l = live();
-  if (S.rated) return [5, 'Pronto! A nota aparece em “Pesquisa”. Em “Robô”, a farmácia muda horário e textos sozinha.', 'staff'];
-  if (S.awaiting === 'rate') return [4, 'O cliente recebeu a pesquisa de satisfação. Dê uma nota no celular.', 'client'];
-  if (l.status === 'staff') return [3, S.sheet
-    ? 'A resposta já chegou no cliente e no painel. Toque em “Voltar ao painel” e depois em “Finalizar”.'
-    : 'A equipe respondeu pelo WhatsApp e o painel recebeu a cópia. Toque em “Finalizar”.', 'staff'];
+  if (sim) return [STEP_TEXT[sim.step], S.side];
+  if (S.rated) return ['Pronto! A nota aparece em “Pesquisa”. Em “Robô”, a farmácia muda horário e textos sozinha.', 'staff'];
+  if (S.awaiting === 'rate') return ['O cliente recebeu a pesquisa de satisfação. Dê uma nota no celular.', 'client'];
+  if (l.status === 'staff') return [S.sheet ? 'A resposta já chegou no cliente. Toque em “Voltar ao painel” e depois em “Finalizar”.' : 'A equipe respondeu e o painel recebeu a cópia. Toque em “Finalizar”.', 'staff'];
   if (l.status === 'wait') return S.logged
-    ? [2, S.sheet ? 'Este é o WhatsApp da farmácia. Mande uma resposta, pode usar uma pronta.' : 'Abra o “Cliente de teste” e toque em “Responder no WhatsApp”.', 'staff']
-    : [2, 'A conversa caiu na fila da farmácia. Entre no painel.', 'staff'];
-  return [1, 'Este é o WhatsApp do cliente. Toque em uma opção, por exemplo “Enviar receita”.', 'client'];
+    ? [S.sheet ? 'Este é o WhatsApp da farmácia. Mande uma resposta, pode usar uma pronta.' : 'Abra o “Cliente de teste” e toque em “Responder no WhatsApp”.', 'staff']
+    : ['A conversa caiu na fila da farmácia. Entre no painel.', 'staff'];
+  return [l.msgs.length ? 'Continue a conversa no celular do cliente.' : 'Assista à conversa pronta ou escreva no celular do cliente para testar você mesmo.', 'client'];
 }
 
 /* ---------- desenho ---------- */
 function rxCard() {
-  const r = el('div', 'rx'); r.append(el('strong', '', 'RECEITA MÉDICA'), el('span', '', 'Foto enviada pelo cliente'), el('i'), el('i'), el('i'));
-  return r;
+  const r = el('div', 'rx'), h = el('div', 'rx-h'); h.append(el('strong', '', 'RECEITA MÉDICA'), el('span', '', 'Exemplo'));
+  r.append(h, el('i'), el('i'), el('i'), el('small', '', 'Assinatura e CRM')); return r;
 }
+const dots = cls => { const d = el('div', cls + ' typing'); d.append(el('i'), el('i'), el('i')); return d; };
+function stamp(m, mine) { const s = el('span', 'at', m.at || ''); if (mine) { const t = el('span', 'ticks', '✓✓'); t.setAttribute('aria-hidden', 'true'); s.append(t); } return s; }
+const atEnd = box => { box.scrollTop = box.scrollHeight; };
 function renderPhone() {
-  const box = $('#waMsgs'), l = live(); box.replaceChildren();
-  l.msgs.forEach(m => {
-    const b = el('div', 'wa ' + (m.from === 'client' ? 'me' : m.from));
-    if (m.from !== 'client') b.append(el('em', '', m.from === 'bot' ? BOT : STAFF));
-    if (m.rx) b.append(rxCard()); else b.append(document.createTextNode(m.text));
-    box.append(b);
+  const box = $('#waMsgs'), l = live(); box.replaceChildren(el('div', 'day', 'HOJE'));
+  if (!l.msgs.length && !S.typing) box.append(el('p', 'hint', 'Escreva “Oi” para começar a conversa.'));
+  l.msgs.forEach((m, i) => {
+    const b = el('div', 'wa ' + (m.from === 'client' ? 'me' : m.from) + (i >= drawn.wa ? ' new' : ''));
+    const tag = m.tag || (m.from === 'staff' ? 'Atendimento humano · Marina' : '');
+    if (tag) b.append(el('em', '', tag));
+    if (m.rx) b.append(rxCard());
+    if (m.text) rich(b, m.text);
+    b.append(stamp(m, m.from === 'client')); box.append(b);
+    if (m.trier) box.append(el('p', 'stage-tag', 'Consulta automática: 2ª etapa, com a Trier'));
   });
-  if (l.opts && l.opts.length) {
-    const o = el('div', 'wa-opts');
-    l.opts.forEach(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { if (!t.startsWith('⭐')) choose(t); }); o.append(b); });
+  if (l.opts.length) {
+    const o = el('div', 'wa-opts' + (l.msgs.length > drawn.wa ? ' new' : ''));
+    l.opts.forEach(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { if (S.typing === 'bot') return; takeOver(); quiet(choose(t)); }); o.append(b); });
     box.append(o);
   }
-  box.scrollTop = box.scrollHeight;
+  drawn.wa = l.msgs.length;
+  if (S.typing) box.append(dots('wa bot'));
+  $('#waState').textContent = S.typing ? 'digitando...' : 'online'; $('#waState').classList.toggle('on', !!S.typing);
+  atEnd(box);
 }
 function tags(c) {
   const f = document.createDocumentFragment();
   if (c.type) { const [t, k] = TYPE[c.type]; f.append(el('span', 'tag ' + k, t)); }
   const [s, k] = c.byBot && c.status === 'done' ? ['Robô resolveu', 'done'] : STATUS[c.status];
-  f.append(el('span', 'tag ' + k, s));
-  return f;
+  f.append(el('span', 'tag ' + k, s)); return f;
 }
 function renderQueue() {
   const q = $('#queue'); q.replaceChildren();
-  S.chats.forEach(c => {
-    const b = el('button', 'item'); b.type = 'button';
+  S.chats.filter(c => c.msgs.length).sort((a, b) => (b.status === 'wait') - (a.status === 'wait')).forEach(c => {
+    const b = el('button', 'item' + (c.status === 'wait' ? ' waiting' : '')); b.type = 'button';
     b.setAttribute('aria-current', String(c.id === S.sel));
     const name = el('strong', '', c.name); name.append(el('small', '', c.time));
     const last = c.msgs[c.msgs.length - 1];
-    b.append(name, el('span', 'prev', last.rx ? '📷 Foto da receita' : last.text), tags(c));
-    b.addEventListener('click', () => { S.sel = c.id; S.sheet = false; S.open = true; S.detail = false; render(); });
+    b.append(name, el('span', 'prev', last.rx ? '📷 Foto da receita' : plain(last.text)), tags(c));
+    b.addEventListener('click', () => { if (c.id !== 'live') takeOver(); S.sel = c.id; S.sheet = false; S.open = true; S.detail = false; render(); });
     q.append(b);
   });
-  const n = S.chats.filter(c => c.status === 'wait').length;
+  const n = S.chats.filter(c => c.status === 'wait').length, r = S.chats.filter(c => c.byBot && c.status === 'done').length;
   $('#count').textContent = n; $('#count').hidden = !n;
+  $('#queueSum').textContent = `${n} aguardando · ${r} resolvida${r === 1 ? '' : 's'} pelo robô`;
 }
 function renderChat() {
-  const c = chat(S.sel);
+  const c = chat(S.sel); if (drawn.key !== c.id) drawn.m = c.msgs.length;
   $('#chatName').textContent = c.name;
   $('#chatSub').textContent = `${c.phone} · ${STATUS[c.status][0]}`;
   const box = $('#msgs'); box.replaceChildren();
-  c.msgs.forEach(m => {
-    const b = el('div', 'm ' + m.from);
-    b.append(el('em', '', m.from === 'client' ? c.name : m.from === 'bot' ? 'Robô' : 'Equipe'));
-    if (m.rx) b.append(rxCard()); else b.append(document.createTextNode(m.text));
+  if (!c.msgs.length) box.append(el('p', 'empty', 'Aguardando a primeira mensagem do cliente.'));
+  c.msgs.forEach((m, i) => {
+    const b = el('div', 'm ' + m.from + (i >= drawn.m ? ' new' : ''));
+    b.append(el('em', '', (m.from === 'client' ? c.name : m.from === 'bot' ? 'Robô' : 'Marina') + (m.at ? ' · ' + m.at : '')));
+    if (m.rx) b.append(rxCard());
+    if (m.text) rich(b, m.text);
     if (m.from === 'staff') b.append(el('span', 'via', 'enviada pelo WhatsApp da farmácia'));
     box.append(b);
   });
-  box.scrollTop = box.scrollHeight;
+  if (c.live && S.typing) box.append(dots('m ' + S.typing));
+  drawn.m = c.msgs.length; drawn.key = c.id; atEnd(box);
 
   const act = $('#chatAction'); act.replaceChildren();
   if (c.status === 'wait' || c.status === 'staff') { const b = el('button', 'btn ok', 'Finalizar'); b.type = 'button'; b.onclick = finish; act.append(b); }
-
-  $('#replyHint').textContent = c.status === 'staff' ? 'Em atendimento. O robô está pausado.' : c.status === 'done' ? 'Atendimento encerrado.' : 'As respostas são enviadas pelo celular ou WhatsApp Web.';
+  $('#replyHint').textContent = c.live && S.typing === 'staff' ? 'Marina está respondendo pelo WhatsApp da farmácia…' : c.status === 'staff' ? 'Em atendimento. O robô está pausado.' : c.status === 'done' ? 'Atendimento encerrado.' : c.status === 'bot' ? 'O robô está cuidando desta conversa.' : 'A equipe responde pelo celular ou pelo WhatsApp Web.';
 
   $('#sheetName').textContent = c.name;
   const sm = $('#sheetMsgs'); sm.replaceChildren();
   c.msgs.forEach(m => {
     const b = el('div', 'wa ' + (m.from === 'client' ? 'bot' : 'me'));
     if (m.from === 'bot') b.append(el('em', '', 'Robô'));
-    if (m.rx) b.append(rxCard()); else b.append(document.createTextNode(m.text));
-    sm.append(b);
+    if (m.rx) b.append(rxCard());
+    if (m.text) rich(b, m.text);
+    b.append(stamp(m, m.from !== 'client')); sm.append(b);
   });
   const q = $('#quick'); q.replaceChildren();
-  QUICK.forEach(t => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => staffSays(t); q.append(b); });
+  QUICK.filter((t, i) => i || c.msgs.some(m => m.rx)).forEach(t => { const b = el('button', '', t === STAFF_LINE ? 'Receita conferida, posso entregar?' : t); b.type = 'button'; b.onclick = () => staffSays(t); q.append(b); });
 
   const d = $('#detail'); d.replaceChildren();
   const close = el('button', 'btn close-detail', 'Fechar'); close.type = 'button'; close.onclick = () => { S.detail = false; render(); }; d.append(close);
-  const card = el('div', 'card'); card.append(el('h4', '', 'Triagem'));
-  const rows = [['Cliente', c.name], ['Telefone', c.phone], ['Assunto', c.type ? TYPE[c.type][0] : '—']];
-  if (c.item) rows.push(['Produto', c.item]);
-  rows.forEach(([a, b]) => { const r = el('div', 'row'); r.append(el('span', '', a), el('strong', '', b)); card.append(r); });
-  d.append(card);
-  if (c.msgs.some(m => m.rx)) {
-    const rc = el('div', 'card'); rc.append(el('h4', '', 'Receita enviada'), rxCard()); d.append(rc);
+  const row = (a, b) => { const r = el('div', 'row'); r.append(el('span', '', a), el('strong', '', b)); return r; };
+  const card = (t, ...k) => { const x = el('div', 'card'); x.append(el('h4', '', t), ...k); d.append(x); };
+  const hasRx = c.msgs.some(m => m.rx);
+  if (c.items.length || hasRx) {
+    const rows = c.items.map(p => row(p.name, p.price ? brl(p.price) : 'a confirmar'));
+    if (hasRx) rows.push(row('Item da receita', 'a conferir'));
+    const sum = c.items.reduce((a, p) => a + (p.price || 0), 0);
+    if (sum) { const t = row('Subtotal', brl(sum)); t.classList.add('total'); rows.push(t); }
+    card('Pedido organizado pelo robô', ...rows);
+  }
+  if (hasRx) {
+    card('Receita enviada', rxCard());
     d.append(el('p', 'note', 'Conferência obrigatória da farmacêutica. A foto é apagada automaticamente em até 30 dias.'));
   }
+  card('Cliente', row('Nome', c.name), row('Telefone', c.phone), row('Assunto', c.type ? TYPE[c.type][0] : '—'));
+  if (c.log.length) { const ol = el('ol', 'log'); c.log.forEach(([h, t]) => { const li = el('li'); li.append(el('span', '', h), el('b', '', t)); ol.append(li); }); card('Andamento', ol); }
   d.append(el('p', 'note', 'O robô não indica medicamentos nem libera controlados ou antibióticos. Isso fica sempre com a equipe.'));
-  d.append(el('p', 'note phase', 'Fase 2: com a integração ao sistema da Trier, preço e estoque aparecem aqui automaticamente, assim que a Trier liberar o acesso.'));
 }
 function renderSurvey() {
   const s = S.surveys, avg = s.reduce((a, x) => a + x.rating, 0) / s.length, low = s.filter(x => x.rating <= 3).length;
@@ -610,28 +783,29 @@ function renderSurvey() {
   });
   const list = $('#ratings'); list.replaceChildren();
   s.forEach(x => {
-    const r = el('div', 'rating'), left = el('div');
+    const r = el('div', 'rating' + (x.when === 'Agora' ? ' fresh' : '')), left = el('div');
     const who = el('strong', '', x.name + ' '); who.append(el('small', '', '· ' + x.when));
     left.append(who, el('div', '', x.comment));
     const right = el('div');
-    const st = el('div', 'stars', '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating)); st.setAttribute('aria-label', `Nota ${x.rating} de 5`);
+    const st = el('div', 'stars', '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating)); st.setAttribute('role', 'img'); st.setAttribute('aria-label', `Nota ${x.rating} de 5`);
     right.append(st, el('span', 'tag done', 'Convite ao Google enviado'));
     if (x.rating <= 3) right.append(el('span', 'tag rec', 'Alerta: falar com o cliente'));
     r.append(left, right); list.append(r);
   });
 }
 function render() {
-  const [n, text, target] = guide();
-  $('#guideStep').textContent = `Passo ${n} de 5`;
-  $('#guideText').textContent = text;
+  const [text, target] = guide();
+  if ($('#guideText').textContent !== text) $('#guideText').textContent = text;
   $('#guideGo').textContent = target === 'client' ? 'Ver cliente →' : 'Ver farmácia →';
   $('#guideGo').hidden = target === S.side;
+  $('#play').textContent = !sim ? (live().msgs.length ? '▶ Assistir de novo' : '▶ Assistir à conversa') : sim.paused ? '▶ Continuar' : '❚❚ Pausar';
+  const st = $('#steps'); st.hidden = !sim;
+  if (sim) st.replaceChildren(...STEPS.map((t, i) => { const li = el('li', i < sim.step ? 'past' : '', t); if (i === sim.step) li.setAttribute('aria-current', 'step'); return li; }));
 
   $('#stage').dataset.side = S.side;
   document.querySelectorAll('[role=tab]').forEach(t => {
     const on = t.dataset.side === S.side;
-    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-    t.querySelector('.dot').hidden = on || S.seen[t.dataset.side];
+    t.setAttribute('aria-selected', on); t.querySelector('.dot').hidden = on || S.seen[t.dataset.side];
   });
 
   renderPhone();
@@ -643,7 +817,7 @@ function render() {
   $('#inbox').classList.toggle('show-detail', S.detail);
   renderQueue(); renderChat(); renderSurvey();
   $('#sheet').hidden = !S.sheet;
-  if (S.sheet) $('#sheetMsgs').scrollTop = $('#sheetMsgs').scrollHeight;
+  if (S.sheet) atEnd($('#sheetMsgs'));
 }
 reset();
 </script>
