@@ -1,7 +1,7 @@
 /**
  * Abertura (a da versão anterior, com a cápsula de vidro da hero). Ver o bloco "Abertura" em app.css.
  * 1. A cápsula fechada carrega (00% -> 100%) enquanto chegam as fontes, as metades e o pôster do hero.
- * 2. Em 100%, as metades se afastam e abrem uma janela (máscara SVG acompanhando quadro a quadro)
+ * 2. Em 100%, as metades se afastam e abrem uma janela (cortina de painéis movidos por transform, sem repintar a tela)
  *    que mostra o próprio site ao vivo, um pouco afastado, dentro da cápsula.
  * 3. A janela cresce até cobrir a tela, as metades saem pelas bordas e o site volta a 100%.
  *
@@ -19,6 +19,9 @@ const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
 const easeInOutCubic = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const easeInOutQuart = (x: number) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2);
+
+/** lado do canto da cortina no app.css (.preloader__curtain b) */
+const CORNER = 384;
 
 /** contagem mínima e espera máxima pelos arquivos (ms) */
 const MIN_LOAD = 820;
@@ -54,8 +57,8 @@ export function initPreloader(onOpen: () => void): Promise<void> {
   const rightEl = el.querySelector<HTMLElement>('[data-cap-right]');
   const shadowEl = el.querySelector<HTMLElement>('[data-cap-shadow]');
   const rimEl = el.querySelector<HTMLElement>('[data-portal-rim]');
-  const holeEl = el.querySelector<SVGRectElement>('[data-portal-hole]');
-  const maskSvg = el.querySelector<SVGSVGElement>('[data-portal-svg]');
+  const panels = [...el.querySelectorAll<HTMLElement>('[data-curtain] i')];
+  const corners = [...el.querySelectorAll<HTMLElement>('[data-curtain] b')];
   const capStage = el.querySelector<HTMLElement>('[data-cap-stage]');
 
   return new Promise<void>((resolve) => {
@@ -72,7 +75,7 @@ export function initPreloader(onOpen: () => void): Promise<void> {
     // cápsula deitada (tablet, desktop, celular deitado) ou em pé: a mesma regra do app.css
     const wide = window.matchMedia('(min-width: 768px), (orientation: landscape)');
     // a tela útil é a da própria abertura: window.innerWidth conta a barra de rolagem, e a altura em
-    // vh ignora a barra do navegador no tablet. Tudo (máscara, cápsula e janela) usa esta medida.
+    // vh ignora a barra do navegador no tablet. Tudo (cortina, cápsula e janela) usa esta medida.
     const view = () => ({ vw: el.clientWidth, vh: el.clientHeight });
 
     const imgWait = (img: HTMLImageElement | null) =>
@@ -92,40 +95,43 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       new Promise<void>((res) => window.setTimeout(res, MAX_WAIT)),
     ]).then(() => (assetsReady = true));
 
-    // a viewBox da máscara acompanha a tela em pixels reais
     const startW = view().vw;
-    const syncSvgBox = () => {
-      const { vw, vh } = view();
-      maskSvg?.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    const onResize = () => {
       // tablet girado no meio da abertura: as medidas não valem mais, entra direto no site
-      if (phase === 'opening' && Math.abs(vw - startW) > 40) skip();
+      if (phase === 'opening' && Math.abs(view().vw - startW) > 40) skip();
     };
-    syncSvgBox();
-    window.addEventListener('resize', syncSvgBox, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
 
     // o site espera atrás da máscara, um pouco afastado dentro da cápsula
     if (shell) {
       shell.style.transformOrigin = `50% ${originY}px`;
       shell.style.transform = 'scale(0.84)';
+      // até o fim da abertura o site é uma camada só: sem isto ele inteiro era repintado a cada quadro
+      shell.style.willChange = 'transform';
     }
 
     const setPortal = (x: number, y: number, w: number, h: number, r: number, rim: number) => {
-      if (holeEl) {
-        holeEl.setAttribute('x', x.toFixed(1));
-        holeEl.setAttribute('y', y.toFixed(1));
-        holeEl.setAttribute('width', Math.max(0, w).toFixed(1));
-        holeEl.setAttribute('height', Math.max(0, h).toFixed(1));
-        holeEl.setAttribute('rx', Math.max(0, r).toFixed(1));
-        holeEl.setAttribute('ry', Math.max(0, r).toFixed(1));
-      }
-      if (rimEl) {
+      const { vw, vh } = view();
+      const x2 = x + Math.max(0, w);
+      const y2 = y + Math.max(0, h);
+      // cada painel é do tamanho da tela e encosta num lado da janela: esquerda, direita, cima, baixo
+      const at = [[x - vw, 0], [x2, 0], [0, y - vh], [0, y2]];
+      panels.forEach((p, i) => (p.style.transform = `translate3d(${at[i][0].toFixed(1)}px, ${at[i][1].toFixed(1)}px, 0)`));
+      // os cantos côncavos arredondam a janela no mergulho (1 px por baixo dos painéis, para não abrir fresta)
+      const k = r / CORNER;
+      const c = [[x - 1, y - 1, 1, 1], [x2 + 1, y - 1, -1, 1], [x - 1, y2 + 1, 1, -1], [x2 + 1, y2 + 1, -1, -1]];
+      corners.forEach((p, i) => {
+        p.style.transform = `translate3d(${c[i][0].toFixed(1)}px, ${c[i][1].toFixed(1)}px, 0) scale(${(k * c[i][2]).toFixed(4)}, ${(k * c[i][3]).toFixed(4)})`;
+        p.style.opacity = r > 0.5 ? '1' : '0';
+      });
+      if (rimEl && (rim > 0 || rimEl.style.opacity !== '0')) {
         // posição por transform (não conta como deslocamento de layout no CLS); só o tamanho muda
         Object.assign(rimEl.style, {
           transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`,
           width: `${Math.max(0, w).toFixed(1)}px`,
           height: `${Math.max(0, h).toFixed(1)}px`,
           borderRadius: `${Math.max(0, r).toFixed(1)}px`,
-          opacity: rim.toFixed(3),
+          opacity: rim > 0 ? rim.toFixed(3) : '0',
         });
       }
     };
@@ -134,11 +140,12 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       if (finished) return;
       finished = true;
       window.cancelAnimationFrame(raf);
-      window.removeEventListener('resize', syncSvgBox);
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('keydown', skip);
       if (shell) {
         shell.style.transform = '';
         shell.style.transformOrigin = '';
+        shell.style.willChange = '';
       }
       open();
       el.remove();
@@ -206,7 +213,7 @@ export function initPreloader(onOpen: () => void): Promise<void> {
 
       // a janela (faixa reta -> círculo) acompanha as metades
       const r = (Math.min(portalW, portalH) * 0.5) * clamp01(pDive * 2.2);
-      const rim = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 1.45));
+      const rim = clamp01((pSplit - 0.08) * 1.6) * (1 - clamp01(pDive * 6)); // some logo: sombra interna em tela cheia é cara
       if (phone) setPortal(cx - portalW * 0.5, centerAlong - portalH * 0.5, portalW, portalH, r, rim);
       else {
         const pcy = cy + (vh * 0.5 - cy) * pDive;

@@ -51,7 +51,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 
 - **Abertura em cápsula (`src/ui/preloader.ts`):** a cápsula de vidro do topo aparece fechada enquanto o site carrega. Depois abre ao meio e mostra o site por dentro, e essa janela cresce até ocupar a tela. Um toque ou uma tecla pula a abertura. Ela também não aparece em visitas repetidas, com movimento reduzido ou sem JavaScript.
 - **Barra de cima e header flutuante (`src/ui/status.ts`, `src/ui/nav.ts`):** mostram se a loja está aberta naquele minuto (fuso `America/Fortaleza`), o telefone e o endereço. O header em pílula marca a seção atual e vira um menu em folha no celular.
-- **Topo com cápsula 3D (`src/fx/hero3d.ts`):** a cápsula de vidro verde-menta, cheia de grânulos, é feita em Three.js e reage ao mouse e à rolagem. A cena só é montada quando um Web Worker (`src/scene/gpuProbe.worker.ts`) confirma que existe placa de vídeo. Sem GPU, a página mostra um pôster WebP idêntico ao primeiro quadro, sem salto de layout.
+- **Topo com cápsula 3D (`src/fx/hero3d.ts`):** a cápsula de vidro verde-menta, cheia de grânulos, é feita em Three.js e reage ao mouse e à rolagem. A cena só é montada quando um Web Worker (`src/scene/gpuProbe.worker.ts`) confirma que existe placa de vídeo. Sem GPU, a página mostra um pôster WebP idêntico ao primeiro quadro, sem salto de layout. Em tablets e celulares a mesma cápsula vem em camadas prontas (`src/fx/heroLite.ts`), movidas só por `transform` e `opacity`: ela abre com a rolagem sem carregar o Three.js.
 - **Serviços em blocos:** pedido pelo WhatsApp com uma conversa de exemplo, Farmácia Popular, atenção farmacêutica, mapa e prateleira. Acima deles passa uma faixa de LED com status, nota do Google e entrega grátis. Abaixo, um carrossel com os 10 laboratórios (`public/labs/`).
 - **Farmácia Popular:** bloco vermelho em que o texto se acende conforme a leitura. Traz as indicações gratuitas e abas acessíveis com os documentos para medicamentos, fraldas, absorventes e procuração.
 - **Como pedir:** três passos que avançam junto com uma conversa de WhatsApp de exemplo.
@@ -186,6 +186,7 @@ Os scripts de render usam `puppeteer-core` e o Chrome instalado. Os de 3D só ro
 ```bash
 npm i --no-save puppeteer-core
 node scripts/render-hero-poster.mjs        # pôster do topo (public/3d/hero-pill-*.webp)
+node scripts/render-hero-layers.mjs        # camadas da cápsula para tablet e celular (public/3d/hero-cap-*.webp etc.)
 node scripts/render-preloader-capsule.mjs  # metades da abertura (public/preloader/)
 node scripts/render-3d-assets.mjs          # objetos 3D das seções (public/3d/)
 node scripts/render-og.mjs                 # og.jpg e og-square.jpg

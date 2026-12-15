@@ -631,7 +631,7 @@ html {
    1. Estúdio claro com a cápsula fechada no meio (deitada no desktop, em pé no celular),
       o logo, a barra e a contagem. As duas metades são renders da cena 3D da hero
       (scripts/render-preloader-capsule.mjs): tampa menta e corpo de vidro com grãos.
-   2. Em 100%, as metades se afastam e abrem uma janela em forma de pílula (máscara SVG):
+   2. Em 100%, as metades se afastam e abrem uma janela (cortina de painéis):
       o site aparece ao vivo lá dentro, um pouco afastado.
    3. A janela cresce até a tela inteira, as metades saem pelas bordas e o site chega a 100%.
    Uma vez por sessão; some com movimento reduzido. Clique, toque ou tecla pula.
@@ -668,20 +668,43 @@ html:not(.js) .preloader,
     visibility: hidden;
   }
 }
-.site-shell {
-  will-change: transform;
-}
-html.is-loaded .site-shell {
-  will-change: auto;
-}
-.preloader__mask-svg {
+.preloader__curtain {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: block;
+  pointer-events: none;
+}
+/* cor lisa: painel sem textura não gasta memória de vídeo */
+.preloader__curtain i,
+.preloader__curtain b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.preloader__curtain i {
   width: 100%;
   height: 100%;
+  background: #f2f6f3;
+}
+.preloader__curtain b {
+  width: 384px; /* CORNER no preloader.ts */
+  height: 384px;
+  opacity: 0;
+  background: radial-gradient(circle at 100% 100%, transparent 383px, #f2f6f3 384px);
+  transform-origin: 0 0;
+}
+/* luz de estúdio do carregamento; some quando a cápsula começa a abrir */
+.preloader__studio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(64% 64% at 50% 44%, #f8faf7 0%, #f1f5f2 55%, #e5ede9 100%);
+  transition: opacity 0.16s linear;
   pointer-events: none;
+}
+.preloader.is-opening .preloader__studio {
+  opacity: 0;
 }
 /* sombra interna da cavidade em volta da janela */
 .preloader__rim {
@@ -1141,6 +1164,57 @@ html.is-loaded .site-shell {
 .hero.is-3d .hero__poster {
   opacity: 0;
 }
+/* tablet e celular: a cápsula em camadas prontas (src/fx/heroLite.ts), por baixo do pôster enquanto ele sai */
+.hero.is-lite .hero__canvas {
+  display: none;
+}
+.hero.is-lite .hero__poster {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+.hero-lite {
+  position: absolute;
+  inset: 0;
+}
+.hero-lite.is-awake {
+  animation: lite-float 3.5s ease-in-out 300ms infinite alternate;
+}
+@keyframes lite-float {
+  to {
+    transform: translateY(-9px);
+  }
+}
+.hero-lite img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform, opacity;
+}
+.hero-lite .hero-lite__glass-empty {
+  opacity: 0.5; /* o vidro vazio deixa ver o fundo */
+}
+/* a nuvem de grânulos foi renderizada numa caixa 2x maior que a da cápsula */
+.hero-lite .hero-lite__cloud {
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  opacity: 0;
+}
+@media (hover: none), (pointer: coarse) {
+  .hero__poster,
+  .preloader__half {
+    filter: none;
+  }
+  /* desfoque ao vivo sob a barra pesa em cada quadro de rolagem */
+  .nav__bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+}
 .hero__word {
   position: relative;
   z-index: var(--z-content);
@@ -1436,10 +1510,52 @@ html.is-loaded .site-shell {
 }
 .mini-chat {
   display: grid;
-  gap: 8px;
   width: min(100%, 380px);
   margin-block: auto;
   padding-block: 28px;
+}
+.mini-chat__set {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+html:not(.js) .mini-chat__set + .mini-chat__set {
+  display: none;
+}
+.mini-chat__dots {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--ink);
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: right bottom;
+  transition: opacity 180ms ease, transform 260ms var(--ease-out);
+}
+.mini-chat__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--on-dark);
+}
+.mini-chat__dots.is-on {
+  opacity: 1;
+  transform: none;
+}
+.mini-chat__dots.is-on i {
+  animation: typing 1s ease-in-out infinite;
+}
+.mini-chat__dots i:nth-child(2) {
+  animation-delay: 0.15s !important;
+}
+.mini-chat__dots i:nth-child(3) {
+  animation-delay: 0.3s !important;
 }
 .mini-chat__b {
   justify-self: start;
@@ -1473,9 +1589,14 @@ html.is-loaded .site-shell {
   opacity: 0;
   transform: translateY(10px) scale(0.96);
   transform-origin: left bottom;
+  transition: opacity 260ms ease, transform 480ms var(--ease-out);
 }
 .js [data-mini-chat] .mini-chat__b--out {
   transform-origin: right bottom;
+}
+.js [data-mini-chat] .mini-chat__b.is-on {
+  opacity: 1;
+  transform: none;
 }
 
 .tile--fp {
@@ -1630,6 +1751,8 @@ html.is-loaded .site-shell {
   background: var(--red-600);
   transform: rotate(-45deg);
   box-shadow: 0 8px 14px -6px rgba(198, 36, 43, 0.7);
+}
+.tile.is-live .pin {
   animation: bob 2.6s var(--ease-in-out) infinite;
 }
 .pin span {
@@ -1695,6 +1818,11 @@ html.is-loaded .site-shell {
     min-height: 220px;
     padding: 18px;
   }
+  .cards {
+    --fan-2: 10px;
+    --fan-3: 18px;
+    --fan-r: 10deg;
+  }
   .tile--care .tile__text,
   .tile--route .tile__text {
     font-size: var(--fs-12);
@@ -1702,6 +1830,154 @@ html.is-loaded .site-shell {
   .tile__title {
     font-size: var(--fs-20);
   }
+}
+
+/* ---------- Serviços em movimento ----------
+   Um gesto por cartão, só com transform e opacity e só com o cartão na tela (.is-live, em motion.ts). */
+.route__v {
+  offset-path: path('M14 96 C 56 96, 58 30, 104 34 S 158 92, 206 26');
+  offset-rotate: 0deg;
+  offset-distance: 46%;
+  fill: var(--ink);
+}
+.route__v path {
+  fill: var(--white);
+}
+.route__v .route__w {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tile__seal,
+.tile__ico {
+  position: relative;
+}
+.pin-ring {
+  position: absolute;
+  left: 76%;
+  top: 58%;
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  border-radius: 50%;
+  border: 2px solid var(--green-500);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile.is-live .route__v {
+    animation: route-go 6s var(--ease-in-out) infinite;
+  }
+  .tile.is-live .route__b {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: route-home 6s var(--ease-out) infinite;
+  }
+  .tile.is-live .pin-ring {
+    animation: pin-ring 2.6s var(--ease-out) infinite;
+  }
+  .tile.is-live .tile__seal {
+    animation: seal 5s ease-in-out infinite;
+  }
+  .tile.is-live .tile__ico svg {
+    animation: care-beat 3.2s var(--ease-in-out) infinite;
+  }
+  .tile__ico::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--green-500);
+    opacity: 0;
+    z-index: -1;
+  }
+  .tile.is-live .tile__ico::after {
+    animation: care-ring 3.2s var(--ease-out) infinite;
+  }
+  .tile.is-live .week i {
+    animation: week-wave 4.2s var(--ease-in-out) 1.4s infinite;
+  }
+  .week li:nth-child(2) i { animation-delay: 1.5s !important; }
+  .week li:nth-child(3) i { animation-delay: 1.6s !important; }
+  .week li:nth-child(4) i { animation-delay: 1.7s !important; }
+  .week li:nth-child(5) i { animation-delay: 1.8s !important; }
+  .week li:nth-child(6) i { animation-delay: 1.9s !important; }
+  .week li:nth-child(7) i { animation-delay: 2s !important; }
+  .tile.is-live .cards i:nth-child(2) {
+    animation: fan-2 5.4s var(--ease-in-out) 1s infinite;
+  }
+  .tile.is-live .cards i:nth-child(3) {
+    animation: fan-3 5.4s var(--ease-in-out) 1s infinite;
+  }
+  .tile--shelf.is-live .chip {
+    animation: chip-hop 7.5s var(--ease-in-out) 1s infinite;
+  }
+  .tile--shelf .chip:nth-child(2) { animation-delay: 1.25s !important; }
+  .tile--shelf .chip:nth-child(3) { animation-delay: 1.5s !important; }
+  .tile--shelf .chip:nth-child(4) { animation-delay: 1.75s !important; }
+  .tile--shelf .chip:nth-child(5) { animation-delay: 2s !important; }
+  /* resposta ao toque nos cartões que não são link */
+  .tile.is-poked .tile__copy {
+    animation: poke 500ms var(--ease-out);
+  }
+  .tile.is-poked .route,
+  .tile.is-poked .week,
+  .tile.is-poked .cards,
+  .tile.is-poked .tile__ico,
+  .tile.is-poked .chips {
+    animation: poke-art 900ms var(--ease-out);
+  }
+}
+@keyframes route-go {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  66%, 86% { offset-distance: 84%; opacity: 1; }
+  94%, 100% { offset-distance: 84%; opacity: 0; }
+}
+@keyframes route-home {
+  0%, 62% { transform: scale(1); }
+  70% { transform: scale(1.35); }
+  82%, 100% { transform: scale(1); }
+}
+@keyframes pin-ring {
+  0% { transform: scale(0.2); opacity: 0.7; }
+  80%, 100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes seal {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg) scale(1.05); }
+}
+@keyframes care-beat {
+  0%, 30%, 100% { transform: scale(1); }
+  10% { transform: scale(1.28); }
+  18% { transform: scale(1.04); }
+  24% { transform: scale(1.2); }
+}
+@keyframes care-ring {
+  0% { transform: scale(1); opacity: 0.4; }
+  45%, 100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes week-wave {
+  0%, 24%, 100% { transform: scaleY(1); }
+  12% { transform: scaleY(0.62); }
+}
+@keyframes fan-2 {
+  0%, 20%, 90%, 100% { transform: rotate(-8deg) translateX(14px); }
+  42%, 68% { transform: rotate(8deg) translateX(var(--fan-2, 28px)); }
+}
+@keyframes fan-3 {
+  0%, 20%, 90%, 100% { transform: rotate(-16deg) translateX(28px); }
+  42%, 68% { transform: rotate(var(--fan-r, 16deg)) translateX(var(--fan-3, 48px)); }
+}
+@keyframes chip-hop {
+  0%, 9%, 100% { transform: none; }
+  4.5% { transform: translateY(-6px); }
+}
+@keyframes poke {
+  40% { transform: translateY(-5px); }
+}
+@keyframes poke-art {
+  25% { transform: scale(1.09) rotate(-2deg); }
+  55% { transform: scale(0.98) rotate(1deg); }
 }
 
 /* ---------- Marquee de laboratórios ---------- */
