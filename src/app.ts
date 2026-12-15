@@ -46,7 +46,7 @@ pageColors();
 initProgress();
 document.documentElement.classList.add('is-ready');
 
-/* ---------- Cápsula do hero em tablet e celular: imagens prontas, sem WebGL ---------- */
+/* ---------- Cápsula do hero em aparelho com pouca memória: imagens prontas, sem WebGL ---------- */
 
 async function bootLite(hero: HTMLElement, art: HTMLElement) {
   await introDone;
@@ -57,7 +57,7 @@ async function bootLite(hero: HTMLElement, art: HTMLElement) {
   scene.wake();
 }
 
-/* ---------- Cena 3D do hero (computador): só com GPU de verdade, sem "economia de dados" e sem movimento reduzido ---------- */
+/* ---------- Cena 3D do hero: só com GPU de verdade, sem "economia de dados" e sem movimento reduzido ---------- */
 
 function hasRealGpu(): Promise<boolean> {
   return new Promise((resolve) => {
