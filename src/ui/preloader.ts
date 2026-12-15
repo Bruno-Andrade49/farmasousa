@@ -68,6 +68,12 @@ export function initPreloader(onOpen: () => void): Promise<void> {
     // o nome FarmaSousa aparece dentro da janela (como na versão anterior) e desliza para o lugar no mergulho
     let originY = window.innerHeight * 0.42;
     let lift = 0;
+    let wordW = 0;
+    // cápsula deitada (tablet, desktop, celular deitado) ou em pé: a mesma regra do app.css
+    const wide = window.matchMedia('(min-width: 768px), (orientation: landscape)');
+    // a tela útil é a da própria abertura: window.innerWidth conta a barra de rolagem, e a altura em
+    // vh ignora a barra do navegador no tablet. Tudo (máscara, cápsula e janela) usa esta medida.
+    const view = () => ({ vw: el.clientWidth, vh: el.clientHeight });
 
     const imgWait = (img: HTMLImageElement | null) =>
       !img || img.complete
@@ -87,7 +93,13 @@ export function initPreloader(onOpen: () => void): Promise<void> {
     ]).then(() => (assetsReady = true));
 
     // a viewBox da máscara acompanha a tela em pixels reais
-    const syncSvgBox = () => maskSvg?.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+    const startW = view().vw;
+    const syncSvgBox = () => {
+      const { vw, vh } = view();
+      maskSvg?.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+      // tablet girado no meio da abertura: as medidas não valem mais, entra direto no site
+      if (phase === 'opening' && Math.abs(vw - startW) > 40) skip();
+    };
     syncSvgBox();
     window.addEventListener('resize', syncSvgBox, { passive: true });
 
@@ -142,12 +154,12 @@ export function initPreloader(onOpen: () => void): Promise<void> {
     const opening = (now: number) => {
       if (finished) return;
       const t = now - openStart;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const phone = vw < 768;
+      const { vw, vh } = view();
+      const phone = !wide.matches;
       const cx = vw * 0.5;
-      const cy = vh * (phone ? 0.43 : 0.51);
       const stage = capStage?.getBoundingClientRect();
+      // o centro da janela é o centro da cápsula na tela, seja qual for a unidade do CSS
+      const cy = stage ? stage.top + stage.height / 2 : vh * (phone ? 0.43 : 0.51);
       const pSplit = easeInOutCubic(clamp01(t / SPLIT_END));
       const pDive = easeInOutQuart(clamp01((t - HOLD_END) / (DIVE_END - HOLD_END)));
       const maxDia = Math.hypot(vw, vh) + 48;
@@ -158,28 +170,33 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       const len = stage ? (phone ? stage.height : stage.width) : phone ? 300 : 440;
       const dia = stage ? (phone ? stage.width : stage.height) : len * 0.452;
       const mid = stage ? (phone ? stage.top + stage.height / 2 : stage.left + stage.width / 2) : phone ? cy : cx;
-      const peekHalf = phone ? Math.min(vh * 0.27, Math.max(len * 0.56, 138)) : Math.min(vw * 0.36, Math.max(len * 0.68, 150));
+      const peekHalf = phone ? Math.min(vh * 0.27, Math.max(len * 0.56, 138)) : Math.min(vw * 0.5 - len * 0.5 - 12, Math.max(len * 0.68, 150));
       const split = peekHalf * pSplit;
-      const shift = split + (phone ? vh * 0.62 : vw * 0.68) * pDive;
-      const capEdge = mid + (CAP_EDGE - 0.5) * len - shift - 3;
-      const glassEdge = mid + (GLASS_EDGE - 0.5) * len + shift + 2;
+      const capEdge = mid + (CAP_EDGE - 0.5) * len - split - 3;
+      const glassEdge = mid + (GLASS_EDGE - 0.5) * len + split + 2;
       const gapLen = Math.max(0, glassEdge - capEdge);
       const gapMid = (capEdge + glassEdge) / 2;
       const along = gapLen + (maxDia - gapLen) * pDive;
-      const across = dia * GLASS_DIA + (maxDia - dia * GLASS_DIA) * pDive;
+      // primeiro estica no comprimento e só depois engorda: a janela não aparece por trás das metades
+      const across = dia * GLASS_DIA + (maxDia - dia * GLASS_DIA) * Math.pow(pDive, 1.6);
       const centerAlong = gapMid + ((phone ? vh * 0.5 : cx) - gapMid) * pDive;
       const portalW = phone ? across : along;
       const portalH = phone ? along : across;
 
       // as metades (no eixo da cápsula: esquerda/direita, que no celular girado vira cima/baixo)
+      // no mergulho cada metade vai presa à sua ponta da janela até sair da tela
       const scale = 1 + 0.44 * pDive;
+      const capShift = centerAlong - along / 2 + 3 - mid - (CAP_EDGE - 0.5) * len * scale;
+      const glassShift = centerAlong + along / 2 - 2 - mid - (GLASS_EDGE - 0.5) * len * scale;
+      const capX = pDive > 0 ? capShift : -split;
+      const glassX = pDive > 0 ? glassShift : split;
       const fade = 1 - clamp01((pDive - 0.35) / 0.55);
       if (leftEl) {
-        leftEl.style.transform = `translate3d(${(-shift).toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+        leftEl.style.transform = `translate3d(${capX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
         leftEl.style.opacity = fade.toFixed(3);
       }
       if (rightEl) {
-        rightEl.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+        rightEl.style.transform = `translate3d(${glassX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
         rightEl.style.opacity = fade.toFixed(3);
       }
       if (shadowEl) {
@@ -197,7 +214,13 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       }
 
       // o site lá dentro chega perto (0,85 -> 1) e o nome sai do centro da janela para o lugar dele
-      if (shell) shell.style.transform = `translateY(${(-lift * (1 - pDive)).toFixed(1)}px) scale(${(0.85 + 0.04 * pSplit + 0.11 * pDive).toFixed(4)})`;
+      // no tablet e no desktop o nome inteiro cabe na janela aberta, sem cortar as pontas
+      const gapOpen = 2 * peekHalf - (CAP_EDGE - GLASS_EDGE) * len;
+      const peek = phone || !wordW ? 0.89 : Math.min(0.89, Math.max(0.4, (gapOpen * 0.88) / wordW));
+      const zoom = peek - 0.04 * (1 - pSplit) + (1 - peek) * pDive;
+      // a janela fica um pouco à esquerda do meio da tela (a emenda não é central): o nome acompanha
+      const slide = phone ? 0 : (gapMid - cx) * (1 - pDive);
+      if (shell) shell.style.transform = `translate(${slide.toFixed(1)}px, ${(-lift * (1 - pDive)).toFixed(1)}px) scale(${zoom.toFixed(4)})`;
       if (t >= DIVE_END) return cleanup();
       raf = window.requestAnimationFrame(opening);
     };
@@ -213,7 +236,9 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       if (shell && word) {
         const r = word.getBoundingClientRect();
         const y = (r.top + r.height / 2 - originY) / 0.84 + originY;
-        const cy = window.innerHeight * (window.innerWidth < 768 ? 0.43 : 0.51);
+        const box = capStage?.getBoundingClientRect();
+        const cy = box ? box.top + box.height / 2 : view().vh * 0.5;
+        wordW = r.width / 0.84;
         originY = y;
         lift = y - cy;
         shell.style.transformOrigin = `50% ${y.toFixed(1)}px`;

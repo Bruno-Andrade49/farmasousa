@@ -724,9 +724,10 @@ html.is-loaded .site-shell {
   animation: none;
   transform: translate(-50%, -50%) rotate(90deg);
 }
-@media (min-width: 768px) {
+/* deitada em tela larga e também no celular deitado, onde ela em pé não cabe (o preloader.ts usa a mesma regra) */
+@media (min-width: 768px), (orientation: landscape) {
   .preloader__capsule-box {
-    top: 51vh;
+    top: 51svh; /* svh, como no celular: com vh a barra do navegador do tablet descia a cápsula */
     width: clamp(256px, 38vw, 500px);
     transform: translate(-50%, -50%);
     animation-name: cap-idle;
@@ -782,14 +783,20 @@ html.is-loaded .site-shell {
     opacity 0.28s ease,
     transform 0.34s var(--ease-out);
 }
-@media (min-width: 768px) {
+@media (min-width: 768px), (orientation: landscape) {
   .preloader__shadow {
     display: block;
   }
   .preloader__meta {
     bottom: auto;
-    top: calc(51vh + clamp(96px, 10.5vw, 138px));
+    top: calc(51svh + clamp(96px, 10.5vw, 138px));
     gap: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  .preloader__meta {
+    top: calc(51svh + 74px);
+    gap: 8px;
   }
 }
 .preloader.is-opening .preloader__meta {
