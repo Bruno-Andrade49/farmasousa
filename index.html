@@ -248,20 +248,12 @@
          carrega, abre ao meio e mostra o site por dentro; o portal cresce até a tela inteira.
          Estilo no bloco "Abertura" de app.css; a sequência em src/ui/preloader.ts -->
     <div class="preloader" data-preloader aria-hidden="true">
-      <svg class="preloader__mask-svg" data-portal-svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="studioBg" cx="50%" cy="44%" r="64%">
-            <stop offset="0%" stop-color="#f8faf7" />
-            <stop offset="55%" stop-color="#f1f5f2" />
-            <stop offset="100%" stop-color="#e5ede9" />
-          </radialGradient>
-          <mask id="capsule-portal-mask">
-            <rect width="100%" height="100%" fill="#ffffff" />
-            <rect data-portal-hole x="720" y="414" width="0" height="0" rx="0" ry="0" fill="#000000" />
-          </mask>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#studioBg)" mask="url(#capsule-portal-mask)" />
-      </svg>
+      <!-- cortina: quatro painéis e quatro cantos em volta da janela, movidos só por transform -->
+      <div class="preloader__curtain" data-curtain>
+        <i></i><i></i><i></i><i></i>
+        <b></b><b></b><b></b><b></b>
+      </div>
+      <div class="preloader__studio"></div>
       <div class="preloader__rim" data-portal-rim></div>
       <div class="preloader__stage">
         <div class="preloader__capsule-box" data-cap-stage>
@@ -397,9 +389,18 @@
               <a class="tile__hit" data-wa href="https://wa.me/5583988568654" target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp: mande a receita ou a lista"></a>
               <span class="tile__tag"><i class="live" aria-hidden="true"></i>Resposta na hora</span>
               <div class="mini-chat" aria-hidden="true" data-mini-chat>
-                <p class="mini-chat__b mini-chat__b--in">Tem esse? Mandei a receita.</p>
-                <p class="mini-chat__b mini-chat__b--in mini-chat__b--photo"><span></span>receita.jpg</p>
-                <p class="mini-chat__b mini-chat__b--out">Temos sim! Entrega sem taxa. Mando agora?</p>
+                <div class="mini-chat__set">
+                  <p class="mini-chat__b mini-chat__b--in">Tem esse? Mandei a receita.</p>
+                  <p class="mini-chat__b mini-chat__b--in mini-chat__b--photo"><span></span>receita.jpg</p>
+                  <p class="mini-chat__b mini-chat__b--out">Temos sim! Entrega sem taxa. Mando agora?</p>
+                  <span class="mini-chat__dots"><i></i><i></i><i></i></span>
+                </div>
+                <div class="mini-chat__set">
+                  <p class="mini-chat__b mini-chat__b--in">Tem Farmácia Popular aí?</p>
+                  <p class="mini-chat__b mini-chat__b--in">O que preciso levar?</p>
+                  <p class="mini-chat__b mini-chat__b--out">Temos sim! Documento com foto, CPF e a receita na validade.</p>
+                  <span class="mini-chat__dots"><i></i><i></i><i></i></span>
+                </div>
               </div>
               <div class="tile__copy">
                 <h3 class="tile__title">Peça pelo WhatsApp</h3>
@@ -423,6 +424,7 @@
                 <path class="route__path" d="M14 96 C 56 96, 58 30, 104 34 S 158 92, 206 26" />
                 <circle class="route__a" cx="14" cy="96" r="6" />
                 <g class="route__b"><circle cx="206" cy="26" r="11" /><path d="M201 26h10M206 21v10" /></g>
+                <g class="route__v"><circle r="15" /><path d="M-8.5 -5h9.5v8h-9.5zM1 -2h4l3 3v2h-7z" /><circle class="route__w" cx="-4.5" cy="4" r="2.3" /><circle class="route__w" cx="4" cy="4" r="2.3" /></g>
               </svg>
               <div class="tile__copy">
                 <h3 class="tile__title">Entrega grátis</h3>
@@ -456,7 +458,7 @@
 
             <li class="tile tile--map" data-tile>
               <a class="tile__hit" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer" aria-label="Como chegar: Av. 04 de Junho, 237, Centro, abre no Google Maps"></a>
-              <div class="pin" aria-hidden="true"><span></span></div>
+              <i class="pin-ring" aria-hidden="true"></i><div class="pin" aria-hidden="true"><span></span></div>
               <div class="tile__copy">
                 <h3 class="tile__title">Como chegar</h3>
                 <p class="tile__text">Av. 04 de Junho, 237 · Centro. A fachada verde de toldo vermelho.</p>

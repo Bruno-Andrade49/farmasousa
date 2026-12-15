@@ -1,7 +1,7 @@
 import { animate, inView, stagger } from 'motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, EASE, isPhone, reducedMotion } from '../lib/dom';
+import { $, $$, EASE, finePointer, isPhone, reducedMotion } from '../lib/dom';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,28 +135,13 @@ export function reveals() {
         if (RM) return;
         const delays = [0, 0.05, 0.09, 0.12, 0.16, 0.19, 0.22, 0.26];
         tiles.forEach((t, k) =>
-          animate(t, { opacity: [0, 1], transform: ['translateY(28px) scale(0.98)', 'translateY(0px) scale(1)'] }, { duration: 0.9, ease: EASE.expo, delay: delays[k] ?? 0.24 }),
+          animate(t, { opacity: [0, 1], transform: ['translateY(28px) scale(0.98)', 'translateY(0px) scale(1)'] }, { duration: 0.9, ease: EASE.expo, delay: delays[k] ?? 0.24 }).then(() => ((t as HTMLElement).style.transform = '')),
         );
         const bars = $$('.week i');
         animate(bars, { transform: ['scaleY(0)', 'scaleY(1)'] }, { duration: 0.7, ease: EASE.out, delay: stagger(0.05, { startDelay: 0.35 }) });
       },
       { margin: '0px 0px -15% 0px' },
     );
-  }
-
-  // mini conversa do tile do WhatsApp
-  const chat = $('[data-mini-chat]');
-  if (chat) {
-    const bubbles = $$('.mini-chat__b', chat);
-    inView(chat, () => {
-      if (RM) {
-        bubbles.forEach((b) => (b.style.opacity = '1'));
-        return;
-      }
-      bubbles.forEach((b, k) =>
-        animate(b, { opacity: [0, 1], transform: ['translateY(10px) scale(0.96)', 'translateY(0px) scale(1)'] }, { type: 'spring', bounce: 0.2, duration: 0.5, delay: 0.3 + k * 0.7 }),
-      );
-    });
   }
 
   // fotos da loja: revelação por clip-path
@@ -176,6 +161,81 @@ export function reveals() {
       animate(items, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] }, { duration: 0.7, ease: EASE.out, delay: stagger(0.04) });
     }, { margin: '0px 0px -10% 0px' });
   }
+}
+
+/* ---------------------------------------------------------------
+   Serviços: cada cartão tem um movimento próprio, que só roda com ele na tela (.is-live no app.css).
+   Com mouse o cartão inclina; com toque, os que não são link respondem ao dedo.
+---------------------------------------------------------------- */
+export function bentoLife() {
+  const tiles = $$<HTMLElement>('[data-tile]');
+  const chat = $('[data-mini-chat]');
+  const sets = chat ? $$<HTMLElement>('.mini-chat__set', chat) : [];
+  if (RM) {
+    if (sets[0]) $$<HTMLElement>('.mini-chat__b', sets[0]).forEach((b) => (b.style.opacity = '1'));
+    return;
+  }
+
+  tiles.forEach((tile) => {
+    inView(
+      tile,
+      () => {
+        tile.classList.add('is-live');
+        return () => tile.classList.remove('is-live');
+      },
+      { amount: 0.3 },
+    );
+    if (finePointer()) {
+      tile.addEventListener('pointermove', (e) => {
+        const r = tile.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        // cartão largo inclina menos: a borda dele anda mais
+        const k = Math.min(1, 320 / r.width) * 9;
+        tile.style.transform = `perspective(900px) rotateX(${(-y * k).toFixed(2)}deg) rotateY(${(x * k).toFixed(2)}deg) translateY(-4px)`;
+      });
+      tile.addEventListener('pointerleave', () => (tile.style.transform = ''));
+    } else if (!tile.querySelector('.tile__hit')) {
+      tile.addEventListener('click', () => {
+        tile.classList.remove('is-poked');
+        void tile.offsetWidth;
+        tile.classList.add('is-poked');
+        window.setTimeout(() => tile.classList.remove('is-poked'), 1400);
+      });
+    }
+  });
+
+  // conversa do WhatsApp: duas perguntas que se revezam, com o "digitando" antes da resposta
+  if (!chat || !sets.length) return;
+  inView(
+    chat,
+    () => {
+      let timers: number[] = [];
+      const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+      const play = (n: number) => {
+        timers = [];
+        const set = sets[n];
+        const [a, b, reply] = $$<HTMLElement>('.mini-chat__b', set);
+        const dots = $<HTMLElement>('.mini-chat__dots', set);
+        at(250, () => a.classList.add('is-on'));
+        at(1050, () => b.classList.add('is-on'));
+        at(1800, () => dots?.classList.add('is-on'));
+        at(3100, () => {
+          dots?.classList.remove('is-on');
+          reply.classList.add('is-on');
+        });
+        at(7400, () => clear(set));
+        at(7700, () => play((n + 1) % sets.length));
+      };
+      const clear = (set: HTMLElement) => $$('.is-on', set).forEach((el) => el.classList.remove('is-on'));
+      play(0);
+      return () => {
+        timers.forEach(clearTimeout);
+        sets.forEach(clear);
+      };
+    },
+    { amount: 0.3 },
+  );
 }
 
 /* ---------------------------------------------------------------

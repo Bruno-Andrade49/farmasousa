@@ -1,11 +1,11 @@
-import { $, isPhone, reducedMotion } from './lib/dom';
+import { $, isLightDevice, isPhone, reducedMotion } from './lib/dom';
 import { initSmoothScroll, jumpTo } from './lib/scroll';
 import { initStatus } from './ui/status';
 import { initNav } from './ui/nav';
 import { initProgress } from './ui/progress';
 import { initPreloader } from './ui/preloader';
 import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, initTabs } from './ui/widgets';
-import { heroIntro, heroScroll, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
+import { bentoLife, heroIntro, heroScroll, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
 
 initSmoothScroll();
@@ -39,13 +39,25 @@ const introDone = initPreloader(heroIntro).then(() => {
 });
 wordFlip();
 reveals();
+bentoLife();
 readingHighlight();
 orderStory();
 pageColors();
 initProgress();
 document.documentElement.classList.add('is-ready');
 
-/* ---------- Cena 3D do hero: só com GPU de verdade, sem "economia de dados" e sem movimento reduzido ---------- */
+/* ---------- Cápsula do hero em tablet e celular: imagens prontas, sem WebGL ---------- */
+
+async function bootLite(hero: HTMLElement, art: HTMLElement) {
+  await introDone;
+  const { mountHeroLite } = await import('./fx/heroLite');
+  scene = await mountHeroLite(art);
+  scene.setProgress(progress);
+  hero.classList.add('is-lite');
+  scene.wake();
+}
+
+/* ---------- Cena 3D do hero (computador): só com GPU de verdade, sem "economia de dados" e sem movimento reduzido ---------- */
 
 function hasRealGpu(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -74,6 +86,12 @@ async function boot3d() {
   if (!hero || !canvas) return;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (reducedMotion() || conn?.saveData) return;
+  if (isLightDevice()) {
+    const art = $('[data-hero-art]');
+    // se uma imagem não chegar, o pôster continua no lugar
+    if (art) await bootLite(hero, art).catch(() => undefined);
+    return;
+  }
   if (!(await hasRealGpu())) return;
   // a cena 3D só sobe depois que a cápsula da entrada pousou (não disputa a GPU com o voo)
   await introDone;
