@@ -975,6 +975,7 @@ html:not(.js) .preloader,
   will-change: opacity;
 }
 .has-bgfx .bento-sec,
+.has-bgfx .finale,
 .has-bgfx .order {
   background: transparent;
 }
@@ -1114,6 +1115,21 @@ html:not(.js) .preloader,
   padding: 84px var(--edge) calc(12px + env(safe-area-inset-bottom));
   overflow: hidden;
   text-align: center;
+}
+/* a passagem para os serviços (heroJourney no motion.ts): a tela da hero fica presa enquanto a cápsula
+   abre, os grânulos formam a cruz e chovem; nos últimos 85% da tela a seção seguinte já sobe por cima */
+.hero.is-journey::after {
+  content: '';
+  display: block;
+  height: 190svh;
+}
+.hero.is-journey .hero__sticky {
+  position: sticky;
+  top: 0;
+}
+.hero.is-journey + .bento-sec {
+  z-index: 1;
+  margin-top: -85svh;
 }
 .hero__glow {
   position: absolute;
@@ -2982,71 +2998,93 @@ html:not(.js) .facade .awn {
   max-width: 60ch;
 }
 
-/* ---------- CTA final ---------- */
-.final {
+/* ---------- Chamada final ----------
+   Sem cartão: a frase ocupa a largura da página e a cápsula entra no texto como uma palavra. */
+.finale {
   position: relative;
-  display: grid;
-  gap: 26px;
-  justify-items: start;
-  padding: clamp(32px, 6vw, 96px);
-  border-radius: var(--r-xl);
-  background: var(--ink);
-  color: var(--on-dark);
-  overflow: hidden;
-  isolation: isolate;
+  background: var(--mint-50);
+  padding-block: clamp(32px, 6svh, 80px) clamp(72px, 12svh, 150px);
+  overflow-x: clip;
 }
-.final__granules {
+.finale__in {
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 4svh, 44px);
+  text-align: center;
+}
+.finale__title {
+  position: relative;
+  isolation: isolate;
+  font-size: min(10.4vw, 15.5svh, 140px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+.finale__ln {
+  display: block;
+  overflow: hidden;
+  /* a máscara acompanha a perna do g e do ç */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  white-space: nowrap;
+}
+.finale__ln > span {
+  display: inline-block;
+}
+.finale__ln--cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  overflow: visible;
+}
+.finale__ln--green {
+  color: var(--green-700);
+}
+/* a cápsula deitada: o comprimento dela é a largura da caixa */
+.fcap {
+  position: relative;
+  z-index: -1; /* aberta, ela passa por trás das letras */
+  flex: none;
+  width: 1.95em;
+  height: 0.85em;
+}
+/* as imagens trazem a cápsula inclinada 35,5 graus numa caixa 1,03x o comprimento; o giro a deita */
+.finale__ln > .fcap {
+  display: block;
+}
+.fcap__rig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 103%;
+  aspect-ratio: 720 / 822;
+  translate: -50% -50%;
+  transform: rotate(54.5deg);
+}
+.fcap__rig > *,
+.fcap__base img {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(39, 197, 139, 0.55) 1.6px, transparent 1.9px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(55% 70% at 85% 50%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(55% 70% at 85% 50%, #000 0%, transparent 75%);
-  animation: drift 24s linear infinite;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
 }
-@keyframes drift {
-  to {
-    background-position: 26px -26px;
-  }
+.fcap__base img:not(.fcap__full) {
+  opacity: 0.5;
 }
-.final__cross {
-  display: none;
+.fcap__rig > .fcap__cloud {
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0;
 }
-@media (min-width: 900px) {
-  .final__cross {
-    display: block;
-    position: absolute;
-    right: 6%;
-    top: 50%;
-    width: min(32vw, 420px);
-    height: auto;
-    margin-top: calc(min(32vw, 420px) * -0.5);
-    clip-path: inset(0 0 20% 0);
-    z-index: -1;
-    animation: float 7s var(--ease-in-out) infinite alternate;
-  }
-}
-@keyframes float {
-  from {
-    transform: translateY(-8px) rotate(-4deg);
-  }
-  to {
-    transform: translateY(10px) rotate(5deg);
-  }
-}
-.final__title {
-  font-size: var(--fs-96);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: var(--track-display);
-  max-width: 12ch;
-}
-.final__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
+.finale__foot {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
 }
 
 /* ---------- Rodapé ---------- */

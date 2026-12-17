@@ -43,16 +43,16 @@
   }
 
   /* botões que ocupam a largura toda: ícone encostado à esquerda, texto centralizado no botão */
-  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn {
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .finale__foot) .cap-btn {
     width: 100%;
   }
-  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn__label {
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .finale__foot) .cap-btn__label {
     flex: 1 1 auto;
     text-align: center;
   }
   /* contrapeso do ícone para o texto ficar no meio do botão; encolhe se faltar espaço
      e não conta na largura mínima (senão o botão alarga a coluna e a página rola de lado) */
-  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .final__ctas) .cap-btn::after {
+  :is(.hero__actions, .order__ctas, .docs, .hours__ctas, .finale__foot) .cap-btn::after {
     content: '';
     flex: 0 1 38px;
     min-width: 0;
@@ -62,7 +62,7 @@
   .hero__actions,
   .order__ctas,
   .hours__ctas,
-  .final__ctas {
+  .finale__foot {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -674,22 +674,16 @@
   /* ------------------------------------------------------------------------
      CHAMADA FINAL
      ------------------------------------------------------------------------ */
-  .sec--tight {
-    padding-bottom: 56px;
+  .finale {
+    padding-block: 40px 64px;
   }
-  .final {
-    gap: 20px;
-    padding: 32px 22px 24px;
-    border-radius: 32px;
-  }
-  .final__title {
-    max-width: 11ch;
-  }
-  .final__ctas {
-    display: grid;
+  .finale__foot {
+    justify-items: stretch;
     width: 100%;
-    gap: 10px;
     margin-top: 4px;
+  }
+  .finale__foot .link {
+    justify-self: center;
   }
 
   /* ------------------------------------------------------------------------

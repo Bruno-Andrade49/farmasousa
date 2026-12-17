@@ -5,7 +5,7 @@ import { initNav } from './ui/nav';
 import { initProgress } from './ui/progress';
 import { initPreloader } from './ui/preloader';
 import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, initTabs } from './ui/widgets';
-import { bentoLife, heroIntro, heroScroll, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
+import { bentoLife, finale, heroIntro, heroJourney, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
 
 initSmoothScroll();
@@ -19,15 +19,15 @@ initGallery();
 initFab();
 initMagnetic();
 
-// O pin do hero vem antes dos outros gatilhos de scroll: o ScrollTrigger calcula as posições
-// na ordem em que são criados, e quem nasce antes do pin não conta o espaço que ele acrescenta
-// (a conversa do "Como pedir" e a leitura do Farmácia Popular disparavam ~700 px cedo demais).
 let scene: HeroScene | null = null;
 let progress = 0;
-heroScroll((p) => {
-  progress = p;
-  scene?.setProgress(p);
-});
+const startJourney = () => {
+  heroJourney((p) => {
+    progress = p;
+    scene?.setProgress(p);
+  });
+  refreshScroll(); // a página ficou mais alta
+};
 
 // a abertura recalcula os gatilhos de scroll no fim: durante ela o site estava em escala 0,85
 const introDone = initPreloader(heroIntro).then(() => {
@@ -43,6 +43,7 @@ bentoLife();
 readingHighlight();
 orderStory();
 pageColors();
+finale();
 initProgress();
 document.documentElement.classList.add('is-ready');
 
@@ -50,6 +51,7 @@ document.documentElement.classList.add('is-ready');
 
 async function bootLite(hero: HTMLElement, art: HTMLElement) {
   await introDone;
+  startJourney();
   const { mountHeroLite } = await import('./fx/heroLite');
   scene = await mountHeroLite(art);
   scene.setProgress(progress);
@@ -95,6 +97,7 @@ async function boot3d() {
   if (!(await hasRealGpu())) return;
   // a cena 3D só sobe depois que a cápsula da entrada pousou (não disputa a GPU com o voo)
   await introDone;
+  startJourney(); // só agora: durante a abertura o site está reduzido e a seção de baixo apareceria pulando
   const { mountHero } = await import('./fx/hero3d');
   const s = mountHero(canvas, {
     phone: isPhone(),
