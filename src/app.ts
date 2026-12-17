@@ -19,12 +19,13 @@ initGallery();
 initFab();
 initMagnetic();
 
-let scene: HeroScene | null = null;
 let progress = 0;
+/** o que a rolagem faz agora: nada, adiantar a troca do pôster pela cena, ou mover a cena */
+let onScroll = () => {};
 const startJourney = () => {
   heroJourney((p) => {
     progress = p;
-    scene?.setProgress(p);
+    onScroll();
   });
   refreshScroll(); // a página ficou mais alta
 };
@@ -47,16 +48,50 @@ finale();
 initProgress();
 document.documentElement.classList.add('is-ready');
 
-/* ---------- Cápsula do hero em aparelho com pouca memória: imagens prontas, sem WebGL ---------- */
+/* ---------- Troca do pôster pela cena ----------
+   O pôster fica por cima da cena até ela aparecer, e os dois são a mesma imagem. Enquanto ele não sai,
+   a cena fica parada no primeiro quadro: se ela abrisse antes, apareceriam duas cápsulas. Quem rola
+   no meio da troca não espera: ela termina em FAST_MS e só então a cena segue a rolagem. */
+const FAST_MS = 140;
 
-async function bootLite(hero: HTMLElement, art: HTMLElement) {
+function handOff(s: HeroScene, shown: HTMLElement, poster: HTMLElement | null, ms: number) {
+  let done = false;
+  const release = () => {
+    if (done) return;
+    done = true;
+    onScroll = () => s.setProgress(progress);
+    onScroll();
+    s.wake();
+  };
+  const hurry = () => {
+    onScroll = () => {};
+    const from = getComputedStyle(shown).opacity;
+    shown.style.transition = 'none';
+    shown.animate({ opacity: [from, '1'] }, { duration: FAST_MS });
+    window.setTimeout(() => {
+      if (poster) {
+        poster.style.transition = 'none';
+        poster.style.opacity = '0';
+      }
+      release();
+    }, FAST_MS);
+  };
+  window.setTimeout(release, ms);
+  onScroll = () => {
+    if (progress > 0) hurry();
+  };
+  onScroll();
+}
+
+/* ---------- Hero em aparelho com pouca memória: o pôster faz o caminho, sem WebGL ---------- */
+
+async function bootLite(art: HTMLElement, poster: HTMLElement, stage: HTMLElement) {
   await introDone;
   startJourney();
   const { mountHeroLite } = await import('./fx/heroLite');
-  scene = await mountHeroLite(art);
-  scene.setProgress(progress);
-  hero.classList.add('is-lite');
-  scene.wake();
+  const s = mountHeroLite(art, poster, stage);
+  onScroll = () => s.setProgress(progress);
+  onScroll();
 }
 
 /* ---------- Cena 3D do hero: só com GPU de verdade, sem "economia de dados" e sem movimento reduzido ---------- */
@@ -90,8 +125,9 @@ async function boot3d() {
   if (reducedMotion() || conn?.saveData) return;
   if (isLightDevice()) {
     const art = $('[data-hero-art]');
-    // se uma imagem não chegar, o pôster continua no lugar
-    if (art) await bootLite(hero, art).catch(() => undefined);
+    const poster = $('[data-hero-poster]');
+    const stage = $('.hero__sticky');
+    if (art && poster && stage) await bootLite(art, poster, stage);
     return;
   }
   if (!(await hasRealGpu())) return;
@@ -105,11 +141,9 @@ async function boot3d() {
     onReady: () => {
       // o canvas aparece por baixo do pôster (os dois são a mesma imagem), o pôster sai e só então a cápsula ganha vida
       hero.classList.add('is-3d');
-      window.setTimeout(() => s.wake(), HANDOFF_MS);
+      handOff(s, canvas, $('[data-hero-poster]'), HANDOFF_MS);
     },
   });
-  scene = s;
-  scene.setProgress(progress);
 }
 
 const idle = (fn: () => void) =>

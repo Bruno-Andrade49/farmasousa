@@ -364,7 +364,7 @@ export function heroJourney(onProgress: (p: number) => void) {
   gsap
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: range, scrub: 0.4, invalidateOnRefresh: true } })
     // o nome e o rodapé sobem em velocidades diferentes, os dois mais rápido que a cápsula (parallax)
-    .fromTo('.hero__word', { y: 0 }, { y: () => -window.innerHeight * 0.32, ease: 'power1.in', duration: 0.26, immediateRender: false }, 0)
+    .fromTo('.hero__word', { y: 0 }, { y: () => -window.innerHeight * 0.3, ease: 'power1.in', duration: 0.26, immediateRender: false }, 0)
     .fromTo('.hero__foot', { y: 0 }, { y: () => -window.innerHeight * 0.18, ease: 'power1.in', duration: 0.26, immediateRender: false }, 0)
     .fromTo(['.hero__foot', '.hero__word'], { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.12, stagger: 0.03, immediateRender: false }, 0.09)
     .to({}, { duration: 0.01 }, 0.99);
@@ -385,112 +385,223 @@ export function heroJourney(onProgress: (p: number) => void) {
 }
 
 /* ---------------------------------------------------------------
-   Chamada final: o caminho inverso da hero. Os grânulos voltam e a cápsula se fecha dentro da frase.
+   Chamada final: a cápsula fica inteira dentro da frase e acompanha o mouse. O giro no eixo vem de uma
+   folha de quadros prontos (scripts/render-capsule-roll.mjs); a inclinação é CSS. No toque, quem gira é a rolagem.
 ---------------------------------------------------------------- */
+const ROLL = { cols: 5, frames: 25 };
 export function finale() {
   const sec = $('[data-final]');
-  const fcap = sec && $('[data-fcap]', sec);
-  if (!sec || !fcap) return;
-  const lines = $$('.finale__ln > span', sec);
-  if (RM) return;
+  const cap = sec && $('[data-fcap]', sec);
+  const canvas = cap && $<HTMLCanvasElement>('canvas', cap);
+  const ctx = canvas?.getContext('2d');
+  if (!sec || !cap || !canvas || !ctx || RM) return;
+  const lines = $$('.finale__ln > span:not(.fcap)', sec);
   inView(
     $('.finale__title', sec)!,
     () => {
       animate(lines, { transform: ['translateY(112%)', 'translateY(0%)'] }, { duration: 1.1, ease: EASE.expo, delay: stagger(0.09) });
+      animate(cap, { opacity: [0, 1] }, { duration: 0.9, ease: EASE.out, delay: 0.25 });
     },
     { amount: 0.15 },
   );
-  const part = (n: string) => $(`.fcap__${n}`, fcap);
-  gsap
-    .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: fcap, start: 'top 98%', end: 'center 46%', scrub: 0.5 } })
-    .fromTo(part('rig'), { rotate: 18 }, { rotate: 54.5, duration: 1, ease: 'power2.out' }, 0)
-    .fromTo(part('cap'), { xPercent: 34, yPercent: -42 }, { xPercent: 0, yPercent: 0, duration: 0.95, ease: 'power2.inOut' }, 0)
-    .fromTo(part('base'), { xPercent: -16, yPercent: 20 }, { xPercent: 0, yPercent: 0, duration: 0.95, ease: 'power2.inOut' }, 0)
-    .fromTo(part('cloud'), { scale: 1.7 }, { scale: 0.24, duration: 0.8, ease: 'power1.in' }, 0)
-    .fromTo(part('cloud'), { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0.62)
-    .fromTo(part('full'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
+
+  const mouse = finePointer();
+  let frames: ImageBitmap[] = [];
+  let asked = false;
+  const goal = { x: 0, y: 0 };
+  const now = { x: 0, y: 0 };
+  let raf = 0;
+  let last = 0;
+  let live = false;
+  const draw = () => {
+    const f = ((now.y + 1) / 2) * (ROLL.frames - 1);
+    const i = Math.min(ROLL.frames - 2, Math.floor(f));
+    const at = (k: number, alpha: number) => {
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(frames[k], 0, 0, canvas.width, canvas.height);
+    };
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    at(i, 1);
+    if (f > i) at(i + 1, f - i); // entre dois quadros, mistura: o giro não anda aos pulos
+    canvas.style.transform = `perspective(900px) translate3d(${(now.x * 10).toFixed(2)}px, ${(now.y * 5).toFixed(2)}px, 0) rotateY(${(now.x * 16).toFixed(2)}deg) rotateZ(${(now.x * 4).toFixed(2)}deg)`;
+    cap.style.setProperty('--sx', `${(-now.x * 12).toFixed(1)}px`);
+  };
+  const frame = (t: number) => {
+    const k = 1 - Math.exp(-Math.min((t - last) / 1000, 0.05) * 5);
+    last = t;
+    now.x += (goal.x - now.x) * k;
+    now.y += (goal.y - now.y) * k;
+    const done = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) < 0.002;
+    draw();
+    raf = done ? 0 : requestAnimationFrame(frame);
+  };
+  const go = () => {
+    if (!live || raf || !frames.length) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  const clamp = gsap.utils.clamp(-1, 1);
+  if (mouse)
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!live) return;
+        const r = cap.getBoundingClientRect();
+        goal.x = clamp((e.clientX - r.left - r.width / 2) / (window.innerWidth * 0.5));
+        goal.y = clamp((e.clientY - r.top - r.height / 2) / (window.innerHeight * 0.5));
+        go();
+      },
+      { passive: true },
+    );
+  else
+    ScrollTrigger.create({
+      trigger: cap,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: (self) => {
+        goal.y = 1 - self.progress * 2;
+        go();
+      },
+    });
+  // decodifica fora da thread principal e recorta já no tamanho da tela: a rolagem não para para isso
+  const load = async () => {
+    try {
+      const res = await fetch(window.innerWidth < 768 ? '/3d/capsule-roll-300.webp' : '/3d/capsule-roll-600.webp');
+      const sheet = await createImageBitmap(await res.blob());
+      const fw = sheet.width / ROLL.cols;
+      const fh = sheet.height / Math.ceil(ROLL.frames / ROLL.cols);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.min(fw, Math.round(canvas.clientWidth * dpr));
+      canvas.height = Math.round((canvas.width * fh) / fw);
+      const cut: ImageBitmap[] = [];
+      for (let k = 0; k < ROLL.frames; k++)
+        cut.push(
+          await createImageBitmap(sheet, (k % ROLL.cols) * fw, Math.floor(k / ROLL.cols) * fh, fw, fh, {
+            resizeWidth: canvas.width,
+            resizeHeight: canvas.height,
+            resizeQuality: 'high',
+          }),
+        );
+      sheet.close();
+      frames = cut;
+      draw();
+      cap.classList.add('is-live'); // o quadro parado sai, entra o canvas na mesma pose
+      go();
+    } catch {
+      // sem a folha, fica a cápsula parada
+    }
+  };
+  const io = new IntersectionObserver(
+    ([e]) => {
+      live = e.isIntersecting;
+      if (!live || asked) return;
+      asked = true;
+      void load();
+    },
+    { rootMargin: '40% 0px' },
+  );
+  io.observe(sec);
 }
 
 /* ---------------------------------------------------------------
-   Fundo da página que muda de cor com a rolagem.
-   Cada seção com data-bg define a cor; entre uma e outra a cor se mistura
-   enquanto a borda entre elas sobe pela tela (de 95% a 50% da altura): quando o texto
-   da seção nova aparece, o fundo já está quase todo na cor dela.
-   Só mexe em opacidade de camadas fixas: roda no compositor, sem repintar a página.
+   Cores da página: um degradê só, do topo ao rodapé, atrás de tudo.
+   Cada seção com data-bg tem a sua cor; entre uma e outra ela se desfaz aos poucos no espaço vazio que
+   separa os conteúdos, então nenhum texto fica sobre cor misturada. O degradê rola com a página: nada é
+   calculado durante a rolagem, só quando a altura de alguma seção muda.
 ---------------------------------------------------------------- */
+const DARK = new Set(['red-600', 'navy-900']);
+/** tom de passagem das cores fortes, para o meio do degradê não ficar acinzentado */
+const VIA: Record<string, string> = { 'red-600': '#eba49d', 'navy-900': '#8ea6cb' };
+
 export function pageColors() {
   const secs = $$<HTMLElement>('[data-bg]');
   if (secs.length < 2) return;
-  const css = getComputedStyle(document.documentElement);
-  const host = document.createElement('div');
-  host.className = 'bgfx';
-  host.setAttribute('aria-hidden', 'true');
-  document.body.prepend(host);
   const root = document.documentElement;
+  const css = getComputedStyle(root);
   const meta = $<HTMLMetaElement>('meta[name="theme-color"]');
-  const paper = css.getPropertyValue('--paper').trim();
-  const segs = secs.map((el) => {
+  const flow = document.createElement('div');
+  flow.className = 'bgflow';
+  flow.setAttribute('aria-hidden', 'true');
+  document.body.prepend(flow);
+  root.classList.add('has-bgflow');
+  const items = secs.map((el) => {
     const name = el.dataset.bg || 'paper';
-    const color = css.getPropertyValue(`--${name}`).trim();
-    if (name === 'paper') return { el, name, color, layer: null as HTMLElement | null };
-    const layer = document.createElement('div');
-    layer.className = 'bgfx__layer';
-    layer.style.backgroundColor = color;
-    host.appendChild(layer);
-    return { el, name, color, layer };
+    return { el, name, color: css.getPropertyValue(`--${name}`).trim() };
   });
-  root.classList.add('has-bgfx');
 
-  // o tom da página (html[data-tone]) é a cor que domina a tela; o CSS usa isso para
-  // ajustar o que ainda aparece por cima (ex.: logos e textos cinza sobre o vermelho)
-  let tone = '';
-  const setTone = (name: string, color: string) => {
-    if (name === tone) return;
-    tone = name;
-    root.dataset.tone = name;
-    meta?.setAttribute('content', color);
+  // offsetTop ignora transform: vale também com o site reduzido durante a abertura
+  const topOf = (el: HTMLElement) => {
+    let y = 0;
+    for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+    return y;
   };
-
-  let edges: { a: number; b: number }[] = [];
-  const measure = () => {
+  let tops: number[] = [];
+  let painted = '';
+  const paint = () => {
     const vh = window.innerHeight;
-    edges = segs.map(({ el }) => {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      return { a: top - vh * 0.95, b: top - vh * 0.5 };
-    });
-  };
-  const ramp = (y: number, e: { a: number; b: number }) => gsap.utils.clamp(0, 1, (y - e.a) / (e.b - e.a));
-  const update = () => {
-    const y = window.scrollY;
-    const half = gsap.utils.clamp(0, 1);
-    let top = { name: 'paper', color: paper, o: 0.5 };
-    segs.forEach((s, i) => {
-      if (!s.layer) return;
-      // entre duas cores fortes (vermelho → menta) o fundo passa pelo papel no meio,
-      // em vez de misturar as duas num rosa acinzentado
-      let enter = ramp(y, edges[i]);
-      if (i > 0 && segs[i - 1].layer) enter = half((enter - 0.5) * 2);
-      const next = segs[i + 1];
-      let leave = 0;
-      if (next) {
-        const p = ramp(y, edges[i + 1]);
-        leave = next.layer ? half(p * 2) : p;
+    tops = items.map((i) => topOf(i.el));
+    // faixas: cor lisa onde não há passagem, degradê só na emenda (bem mais barato que um degradê da página inteira)
+    const bands: { y: number; bg: string }[] = [{ y: 0, bg: items[0].color }];
+    for (let i = 1; i < items.length; i++) {
+      const a = items[i - 1];
+      const b = items[i];
+      if (a.color === b.color) continue;
+      const strong = DARK.has(a.name) || DARK.has(b.name);
+      // com cor forte, o degradê cabe no respiro entre os dois conteúdos; entre claras pode ser mais longo
+      const above = strong ? parseFloat(getComputedStyle(a.el).paddingBottom) - 8 : vh * 0.32;
+      const below = strong ? parseFloat(getComputedStyle(b.el).paddingTop) - 28 : vh * 0.32;
+      const y0 = tops[i] - above;
+      const size = above + below;
+      const via = VIA[a.name] || VIA[b.name];
+      const stops: string[] = [];
+      const N = 20;
+      for (let k = 0; k <= N; k++) {
+        const x = k / N;
+        const t = x * x * (3 - 2 * x); // entra e sai devagar: sem faixa visível nas pontas
+        const mix = (c1: string, c2: string, q: number) => `color-mix(in oklab, ${c2} ${(q * 100).toFixed(1)}%, ${c1})`;
+        // curva de Bézier entre as três cores: passa perto do tom do meio sem marcar uma faixa nele
+        const c = via ? mix(mix(a.color, via, t), mix(via, b.color, t), t) : mix(a.color, b.color, t);
+        stops.push(`${c} ${(x * 100).toFixed(1)}%`);
       }
-      const o = enter * (1 - leave);
-      s.layer.style.opacity = String(o);
-      if (o > top.o) top = { name: s.name, color: s.color, o };
-    });
-    setTone(top.name, top.color);
+      bands.push({ y: Math.round(y0), bg: `linear-gradient(${stops.join(', ')})` }, { y: Math.round(y0 + size), bg: b.color });
+    }
+    const foot = $('.footer');
+    const end = foot ? topOf(foot) + foot.offsetHeight : document.body.offsetHeight;
+    const next = JSON.stringify([bands, end]);
+    if (next === painted) return;
+    painted = next;
+    flow.style.height = `${end}px`;
+    flow.replaceChildren(
+      ...bands.map((b, k) => {
+        const d = document.createElement('div');
+        d.style.cssText = `top:${b.y}px;height:${(bands[k + 1]?.y ?? end) - b.y}px;background:${b.bg}`;
+        return d;
+      }),
+    );
   };
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate: update,
-    onRefresh: () => {
-      measure();
-      update();
-    },
+
+  // o tom (html[data-tone]) é a cor da seção que ocupa a tela: ajusta a barra, o botão fixo e a cor do navegador
+  let tone = '';
+  const update = () => {
+    const y = window.scrollY + window.innerHeight * 0.5;
+    let k = 0;
+    while (k + 1 < tops.length && tops[k + 1] <= y) k++;
+    if (items[k].name === tone) return;
+    tone = items[k].name;
+    root.dataset.tone = tone;
+    meta?.setAttribute('content', items[k].color);
+  };
+  const sync = () => {
+    paint();
+    update();
+  };
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: sync });
+  let raf = 0;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(sync);
   });
+  items.forEach((i) => ro.observe(i.el)); // ex.: uma dúvida que abre empurra as emendas de baixo
 }
 
 export function refreshScroll() {
