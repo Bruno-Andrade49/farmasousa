@@ -344,6 +344,8 @@ export function orderStory() {
    fica preso com position: sticky, sem pin por script: no toque o pin treme. Só é ligada quando a
    cápsula animada vai mesmo aparecer; sem ela a hero continua com uma tela só.
 ---------------------------------------------------------------- */
+/** quanto os serviços passam do topo (em alturas da tela) até a cápsula sair de vez */
+const HERO_GONE = 0.13;
 export function heroJourney(onProgress: (p: number) => void) {
   const hero = $('[data-hero]');
   const sticky = $('.hero__sticky');
@@ -360,6 +362,10 @@ export function heroJourney(onProgress: (p: number) => void) {
   requestAnimationFrame(() => requestAnimationFrame(() => (root.style.overflowAnchor = '')));
   const range = () => `+=${hero.offsetHeight - sticky.offsetHeight}`;
   ScrollTrigger.create({ trigger: hero, start: 'top top', end: range, invalidateOnRefresh: true, onUpdate: (self) => onProgress(self.progress), onRefresh: (self) => onProgress(self.progress) });
+  // com os serviços um pouco acima do topo, a cápsula já saiu: some também o fundo claro da hero, que em telas altas
+  // ainda estaria atrás dos cartões quando o vermelho entra
+  const setPast = (on: boolean) => () => hero.classList.toggle('is-past', on);
+  ScrollTrigger.create({ trigger: next, start: () => `top top-=${window.innerHeight * HERO_GONE}`, end: 'max', invalidateOnRefresh: true, onEnter: setPast(true), onLeaveBack: setPast(false) });
   // a entrada (Motion) anima os filhos; aqui só os contêineres, para as duas não brigarem pelo mesmo elemento
   gsap
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: range, scrub: 0.4, invalidateOnRefresh: true } })
@@ -507,7 +513,7 @@ export function finale() {
    Fundo da página que muda de cor com a rolagem.
    Cada seção com data-bg define a cor; entre uma e outra a cor se mistura
    enquanto a borda entre elas sobe pela tela (de 95% a 50% da altura): quando o texto
-   da seção nova aparece, o fundo já está quase todo na cor dela.
+   da seção nova aparece, o fundo já está quase todo na cor dela. O vermelho começa antes (130%).
    Só mexe em opacidade de camadas fixas: roda no compositor, sem repintar a página.
 ---------------------------------------------------------------- */
 export function pageColors() {
@@ -546,9 +552,12 @@ export function pageColors() {
   let edges: { a: number; b: number }[] = [];
   const measure = () => {
     const vh = window.innerHeight;
-    edges = segs.map(({ el }) => {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      return { a: top - vh * 0.95, b: top - vh * 0.5 };
+    const tops = segs.map(({ el }) => el.getBoundingClientRect().top + window.scrollY);
+    edges = segs.map(({ name }, i) => {
+      const b = tops[i] - vh * 0.5;
+      // o vermelho é o maior salto de cor: começa antes e entra mais devagar, mas só depois que a hero saiu
+      if (name === 'red-600' && i > 0) return { a: Math.min(Math.max(tops[i] - vh * 1.3, tops[i - 1] + vh * HERO_GONE), b - vh * 0.2), b };
+      return { a: tops[i] - vh * 0.95, b };
     });
   };
   const ramp = (y: number, e: { a: number; b: number }) => gsap.utils.clamp(0, 1, (y - e.a) / (e.b - e.a));

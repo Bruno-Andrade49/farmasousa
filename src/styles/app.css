@@ -1131,6 +1131,9 @@ html:not(.js) .preloader,
   z-index: 1;
   margin-top: -85svh;
 }
+.hero.is-past .hero__sticky {
+  opacity: 0;
+}
 .hero__glow {
   position: absolute;
   inset: 0;
