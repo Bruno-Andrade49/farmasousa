@@ -1,7 +1,7 @@
 /**
  * O caminho da cápsula entre a hero e os serviços, em pixels da tela da hero.
  * Ela sai da pose do pôster, deita e cresce no centro; quando a seção seguinte chega por baixo,
- * rola para cima encostada nela, sem escorregar, como se desenrolasse a página.
+ * rola para cima junto com ela (no celular, com um respiro entre as duas), sem escorregar, como se desenrolasse a página.
  */
 export const SCROLL = 1.5; // quanto a hero fica presa, em alturas de tela (.hero.is-journey::after no app.css)
 export const OVERLAP = 0.85; // quanto a seção seguinte sobe por cima dela (margin-top no app.css)
@@ -36,7 +36,7 @@ export function capsulePath(p: number, w: number, h: number, from: { x: number; 
   const start = 1 - OVERLAP / SCROLL; // quando a seção aponta embaixo
   const sectionTop = h * (1 - (OVERLAP * (p - start)) / (1 - start));
   const rest = h * 0.54;
-  const pushed = sectionTop - d1 / 2 + (w < 768 ? -14 : 50);
+  const pushed = sectionTop - d1 / 2 + (w < 768 ? -48 : 50);
   const y1 = softMin(rest, pushed, h * 0.08);
   const y0 = softMin(rest, 1e6, h * 0.08);
   return {

@@ -155,7 +155,7 @@ html {
   color: var(--ink-2);
   letter-spacing: 0;
 }
-/* A cruz do logo como marcador de seção (assinatura do sistema) */
+/* A cruz do logo (só em ícones; os rótulos de seção são só texto) */
 .plus {
   position: relative;
   width: 14px;
@@ -1130,6 +1130,9 @@ html:not(.js) .preloader,
 .hero.is-journey + .bento-sec {
   z-index: 1;
   margin-top: -85svh;
+}
+.hero.is-past .hero__sticky {
+  opacity: 0;
 }
 .hero__glow {
   position: absolute;
