@@ -58,7 +58,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 - **A loja:** fotos reais em carrossel com arrasto e a nota 5,0 do Google, deixando claro que são 2 avaliações.
 - **Horário e endereço:** a fachada em SVG muda entre dia e noite conforme a hora em Cabaceiras. Ao lado ficam uma linha do dia com o "agora" e a tabela da semana com o dia atual destacado.
 - **Dúvidas, chamada final e rodapé:** na chamada final a cápsula fica dentro da própria frase e gira acompanhando o mouse (`finale` em `src/fx/motion.ts`). O rodapé traz a farmacêutica responsável (CRF-PB), a razão social, o CNPJ e o CNES.
-- **Transição de cor:** o fundo da página passa de uma seção para outra em degradês longos, sem corte seco (`pageColors` em `src/fx/motion.ts`).
+- **Transição de cor:** o fundo muda aos poucos de uma seção para outra durante a rolagem, sem corte seco (`pageColors` em `src/fx/motion.ts`).
 
 ## Capturas de tela
 

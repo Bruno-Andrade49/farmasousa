@@ -504,104 +504,88 @@ export function finale() {
 }
 
 /* ---------------------------------------------------------------
-   Cores da página: um degradê só, do topo ao rodapé, atrás de tudo.
-   Cada seção com data-bg tem a sua cor; entre uma e outra ela se desfaz aos poucos no espaço vazio que
-   separa os conteúdos, então nenhum texto fica sobre cor misturada. O degradê rola com a página: nada é
-   calculado durante a rolagem, só quando a altura de alguma seção muda.
+   Fundo da página que muda de cor com a rolagem.
+   Cada seção com data-bg define a cor; entre uma e outra a cor se mistura
+   enquanto a borda entre elas sobe pela tela (de 95% a 50% da altura): quando o texto
+   da seção nova aparece, o fundo já está quase todo na cor dela.
+   Só mexe em opacidade de camadas fixas: roda no compositor, sem repintar a página.
 ---------------------------------------------------------------- */
-const DARK = new Set(['red-600', 'navy-900']);
-/** tom de passagem das cores fortes, para o meio do degradê não ficar acinzentado */
-const VIA: Record<string, string> = { 'red-600': '#eba49d', 'navy-900': '#8ea6cb' };
-
 export function pageColors() {
   const secs = $$<HTMLElement>('[data-bg]');
   if (secs.length < 2) return;
+  const css = getComputedStyle(document.documentElement);
+  const host = document.createElement('div');
+  host.className = 'bgfx';
+  host.setAttribute('aria-hidden', 'true');
+  document.body.prepend(host);
   const root = document.documentElement;
-  const css = getComputedStyle(root);
   const meta = $<HTMLMetaElement>('meta[name="theme-color"]');
-  const flow = document.createElement('div');
-  flow.className = 'bgflow';
-  flow.setAttribute('aria-hidden', 'true');
-  document.body.prepend(flow);
-  root.classList.add('has-bgflow');
-  const items = secs.map((el) => {
+  const paper = css.getPropertyValue('--paper').trim();
+  const segs = secs.map((el) => {
     const name = el.dataset.bg || 'paper';
-    return { el, name, color: css.getPropertyValue(`--${name}`).trim() };
+    const color = css.getPropertyValue(`--${name}`).trim();
+    if (name === 'paper') return { el, name, color, layer: null as HTMLElement | null };
+    const layer = document.createElement('div');
+    layer.className = 'bgfx__layer';
+    layer.style.backgroundColor = color;
+    host.appendChild(layer);
+    return { el, name, color, layer };
   });
+  root.classList.add('has-bgfx');
 
-  // offsetTop ignora transform: vale também com o site reduzido durante a abertura
-  const topOf = (el: HTMLElement) => {
-    let y = 0;
-    for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
-    return y;
-  };
-  let tops: number[] = [];
-  let painted = '';
-  const paint = () => {
-    const vh = window.innerHeight;
-    tops = items.map((i) => topOf(i.el));
-    // faixas: cor lisa onde não há passagem, degradê só na emenda (bem mais barato que um degradê da página inteira)
-    const bands: { y: number; bg: string }[] = [{ y: 0, bg: items[0].color }];
-    for (let i = 1; i < items.length; i++) {
-      const a = items[i - 1];
-      const b = items[i];
-      if (a.color === b.color) continue;
-      const strong = DARK.has(a.name) || DARK.has(b.name);
-      // com cor forte, o degradê cabe no respiro entre os dois conteúdos; entre claras pode ser mais longo
-      const above = strong ? parseFloat(getComputedStyle(a.el).paddingBottom) - 8 : vh * 0.32;
-      const below = strong ? parseFloat(getComputedStyle(b.el).paddingTop) - 28 : vh * 0.32;
-      const y0 = tops[i] - above;
-      const size = above + below;
-      const via = VIA[a.name] || VIA[b.name];
-      const stops: string[] = [];
-      const N = 20;
-      for (let k = 0; k <= N; k++) {
-        const x = k / N;
-        const t = x * x * (3 - 2 * x); // entra e sai devagar: sem faixa visível nas pontas
-        const mix = (c1: string, c2: string, q: number) => `color-mix(in oklab, ${c2} ${(q * 100).toFixed(1)}%, ${c1})`;
-        // curva de Bézier entre as três cores: passa perto do tom do meio sem marcar uma faixa nele
-        const c = via ? mix(mix(a.color, via, t), mix(via, b.color, t), t) : mix(a.color, b.color, t);
-        stops.push(`${c} ${(x * 100).toFixed(1)}%`);
-      }
-      bands.push({ y: Math.round(y0), bg: `linear-gradient(${stops.join(', ')})` }, { y: Math.round(y0 + size), bg: b.color });
-    }
-    const foot = $('.footer');
-    const end = foot ? topOf(foot) + foot.offsetHeight : document.body.offsetHeight;
-    const next = JSON.stringify([bands, end]);
-    if (next === painted) return;
-    painted = next;
-    flow.style.height = `${end}px`;
-    flow.replaceChildren(
-      ...bands.map((b, k) => {
-        const d = document.createElement('div');
-        d.style.cssText = `top:${b.y}px;height:${(bands[k + 1]?.y ?? end) - b.y}px;background:${b.bg}`;
-        return d;
-      }),
-    );
-  };
-
-  // o tom (html[data-tone]) é a cor da seção que ocupa a tela: ajusta a barra, o botão fixo e a cor do navegador
+  // o tom da página (html[data-tone]) é a cor que domina a tela; o CSS usa isso para
+  // ajustar o que ainda aparece por cima (ex.: logos e textos cinza sobre o vermelho)
   let tone = '';
+  const setTone = (name: string, color: string) => {
+    if (name === tone) return;
+    tone = name;
+    root.dataset.tone = name;
+    meta?.setAttribute('content', color);
+  };
+
+  let edges: { a: number; b: number }[] = [];
+  const measure = () => {
+    const vh = window.innerHeight;
+    edges = segs.map(({ el }) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      return { a: top - vh * 0.95, b: top - vh * 0.5 };
+    });
+  };
+  const ramp = (y: number, e: { a: number; b: number }) => gsap.utils.clamp(0, 1, (y - e.a) / (e.b - e.a));
   const update = () => {
-    const y = window.scrollY + window.innerHeight * 0.5;
-    let k = 0;
-    while (k + 1 < tops.length && tops[k + 1] <= y) k++;
-    if (items[k].name === tone) return;
-    tone = items[k].name;
-    root.dataset.tone = tone;
-    meta?.setAttribute('content', items[k].color);
+    const y = window.scrollY;
+    const half = gsap.utils.clamp(0, 1);
+    let top = { name: 'paper', color: paper, o: 0.5 };
+    segs.forEach((s, i) => {
+      if (!s.layer) return;
+      // entre duas cores fortes (vermelho → menta) o fundo passa pelo papel no meio,
+      // em vez de misturar as duas num rosa acinzentado
+      let enter = ramp(y, edges[i]);
+      if (i > 0 && segs[i - 1].layer) enter = half((enter - 0.5) * 2);
+      const next = segs[i + 1];
+      let leave = 0;
+      if (next) {
+        const p = ramp(y, edges[i + 1]);
+        leave = next.layer ? half(p * 2) : p;
+      }
+      const o = enter * (1 - leave);
+      s.layer.style.opacity = String(o);
+      if (o > top.o) top = { name: s.name, color: s.color, o };
+    });
+    setTone(top.name, top.color);
   };
   const sync = () => {
-    paint();
+    measure();
     update();
   };
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: sync });
+  // uma dúvida que abre empurra as seções de baixo: as cores acompanham
   let raf = 0;
   const ro = new ResizeObserver(() => {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(sync);
   });
-  items.forEach((i) => ro.observe(i.el)); // ex.: uma dúvida que abre empurra as emendas de baixo
+  segs.forEach((s) => ro.observe(s.el));
 }
 
 export function refreshScroll() {
