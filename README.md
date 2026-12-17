@@ -52,7 +52,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 - **Abertura em cápsula (`src/ui/preloader.ts`):** a cápsula de vidro do topo aparece fechada enquanto o site carrega. Depois abre ao meio e mostra o site por dentro, e essa janela cresce até ocupar a tela. Um toque ou uma tecla pula a abertura. Ela também não aparece em visitas repetidas, com movimento reduzido ou sem JavaScript.
 - **Barra de cima e header flutuante (`src/ui/status.ts`, `src/ui/nav.ts`):** mostram se a loja está aberta naquele minuto (fuso `America/Fortaleza`), o telefone e o endereço. O header em pílula marca a seção atual e vira um menu em folha no celular.
 - **Topo com cápsula 3D (`src/fx/hero3d.ts`):** a cápsula de vidro verde-menta, cheia de grânulos, é feita em Three.js e reage ao mouse e à rolagem. Esferas em profundidades diferentes, a cápsula e o nome andam em velocidades próprias com o mouse e a rolagem (parallax). Ao rolar, a hero fica presa: a cápsula deita e rola para cima trazendo a seção de serviços (`src/fx/heroPath.ts`). A cena só é montada quando um Web Worker (`src/scene/gpuProbe.worker.ts`) confirma que existe placa de vídeo. Sem GPU, a página mostra um pôster WebP idêntico ao primeiro quadro, sem salto de layout. Em aparelhos com 2 GB de memória ou menos, o próprio pôster faz esse caminho (`src/fx/heroLite.ts`), sem carregar o Three.js.
-- **Serviços em blocos:** pedido pelo WhatsApp com uma conversa de exemplo, Farmácia Popular, atenção farmacêutica, mapa e prateleira. Acima deles passa uma faixa de LED com status, nota do Google e entrega grátis. Abaixo, um carrossel com os 10 laboratórios (`public/labs/`).
+- **Serviços em blocos:** pedido pelo WhatsApp com uma conversa de exemplo, Farmácia Popular, atenção farmacêutica, mapa e prateleira. Abaixo, um carrossel com os 10 laboratórios (`public/labs/`).
 - **Farmácia Popular:** bloco vermelho em que o texto se acende conforme a leitura. Traz as indicações gratuitas e abas acessíveis com os documentos para medicamentos, fraldas, absorventes e procuração.
 - **Como pedir:** três passos que avançam junto com uma conversa de WhatsApp de exemplo.
 - **A loja:** fotos reais em carrossel com arrasto e a nota 5,0 do Google, deixando claro que são 2 avaliações.
@@ -70,7 +70,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 
 | Serviços | Farmácia Popular |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços em blocos com a faixa de LED" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Bloco vermelho do Programa Farmácia Popular" /> |
+| <img src="docs/screenshots/desktop-servicos.webp" alt="Seção de serviços em blocos" /> | <img src="docs/screenshots/desktop-farmacia-popular.webp" alt="Bloco vermelho do Programa Farmácia Popular" /> |
 | **Como pedir** | **A loja** |
 | <img src="docs/screenshots/desktop-como-pedir.webp" alt="Passos do pedido pelo WhatsApp com a conversa de exemplo" /> | <img src="docs/screenshots/desktop-a-loja.webp" alt="Fotos reais da FarmaSousa e avaliação no Google" /> |
 | **Horário e fachada** | **Chamada final** |

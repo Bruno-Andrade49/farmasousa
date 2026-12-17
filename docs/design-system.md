@@ -9,7 +9,7 @@ Tudo nasce da cápsula do logo: uma metade verde, uma metade de vidro e os grân
 | Traço | Onde aparece |
 |---|---|
 | **Cápsula** | Botões, chips, status, abas, navegação. O botão principal (`.cap-btn`) tem duas metades: ícone num círculo e rótulo. |
-| **A cruz** | O "+" do logo (`.plus`) marca o início de cada seção e vira o "x" do acordeão. |
+| **A cruz** | O "+" do logo (`.plus`) aparece em ícones e vira o "x" do acordeão. Os rótulos de seção são só texto. |
 | **Grânulos** | Textura de pontos nos fundos de cor (Farmácia Popular, CTA final) e na cena 3D do hero. |
 | **Ao vivo** | Status aberto/fechado, relógio de Cabaceiras, régua do dia e fachada de dia ou de noite seguem o horário real (`src/data.ts`). |
 
@@ -68,7 +68,6 @@ O celular (até 767 px) tem desenho próprio em `src/styles/mobile.css`, aplicad
 
 - **Escala menor:** títulos de seção com 32 px (eram 40), hero com 44 px, texto de apoio com 16 px e texto de cartão com 13 a 15 px. Os tokens `--fs-18` a `--fs-96` são redefinidos dentro do media query. O mínimo continua 12 px.
 - **Hero numa tela só:** `100svh`, que já desconta as barras do navegador. Cápsula em cima, texto e botão embaixo, no alcance do polegar. Em telas altas, a sobra fica embaixo do header, não entre a cápsula e o texto. O parágrafo de apoio e a linha de nota, horário e endereço não aparecem no celular; dessa faixa só fica o símbolo de rolar, centralizado no pé do hero.
-- **Letreiro de LED** (`.led`, só no celular) no topo de Serviços: painel azul-tinta com texto em matriz de pontos (máscara de 2,6 px) rolando como placa de farmácia. Leva o status ao vivo (`data-status-label`), a nota do Google, a entrega grátis, o Farmácia Popular e o endereço. É decorativo (`aria-hidden`) porque tudo isso já está em outras seções.
 - **Larguras:** cartões e fotos ficam a 12 px da borda, na largura da barra do header. O texto começa 8 px para dentro.
 - **Serviços:** bento de duas colunas. WhatsApp em destaque; Farmácia Popular, atenção farmacêutica e cartões em faixas deitadas com o desenho à esquerda; entrega e horário em quadrados lado a lado.
 - **Trilhos de deslizar** com a próxima peça aparecendo na beirada: indicações do Farmácia Popular em duas linhas, com a cruz em cada cartão, e as fotos da loja, com a legenda por cima da foto.
@@ -81,7 +80,7 @@ O celular (até 767 px) tem desenho próprio em `src/styles/mobile.css`, aplicad
 
 ## Componentes
 
-`cap-btn` (variações `--green`, `--navy`, `--white`, `--ghost`, `--outline-light`; tamanhos `--sm`, `--lg`) · `pill-status` · `status-card` · `seg` (controle segmentado com indicador; no celular, grade 2 × 2) · `chip` · `link` · `tile` (bento: visual em cima, título e texto embaixo em `.tile__copy`) · `qa` (acordeão) · `led` (letreiro, só no celular) · `fab` (WhatsApp fixo; no celular, barra no pé da tela).
+`cap-btn` (variações `--green`, `--navy`, `--white`, `--ghost`, `--outline-light`; tamanhos `--sm`, `--lg`) · `pill-status` · `status-card` · `seg` (controle segmentado com indicador; no celular, grade 2 × 2) · `chip` · `link` · `tile` (bento: visual em cima, título e texto embaixo em `.tile__copy`) · `qa` (acordeão) · `fab` (WhatsApp fixo; no celular, barra no pé da tela).
 
 ## Faça e evite
 
