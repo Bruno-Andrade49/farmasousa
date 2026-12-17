@@ -4,7 +4,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 /**
  * Cápsula de vidro com microgrânulos (WebGL).
  * Metade verde brilhante + metade de vidro com transmissão real; os grânulos aparecem através do vidro.
- * O scroll abre a cápsula e espalha os grânulos; o mouse inclina a peça com inércia.
+ * O scroll conta a passagem para os serviços: a cápsula abre e solta os grânulos, eles se juntam
+ * numa cruz de farmácia e depois chovem, enquanto a seção seguinte sobe por cima. O mouse inclina a peça.
  */
 export interface HeroScene {
   setProgress: (p: number) => void;
@@ -29,6 +30,31 @@ function rng(seed: number) {
   };
 }
 
+/** Pontos de uma cruz (braço 1, meia largura 0,36) em malha de colmeia e duas camadas; devolve n pontos e o passo da malha. */
+function crossPoints(n: number, rand: () => number) {
+  const W = 0.36;
+  let pts: THREE.Vector3[] = [];
+  let step = 0.4;
+  for (; pts.length < n; step *= 0.985) {
+    pts = [];
+    const rowH = step * 0.866;
+    const rows = Math.floor(1 / rowH);
+    for (let layer = 0; layer < 2; layer++)
+      for (let r = -rows; r <= rows; r++)
+        for (let c = -40; c <= 40; c++) {
+          const x = (c + ((Math.abs(r) + layer) % 2) * 0.5) * step;
+          const y = r * rowH;
+          if (Math.abs(x) <= 1 && (Math.abs(x) <= W || Math.abs(y) <= W)) pts.push(new THREE.Vector3(x, y, (layer - 0.5) * step));
+        }
+  }
+  // embaralha: cada grânulo vai para um canto qualquer da cruz, e as sobras não abrem um buraco só
+  for (let i = pts.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pts[i], pts[j]] = [pts[j], pts[i]];
+  }
+  return { pts: pts.slice(0, n), step };
+}
+
 function halfGeometry(r: number, len: number) {
   const pts: THREE.Vector2[] = [new THREE.Vector2(r * 0.985, 0), new THREE.Vector2(r, 0.02), new THREE.Vector2(r, len)];
   const n = 24;
@@ -51,6 +77,7 @@ uniform float uTime;
 uniform vec2 uRes;
 uniform vec2 uCap;   // centro da cápsula em uv
 uniform float uOpen;
+uniform float uFade; // no fim o fundo vira o papel da página
 uniform vec3 uShadow; // deslocamento, raio x, raio y (em alturas da tela)
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
 void main(){
@@ -71,8 +98,9 @@ void main(){
   col = mix(col, vec3(0.88, 0.91, 0.96), d3 * 0.5);
   // sombra de contato suave
   vec2 sh = vec2((p.x - uCap.x * ar) / uShadow.y, (p.y - (uCap.y - uShadow.x)) / uShadow.z);
-  float s = exp(-dot(sh, sh)) * (1.0 - 0.7 * uOpen);
+  float s = exp(-dot(sh, sh)) * (1.0 - uOpen);
   col *= 1.0 - 0.10 * s;
+  col = mix(col, paper, uFade);
   // grão fino
   col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.012;
   gl_FragColor = vec4(col, 1.0);
@@ -138,7 +166,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   const bgMat = new THREE.ShaderMaterial({
     vertexShader: BG_VERT,
     fragmentShader: BG_FRAG,
-    uniforms: { uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uCap: { value: new THREE.Vector2(0.7, 0.5) }, uOpen: { value: 0 }, uShadow: { value: new THREE.Vector3(0.27, 0.32, 0.045) } },
+    uniforms: { uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uCap: { value: new THREE.Vector2(0.7, 0.5) }, uOpen: { value: 0 }, uFade: { value: 0 }, uShadow: { value: new THREE.Vector3(0.27, 0.32, 0.045) } },
     depthWrite: false,
     depthTest: false,
   });
@@ -208,7 +236,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   spin.add(cap, base);
 
   // ---------- grânulos ----------
-  const N = phone ? 170 : 320;
+  const N = phone ? 190 : 320;
   const rand = rng(11);
   const gGeo = new THREE.IcosahedronGeometry(0.065, 2);
   const gMat = new THREE.MeshPhysicalMaterial({ roughness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.2 });
@@ -223,6 +251,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   const col = new THREE.Color();
   type Grain = { p0: THREE.Vector3; p1: THREE.Vector3; delay: number; s: number; ph: number; sp: number; rot: THREE.Euler };
   const data: Grain[] = [];
+  const tints: { from: THREE.Color; to: THREE.Color }[] = [];
   // Espaço interno da metade de vidro: cilindro de BASE_Y até GLASS_END e meia esfera abaixo.
   // Cada grânulo só é aceito se ele inteiro (raio + balanço) couber, com folga, dentro da parede.
   const GLASS_END = BASE_Y - 1.25;
@@ -265,17 +294,26 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     }
     col.setHex(c);
     grains.setColorAt(i, col);
+    // na cruz todo mundo fica verde, em tons vizinhos; os navy continuam navy
+    tints.push({ from: col.clone(), to: c === 0x0e3e7c ? col.clone() : new THREE.Color(0x27c58b).lerp(new THREE.Color(i % 3 ? 0x27c58b : 0x8fe6c2), 0.55) });
   }
   if (grains.instanceColor) grains.instanceColor.needsUpdate = true;
   spin.add(grains);
+  grains.frustumCulled = false; // a chuva sai de longe da caixa original
+
+  // a cruz e a chuva são pensadas na tela (espaço do mundo), não na cápsula inclinada
+  const cross = crossPoints(N, rand);
+  const rain = data.map(() => ({ x: rand() - 0.5, z: rand(), delay: rand() }));
 
   // ---------- layout ----------
   // A cápsula ocupa o espaço reservado pelo layout (.hero__art); o canvas cobre o hero inteiro.
   // Inclinada, com a tampa para cima e para a direita, em cima do nome FarmaSousa.
   const CAP_L = 3.0; // comprimento da cápsula fechada (unidades do modelo)
   const CAP_D = 1.3; // diâmetro
-  const layout = { cx: 0.7, cy: 0.5, baseZ: -0.62 };
+  const layout = { cx: 0.7, cy: 0.5, baseZ: -0.62, visW: 1, visH: 1 };
+  let settled = false; // a chuva acabou e o último quadro já está desenhado
   const resize = () => {
+    settled = false;
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
@@ -308,6 +346,8 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
 
     const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     const visW = visH * camera.aspect;
+    layout.visW = visW;
+    layout.visH = visH;
     root.position.set((layout.cx - 0.5) * visW, (0.5 - layout.cy) * visH, 0);
     root.scale.setScalar(pxPerUnit / (h / visH));
     bgMat.uniforms.uCap.value.set(layout.cx, 1 - layout.cy);
@@ -341,6 +381,9 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   const q = new THREE.Quaternion();
   const v = new THREE.Vector3();
   const sc = new THREE.Vector3();
+  const w = new THREE.Vector3();
+  const toSpin = new THREE.Matrix4();
+  let painted = 0;
   let first = true;
   // "vida" da cápsula: 0 = parada no primeiro quadro, que é exatamente o pôster (o canvas entra por baixo dele
   // sem salto). Depois de wake(), o balanço, o giro dos grânulos e o mouse entram aos poucos.
@@ -350,7 +393,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
 
   const frame = () => {
     raf = requestAnimationFrame(frame);
-    if (!visible || !running) {
+    if (!visible || !running || (settled && target >= 1)) {
       clock.getDelta();
       return;
     }
@@ -360,8 +403,12 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     lt += dt * lv;
     const t = lt;
 
-    prog += (target - prog) * Math.min(1, dt * 6);
-    const open = smooth(0.04, 0.5, prog);
+    prog += (target - prog) * Math.min(1, dt * 7);
+    if (Math.abs(target - prog) < 0.0005) prog = target;
+    settled = prog >= 1;
+    // roteiro do scroll: abre (0,02–0,26), solta os grânulos, cruz (0,28–0,56), chuva (0,56–0,86)
+    const open = smooth(0.02, 0.26, prog);
+    const leave = smooth(0.24, 0.52, prog); // as metades saem da tela
     const idleOpen = 0.035 * (0.5 + 0.5 * Math.sin(t * 1.1));
 
     tilt.x += (pointer.x * lv - tilt.x) * Math.min(1, dt * 3);
@@ -374,12 +421,24 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     rig.position.y = Math.sin(t * 0.9) * 0.06 * (1 - open);
     spin.rotation.y = t * 0.25;
 
-    cap.position.y = CAP_Y + (open * 1.25 + idleOpen);
-    base.position.y = BASE_Y - (open * 1.0 + idleOpen * 0.6);
+    const away = (leave * (layout.visW + layout.visH) * 0.75) / root.scale.x;
+    cap.position.y = CAP_Y + (open * 1.25 + idleOpen) + away;
+    base.position.y = BASE_Y - (open * 1.0 + idleOpen * 0.6) - away;
+    // fora da tela elas não são desenhadas: sem o vidro, o quadro também pula a passada de transmissão
+    cap.visible = base.visible = leave < 0.999;
+
+    // a cruz: centro da tela, de frente, com um giro leve
+    root.updateMatrixWorld();
+    toSpin.copy(spin.matrixWorld).invert();
+    const size = Math.min(layout.visH * 0.25, layout.visW * 0.33);
+    const ry = Math.sin(t * 0.7) * 0.28 + tilt.x * 0.35 + (1 - smooth(0.3, 0.54, prog)) * 1.6;
+    const cos = Math.cos(ry);
+    const sin = Math.sin(ry);
+    const bead = (cross.step * size * 0.5) / (GRAIN_R * root.scale.x);
 
     for (let i = 0; i < N; i++) {
       const d = data[i];
-      const k = expoOut(smooth(0.12 + d.delay, 0.62 + d.delay, prog));
+      const k = expoOut(smooth(0.06 + d.delay * 0.4, 0.36 + d.delay * 0.4, prog));
       v.lerpVectors(d.p0, d.p1, k);
       // os que ainda estão dentro acompanham a metade de vidro
       v.y -= (1 - k) * (open * 1.0 + idleOpen * 0.6);
@@ -387,17 +446,36 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
       v.x += Math.sin(t * d.sp + d.ph) * f;
       v.y += Math.cos(t * d.sp * 0.8 + d.ph) * f;
       v.z += Math.sin(t * d.sp * 0.6 + d.ph * 2) * f * 0.6;
+      const g = smooth(0.28 + d.delay * 0.3, 0.41 + d.delay * 0.3, prog);
+      if (g > 0) {
+        const c = cross.pts[i];
+        const r = rain[i];
+        const fall = Math.min(1, Math.max(0, (prog - 0.56 - r.delay * 0.12) / 0.18));
+        const drop = fall * fall;
+        w.set((c.x * cos + c.z * sin) * size, c.y * size, (c.z * cos - c.x * sin) * size);
+        w.x += (r.x * layout.visW * 1.1 - w.x) * fall * 0.75;
+        w.y -= drop * layout.visH * 1.15;
+        w.z += fall * r.z * 2.4; // alguns passam perto da câmera
+        v.lerp(w.applyMatrix4(toSpin), g);
+      }
       d.rot.x += dt * lv * d.sp * 0.6;
       d.rot.y += dt * lv * d.sp * 0.4;
       q.setFromEuler(d.rot);
-      sc.setScalar(d.s * (1 + 0.08 * k));
+      sc.setScalar(THREE.MathUtils.lerp(d.s * (1 + 0.08 * k), bead * (0.9 + 0.12 * d.s), g));
       m4.compose(v, q, sc);
       grains.setMatrixAt(i, m4);
     }
     grains.instanceMatrix.needsUpdate = true;
+    const green = smooth(0.3, 0.5, prog);
+    if (green !== painted && grains.instanceColor) {
+      painted = green;
+      tints.forEach((c, i) => grains.setColorAt(i, col.copy(c.from).lerp(c.to, green)));
+      grains.instanceColor.needsUpdate = true;
+    }
 
     bgMat.uniforms.uTime.value = t;
     bgMat.uniforms.uOpen.value = open;
+    bgMat.uniforms.uFade.value = smooth(0.62, 0.92, prog);
     renderer.render(scene, camera);
     if (first) {
       first = false;

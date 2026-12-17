@@ -1,7 +1,7 @@
 import type { HeroScene } from './hero3d';
 
 /**
- * Cápsula da hero em tablet e celular: a mesma peça do WebGL, em quatro imagens prontas
+ * Cápsula da hero em aparelho com pouca memória: a mesma peça do WebGL, em quatro imagens prontas
  * (scripts/render-hero-layers.mjs). Só mexe em transform e opacity, então roda inteira no
  * compositor: sem three.js, sem shaders para compilar e sem tela cheia redesenhada a cada quadro.
  */
@@ -48,15 +48,18 @@ export async function mountHeroLite(art: HTMLElement): Promise<HeroScene> {
   let last = 0;
 
   const draw = () => {
-    const open = smooth(0.04, 0.5, prog);
-    const c = open * 1.25 * unit;
-    const b = open * unit;
+    const open = smooth(0.02, 0.28, prog);
+    const leave = smooth(0.4, 0.75, prog);
+    const fall = smooth(0.6, 0.95, prog);
+    const c = (open * 1.25 + leave * 5) * unit;
+    const b = (open + leave * 5) * unit;
     host.style.rotate = `${(open * 30).toFixed(2)}deg`;
     cap.style.transform = `translate3d(${(AX * c).toFixed(1)}px, ${(-AY * c).toFixed(1)}px, 0)`;
     for (const el of base) el.style.transform = `translate3d(${(-AX * b).toFixed(1)}px, ${(AY * b).toFixed(1)}px, 0)`;
-    glass.style.opacity = (1 - smooth(0.16, 0.46, prog)).toFixed(3);
-    cloud.style.opacity = smooth(0.14, 0.34, prog).toFixed(3);
-    cloud.style.transform = `scale(${(0.3 + 0.7 * smooth(0.12, 0.85, prog)).toFixed(4)})`;
+    glass.style.opacity = (1 - smooth(0.1, 0.26, prog)).toFixed(3);
+    cloud.style.opacity = (smooth(0.08, 0.2, prog) * (1 - smooth(0.8, 0.95, prog))).toFixed(3);
+    // a nuvem cresce e depois desce junto com a chegada dos serviços (o host está girado 30 graus)
+    cloud.style.transform = `translate3d(${(fall * 1.5 * unit).toFixed(1)}px, ${(fall * 2.6 * unit).toFixed(1)}px, 0) scale(${(0.3 + 0.7 * smooth(0.06, 0.5, prog)).toFixed(4)})`;
   };
   const frame = (now: number) => {
     const dt = Math.min((now - last) / 1000, 0.05);
@@ -75,8 +78,7 @@ export async function mountHeroLite(art: HTMLElement): Promise<HeroScene> {
 
   return {
     setProgress: (p) => {
-      // no celular a hero não fica presa: a cápsula abre antes de sair da tela
-      target = window.innerWidth < 768 ? Math.min(1, p * 2.2) : p;
+      target = p;
       if (raf || prog === target) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);

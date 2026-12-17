@@ -340,40 +340,58 @@ export function orderStory() {
 }
 
 /* ---------------------------------------------------------------
-   Hero: progresso do scroll para a cena 3D e para o texto
+   Passagem da hero para os serviços. A hero ganha altura (.is-journey no app.css) e o conteúdo dela
+   fica preso com position: sticky, sem pin por script: no toque o pin treme. Só é ligada quando a
+   cápsula animada vai mesmo aparecer; sem ela a hero continua com uma tela só.
 ---------------------------------------------------------------- */
-export function heroScroll(onProgress: (p: number) => void) {
+export function heroJourney(onProgress: (p: number) => void) {
   const hero = $('[data-hero]');
   const sticky = $('.hero__sticky');
   if (!hero || !sticky) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 768px)', () => {
-    if (RM) return;
-    const copy = $('.hero__word');
-    const meta = $('.hero__foot');
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: hero,
-        start: 'top top',
-        end: '+=75%',
-        pin: sticky,
-        scrub: 0.6,
-        onUpdate: (self) => onProgress(self.progress),
-      },
-    });
-    // a entrada (Motion) anima os filhos; aqui só os contêineres, para as duas não brigarem pelo mesmo elemento
-    tl.fromTo([copy, meta], { y: 0, opacity: 1 }, { y: -60, opacity: 0, ease: 'none', stagger: 0.05, immediateRender: false }, 0.35);
-    return () => onProgress(0);
-  });
-  mm.add('(max-width: 767px)', () => {
-    ScrollTrigger.create({
-      trigger: hero,
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-      onUpdate: (self) => onProgress(self.progress * 0.85),
-    });
-  });
+  const next = hero.nextElementSibling!;
+  const before = next.getBoundingClientRect().top;
+  const past = window.scrollY > hero.offsetHeight * 0.9;
+  const root = document.documentElement;
+  // quem já tinha passado da hero continua vendo o mesmo trecho. O ajuste automático do navegador
+  // fica desligado nesse instante: o Safari não tem, e nos outros os dois somariam
+  root.style.overflowAnchor = 'none';
+  hero.classList.add('is-journey');
+  if (past) window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: 'instant' as ScrollBehavior });
+  requestAnimationFrame(() => requestAnimationFrame(() => (root.style.overflowAnchor = '')));
+  const range = () => `+=${hero.offsetHeight - sticky.offsetHeight}`;
+  ScrollTrigger.create({ trigger: hero, start: 'top top', end: range, invalidateOnRefresh: true, onUpdate: (self) => onProgress(self.progress), onRefresh: (self) => onProgress(self.progress) });
+  // a entrada (Motion) anima os filhos; aqui só os contêineres, para as duas não brigarem pelo mesmo elemento
+  gsap
+    .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: range, scrub: 0.4, invalidateOnRefresh: true } })
+    .fromTo(['.hero__word', '.hero__foot'], { y: 0, autoAlpha: 1 }, { y: -60, autoAlpha: 0, ease: 'none', duration: 0.16, stagger: 0.03, immediateRender: false }, 0.08)
+    .to({}, { duration: 0.01 }, 0.99);
+}
+
+/* ---------------------------------------------------------------
+   Chamada final: o caminho inverso da hero. Os grânulos voltam e a cápsula se fecha dentro da frase.
+---------------------------------------------------------------- */
+export function finale() {
+  const sec = $('[data-final]');
+  const fcap = sec && $('[data-fcap]', sec);
+  if (!sec || !fcap) return;
+  const lines = $$('.finale__ln > span', sec);
+  if (RM) return;
+  inView(
+    $('.finale__title', sec)!,
+    () => {
+      animate(lines, { transform: ['translateY(112%)', 'translateY(0%)'] }, { duration: 1.1, ease: EASE.expo, delay: stagger(0.09) });
+    },
+    { amount: 0.15 },
+  );
+  const part = (n: string) => $(`.fcap__${n}`, fcap);
+  gsap
+    .timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: fcap, start: 'top 98%', end: 'center 46%', scrub: 0.5 } })
+    .fromTo(part('rig'), { rotate: 18 }, { rotate: 54.5, duration: 1, ease: 'power2.out' }, 0)
+    .fromTo(part('cap'), { xPercent: 34, yPercent: -42 }, { xPercent: 0, yPercent: 0, duration: 0.95, ease: 'power2.inOut' }, 0)
+    .fromTo(part('base'), { xPercent: -16, yPercent: 20 }, { xPercent: 0, yPercent: 0, duration: 0.95, ease: 'power2.inOut' }, 0)
+    .fromTo(part('cloud'), { scale: 1.7 }, { scale: 0.24, duration: 0.8, ease: 'power1.in' }, 0)
+    .fromTo(part('cloud'), { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0.62)
+    .fromTo(part('full'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
 }
 
 /* ---------------------------------------------------------------
