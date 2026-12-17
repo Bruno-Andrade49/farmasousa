@@ -957,47 +957,33 @@ html:not(.js) .preloader,
 }
 
 /* ==========================================================================
-   Fundo que muda de cor com a rolagem (camadas fixas; ver pageColors em motion.ts).
+   Cores da página: um degradê único atrás de tudo (ver pageColors em motion.ts).
    Sem JS, cada seção continua pintando a própria cor.
    ========================================================================== */
-.bgfx {
-  position: fixed;
+.bgflow {
+  position: absolute;
   inset: 0 0 auto;
-  height: 100vh;
-  height: 100lvh;
   z-index: -1;
   pointer-events: none;
 }
-.bgfx__layer {
+.bgflow > div {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  will-change: opacity;
+  inset-inline: 0;
 }
-.has-bgfx .bento-sec,
-.has-bgfx .finale,
-.has-bgfx .order {
+.has-bgflow :is(.bento-sec, .fp, .order, .store, .where, .faq-sec, .finale) {
   background: transparent;
 }
-.has-bgfx .fp {
-  background: transparent;
-  border-radius: 0;
+/* as cores fortes ganham mais respiro em cima e embaixo, para o degradê ter onde se desfazer */
+.has-bgflow {
+  --blend: clamp(170px, 29svh, 300px);
+}
+.has-bgflow .fp {
   margin-top: 0;
+  border-radius: 0;
+  padding-block: var(--blend);
 }
-
-/* Tom da página: quando o fundo vira vermelho, o que ainda está na tela acompanha.
-   Os logos e textos cinza ficam brancos; a barra e o botão flutuante ficam sólidos,
-   em vez de tingir de rosa por transparência; o verde não briga com o vermelho. */
-.labs__t {
-  transition: color 400ms ease;
-}
-[data-tone='red-600'] .labs__t {
-  color: rgba(255, 255, 255, 0.86);
-}
-[data-tone='red-600'] .marquee__group img {
-  /* inverte em vez de pintar de branco: logos com fundo cheio (Germed, Bayer) não viram um borrão */
-  filter: grayscale(1) invert(1) brightness(1.9) contrast(1.15);
-  opacity: 0.95;
+.has-bgflow .where {
+  padding-block: var(--blend);
 }
 [data-tone='red-600'] .nav__bar,
 [data-tone='navy-900'] .nav__bar {
@@ -1017,81 +1003,52 @@ html:not(.js) .preloader,
   box-shadow: var(--shadow-2);
 }
 
-/* Horário na noite azul-tinta: a fachada vira a vitrine acesa da página.
-   Só com o fundo animado (sem JS a seção continua o cartão branco de sempre).
-   As cores do texto viram junto com o fundo: o tom da página (html[data-tone]) troca quando
-   o azul passa da metade da mistura, então o texto claro só aparece sobre fundo já escuro. */
-.has-bgfx .where {
-  background: transparent;
-  transition: color var(--dur-panel) ease;
-}
-.has-bgfx .where .eyebrow,
-.has-bgfx .where .hours__list,
-.has-bgfx .where .hours__list li,
-.has-bgfx .where .dayline,
-.has-bgfx .where .dayline__open,
-.has-bgfx .where .dayline__now,
-.has-bgfx .where .dayline__ticks,
-.has-bgfx .where .hours__addr svg,
-.has-bgfx .where .hours__note {
-  transition: color var(--dur-panel) ease, background-color var(--dur-panel) ease, border-color var(--dur-panel) ease,
-    box-shadow var(--dur-panel) ease, opacity var(--dur-panel) ease;
-}
-.has-bgfx .where .scene {
-  transition: background 1.2s ease, box-shadow var(--dur-panel) ease;
-}
-.has-bgfx .where .cap-btn {
-  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-panel) ease, background-color var(--dur-panel) ease,
-    color var(--dur-panel) ease;
-}
-.has-bgfx .where .cap-btn__ico {
-  transition: transform var(--dur-panel) var(--ease-out), background-color var(--dur-panel) ease, color var(--dur-panel) ease;
-}
+/* Horário na noite azul-tinta: a fachada vira a vitrine acesa da página (sem JS continua o cartão branco). */
 /* o que tem fundo claro próprio continua com texto azul-tinta */
-.has-bgfx .where .status-card,
-.has-bgfx .where .dayline__now i,
-.has-bgfx .where .hours__list li.is-today span:first-child::after {
+.has-bgflow .where .status-card,
+.has-bgflow .where .dayline__now i,
+.has-bgflow .where .hours__list li.is-today span:first-child::after {
   color: var(--ink);
 }
-.has-bgfx[data-tone='navy-900'] .where {
+.has-bgflow .where {
   color: var(--on-dark);
 }
-.has-bgfx[data-tone='navy-900'] .where .eyebrow,
-.has-bgfx[data-tone='navy-900'] .where .hours__list li {
+.has-bgflow .where .eyebrow,
+.has-bgflow .where .hours__list li {
   color: var(--on-dark-2);
 }
-.has-bgfx[data-tone='navy-900'] .where .hours__list,
-.has-bgfx[data-tone='navy-900'] .where .hours__list li {
+.has-bgflow .where .hours__list,
+.has-bgflow .where .hours__list li {
   border-color: rgba(255, 255, 255, 0.12);
 }
-.has-bgfx[data-tone='navy-900'] .where .hours__list li.is-today {
+.has-bgflow .where .hours__list li.is-today {
   color: var(--on-dark);
 }
-.has-bgfx[data-tone='navy-900'] .where .dayline {
+.has-bgflow .where .dayline {
   background-color: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.has-bgfx[data-tone='navy-900'] .where .dayline__open {
+.has-bgflow .where .dayline__open {
   opacity: 0.9;
 }
-.has-bgfx[data-tone='navy-900'] .where .dayline__now {
+.has-bgflow .where .dayline__now {
   background-color: var(--on-dark);
 }
-.has-bgfx[data-tone='navy-900'] .where .dayline__ticks,
-.has-bgfx[data-tone='navy-900'] .where .hours__note {
+.has-bgflow .where .dayline__ticks,
+.has-bgflow .where .hours__note {
   color: rgba(243, 247, 251, 0.6);
 }
-.has-bgfx[data-tone='navy-900'] .where .hours__addr svg {
+.has-bgflow .where .hours__addr svg {
   color: var(--green-400);
 }
-.has-bgfx[data-tone='navy-900'] .where .scene {
+.has-bgflow .where .scene {
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
-.has-bgfx[data-tone='navy-900'] .where .cap-btn--navy {
+.has-bgflow .where .cap-btn--navy {
   --cb-bg: var(--white);
   --cb-fg: var(--ink);
 }
-.has-bgfx[data-tone='navy-900'] .where .cap-btn--ghost {
+.has-bgflow .where .cap-btn--ghost {
   --cb-fg: var(--on-dark);
   --cb-ico-bg: rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
@@ -1116,12 +1073,12 @@ html:not(.js) .preloader,
   overflow: hidden;
   text-align: center;
 }
-/* a passagem para os serviços (heroJourney no motion.ts): a tela da hero fica presa enquanto a cápsula
-   abre, os grânulos formam a cruz e chovem; nos últimos 85% da tela a seção seguinte já sobe por cima */
+/* a passagem para os serviços (heroPath.ts): a tela da hero fica presa enquanto a cápsula deita e rola
+   para cima; nos últimos 85% da tela a seção seguinte sobe encostada nela */
 .hero.is-journey::after {
   content: '';
   display: block;
-  height: 190svh;
+  height: 150svh;
 }
 .hero.is-journey .hero__sticky {
   position: sticky;
@@ -1178,45 +1135,6 @@ html:not(.js) .preloader,
   transition: opacity 400ms var(--ease-out) 900ms;
 }
 .hero.is-3d .hero__poster {
-  opacity: 0;
-}
-/* tablet e celular: a cápsula em camadas prontas (src/fx/heroLite.ts), por baixo do pôster enquanto ele sai */
-.hero.is-lite .hero__canvas {
-  display: none;
-}
-.hero.is-lite .hero__poster {
-  opacity: 0;
-  transition: opacity 300ms linear;
-}
-.hero-lite {
-  position: absolute;
-  inset: 0;
-}
-.hero-lite.is-awake {
-  animation: lite-float 3.5s ease-in-out 300ms infinite alternate;
-}
-@keyframes lite-float {
-  to {
-    transform: translateY(-9px);
-  }
-}
-.hero-lite img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  will-change: transform, opacity;
-}
-.hero-lite .hero-lite__glass-empty {
-  opacity: 0.5; /* o vidro vazio deixa ver o fundo */
-}
-/* a nuvem de grânulos foi renderizada numa caixa 2x maior que a da cápsula */
-.hero-lite .hero-lite__cloud {
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  max-width: none;
   opacity: 0;
 }
 @media (hover: none), (pointer: coarse) {
@@ -3042,43 +2960,37 @@ html:not(.js) .facade .awn {
 .finale__ln--green {
   color: var(--green-700);
 }
-/* a cápsula deitada: o comprimento dela é a largura da caixa */
-.fcap {
-  position: relative;
-  z-index: -1; /* aberta, ela passa por trás das letras */
-  flex: none;
-  width: 1.95em;
-  height: 0.85em;
-}
-/* as imagens trazem a cápsula inclinada 35,5 graus numa caixa 1,03x o comprimento; o giro a deita */
+/* a cápsula entra na frase como uma palavra e acompanha o mouse (finale em motion.ts) */
 .finale__ln > .fcap {
+  position: relative;
   display: block;
+  flex: none;
+  width: 2.15em;
+  aspect-ratio: 600 / 274;
 }
-.fcap__rig {
+.fcap::before {
+  content: '';
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 103%;
-  aspect-ratio: 720 / 822;
-  translate: -50% -50%;
-  transform: rotate(54.5deg);
+  inset: auto 6% -16%;
+  height: 26%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(11, 31, 58, 0.2), transparent);
+  transform: translateX(var(--sx, 0));
 }
-.fcap__rig > *,
-.fcap__base img {
+.fcap img,
+.fcap canvas {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
 }
-.fcap__base img:not(.fcap__full) {
-  opacity: 0.5;
+.fcap canvas {
+  opacity: 0;
 }
-.fcap__rig > .fcap__cloud {
-  inset: -50%;
-  width: 200%;
-  height: 200%;
+.fcap.is-live canvas {
+  opacity: 1;
+}
+.fcap.is-live img {
   opacity: 0;
 }
 .finale__foot {
