@@ -363,8 +363,25 @@ export function heroJourney(onProgress: (p: number) => void) {
   // a entrada (Motion) anima os filhos; aqui só os contêineres, para as duas não brigarem pelo mesmo elemento
   gsap
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: range, scrub: 0.4, invalidateOnRefresh: true } })
-    .fromTo(['.hero__word', '.hero__foot'], { y: 0, autoAlpha: 1 }, { y: -60, autoAlpha: 0, ease: 'none', duration: 0.16, stagger: 0.03, immediateRender: false }, 0.08)
+    // o nome e o rodapé sobem em velocidades diferentes, os dois mais rápido que a cápsula (parallax)
+    .fromTo('.hero__word', { y: 0 }, { y: () => -window.innerHeight * 0.32, ease: 'power1.in', duration: 0.26, immediateRender: false }, 0)
+    .fromTo('.hero__foot', { y: 0 }, { y: () => -window.innerHeight * 0.18, ease: 'power1.in', duration: 0.26, immediateRender: false }, 0)
+    .fromTo(['.hero__foot', '.hero__word'], { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.12, stagger: 0.03, immediateRender: false }, 0.09)
     .to({}, { duration: 0.01 }, 0.99);
+  // com mouse, o nome desliza um pouco para o lado oposto: ele é a camada da frente
+  const name = $('.hero__word .ln'); // a linha inteira, com a máscara junto: senão a borda corta as letras
+  if (!name || !finePointer()) return;
+  const x = gsap.quickTo(name, 'x', { duration: 0.9, ease: 'power3' });
+  const y = gsap.quickTo(name, 'y', { duration: 0.9, ease: 'power3' });
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (window.scrollY > window.innerHeight) return;
+      x((0.5 - e.clientX / window.innerWidth) * 26);
+      y((0.5 - e.clientY / window.innerHeight) * 12);
+    },
+    { passive: true },
+  );
 }
 
 /* ---------------------------------------------------------------

@@ -305,6 +305,20 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   const cross = crossPoints(N, rand);
   const rain = data.map(() => ({ x: rand() - 0.5, z: rand(), delay: rand() }));
 
+  // ---------- parallax ----------
+  // Esferas soltas em profundidades diferentes: as de perto passam rápido, as de longe quase não andam.
+  // [x, y] em meia tela a partir do centro, z (a câmera está em 10), raio
+  const FLOAT: [number, number, number, number, number][] = (
+    phone
+      ? [[-0.82, 0.5, 3.4, 0.17, 0], [0.86, 0.12, 2.4, 0.13, 3], [0.78, 0.7, -5, 0.15, 2], [-0.66, 0.16, -4, 0.13, 3], [-0.9, -0.42, 1.5, 0.11, 2], [0.9, -0.5, -3, 0.14, 1], [0.3, 0.74, -7, 0.14, 0], [-0.4, 0.68, -6, 0.13, 2]]
+      : [[-0.86, 0.46, 4.2, 0.2, 0], [0.84, -0.6, 3.6, 0.17, 2], [0.62, 0.52, 1.6, 0.12, 3], [-0.6, 0.14, 1.2, 0.1, 2], [-0.46, 0.6, -4, 0.15, 3], [0.4, 0.2, -5, 0.15, 0], [0.9, 0.36, -3, 0.15, 1], [-0.88, -0.36, -2, 0.15, 3], [-0.74, 0.72, -7, 0.18, 2], [0.28, 0.72, -8, 0.18, 2], [0.74, 0.06, -7, 0.17, 3], [-0.32, 0.3, -8, 0.17, 1], [-0.7, -0.68, 2.2, 0.12, 1], [0.6, -0.8, -5, 0.15, 3]]
+  ) as [number, number, number, number, number][];
+  const floats = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(GRAIN_R, 7), gMat, FLOAT.length);
+  floats.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  floats.frustumCulled = false;
+  FLOAT.forEach((f, i) => floats.setColorAt(i, col.setHex(palette[f[4]][0])));
+  scene.add(floats);
+
   // ---------- layout ----------
   // A cápsula ocupa o espaço reservado pelo layout (.hero__art); o canvas cobre o hero inteiro.
   // Inclinada, com a tampa para cima e para a direita, em cima do nome FarmaSousa.
@@ -414,7 +428,28 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     tilt.x += (pointer.x * lv - tilt.x) * Math.min(1, dt * 3);
     tilt.y += (pointer.y * lv - tilt.y) * Math.min(1, dt * 3);
 
-    root.position.y += 0; // posição fixa (ajustada no resize)
+    // parallax: a câmera anda de lado com o mouse (no toque, balança sozinha bem devagar) e continua olhando
+    // para o centro; o que está perto se desloca mais do que o que está longe
+    const swayX = tilt.x * 0.9 + Math.sin(t * 0.45) * 0.28 * lv;
+    const swayY = -tilt.y * 0.5 + Math.cos(t * 0.36) * 0.14 * lv;
+    camera.position.set(swayX, swayY, 10);
+    camera.lookAt(0, 0, 0);
+    // na rolagem a cápsula sobe mais devagar que o nome, que passa na frente dela
+    root.position.y = (0.5 - layout.cy) * layout.visH + open * layout.visH * 0.05;
+    const gone = smooth(0.3, 0.48, prog);
+    floats.visible = gone < 1 && life > 0;
+    if (floats.visible) {
+      for (let i = 0; i < FLOAT.length; i++) {
+        const [x, y, z, r] = FLOAT[i];
+        const far = (10 - z) / 10; // quanto a tela "mede" naquela profundidade
+        const speed = 0.9 / (far * far);
+        w.set((x * layout.visW * far) / 2, ((y * far) / 2 + prog * speed * far) * layout.visH + Math.sin(t * 0.7 + i * 1.7) * 0.07, z);
+        sc.setScalar((r / GRAIN_R) * lv * (1 - gone));
+        m4.compose(w, q.identity(), sc);
+        floats.setMatrixAt(i, m4);
+      }
+      floats.instanceMatrix.needsUpdate = true;
+    }
     rig.rotation.z = THREE.MathUtils.lerp(layout.baseZ, layout.baseZ - 0.53, open) + tilt.x * 0.12;
     rig.rotation.x = 0.18 + tilt.y * 0.18 + open * 0.35;
     rig.rotation.y = tilt.x * 0.25;
@@ -474,6 +509,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     }
 
     bgMat.uniforms.uTime.value = t;
+    bgMat.uniforms.uCap.value.set(layout.cx + swayX * 0.03, 1 - layout.cy + swayY * 0.03);
     bgMat.uniforms.uOpen.value = open;
     bgMat.uniforms.uFade.value = smooth(0.62, 0.92, prog);
     renderer.render(scene, camera);
