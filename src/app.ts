@@ -1,4 +1,5 @@
 import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 import { $, isLightDevice, isPhone, reducedMotion } from './lib/dom';
 import { initSmoothScroll, jumpTo } from './lib/scroll';
 import { initStatus } from './ui/status';
@@ -10,6 +11,7 @@ import { bentoLife, finale, heroIntro, heroJourney, orderStory, pageColors, read
 import type { HeroScene } from './fx/hero3d';
 
 inject();
+injectSpeedInsights();
 initSmoothScroll();
 initLinks();
 initStatus();
