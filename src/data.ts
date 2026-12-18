@@ -51,14 +51,14 @@ export function openStatus(date = new Date()) {
   const { day, minutes } = nowInCabaceiras(date);
   const [o, c] = HOURS[day];
   if (minutes >= o && minutes < c) {
-    return { open: true, label: `Aberto agora · fecha às ${fmt(c)}`, short: `Aberto · fecha ${fmtShort(c)}`, day };
+    return { open: true, label: `Aberto agora | fecha às ${fmt(c)}`, short: `Aberto | fecha ${fmtShort(c)}`, day };
   }
-  if (minutes < o) return { open: false, label: `Fechado · abre hoje às ${fmt(o)}`, short: `Fechado · abre ${fmtShort(o)}`, day };
+  if (minutes < o) return { open: false, label: `Fechado | abre hoje às ${fmt(o)}`, short: `Fechado | abre ${fmtShort(o)}`, day };
   const next = (day + 1) % 7;
   return {
     open: false,
-    label: `Fechado · abre ${next === 0 ? 'domingo' : 'amanhã'} às ${fmt(HOURS[next][0])}`,
-    short: `Fechado · abre ${fmtShort(HOURS[next][0])}`,
+    label: `Fechado | abre ${next === 0 ? 'domingo' : 'amanhã'} às ${fmt(HOURS[next][0])}`,
+    short: `Fechado | abre ${fmtShort(HOURS[next][0])}`,
     day,
   };
 }
