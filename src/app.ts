@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import { $, isLightDevice, isPhone, reducedMotion } from './lib/dom';
 import { initSmoothScroll, jumpTo } from './lib/scroll';
 import { initStatus } from './ui/status';
@@ -8,6 +9,7 @@ import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, in
 import { bentoLife, finale, heroIntro, heroJourney, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
 
+inject();
 initSmoothScroll();
 initLinks();
 initStatus();
