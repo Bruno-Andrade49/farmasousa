@@ -77,7 +77,7 @@
   --s-8: 64px;
   --s-9: 96px;
   --s-10: 128px;
-  --section: clamp(80px, 6vw + 56px, 160px);
+  --section: clamp(56px, 4.5vw + 28px, 88px);
   /* Largura: o conteúdo ocupa exatamente a largura da barra do header */
   --util-h: 34px; /* barra de cima (horário, entrega, telefone, endereço) */
   --maxw: 1280px; /* largura máxima da barra do header e de todo o conteúdo */

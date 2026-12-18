@@ -23,7 +23,7 @@
     --fs-48: clamp(1.25rem, 5vw, 1.4375rem);
     --fs-64: clamp(1.375rem, 6.2vw, 1.625rem);
     --fs-96: clamp(1.625rem, 7.4vw, 2rem);
-    --section: 72px;
+    --section: 48px;
   }
 
   .eyebrow {
@@ -93,8 +93,8 @@
      SERVIÇOS: bento de duas colunas com proporções de celular
      ------------------------------------------------------------------------ */
   .bento-sec {
-    padding-top: 16px;
-    padding-bottom: 56px;
+    padding-top: var(--section);
+    padding-bottom: 0;
   }
   .bento {
     gap: 10px;
@@ -256,28 +256,40 @@
   }
 
   .labs {
-    padding-top: 52px;
+    padding-block: var(--section);
   }
   .labs__t {
     font-size: 0.75rem;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
+  }
+  .marquee {
+    padding-block: 12px;
+    min-height: 60px;
   }
   .marquee__group {
     gap: 36px;
     padding-right: 36px;
   }
+  .marquee__group li {
+    height: 36px;
+  }
   .marquee__group img {
     height: 24px;
-    max-width: 104px;
+    max-width: 112px;
   }
 
   /* ------------------------------------------------------------------------
      FARMÁCIA POPULAR: indicações num trilho de duas linhas
      ------------------------------------------------------------------------ */
   .fp {
-    padding-block: 64px 72px;
+    padding-block: var(--section);
     border-radius: 32px 32px 0 0;
     margin-top: -32px;
+  }
+  .has-bgfx .fp {
+    padding-block: var(--section);
+    border-radius: 0;
+    margin-top: 0;
   }
   .fp__brand {
     gap: 12px;
@@ -604,7 +616,7 @@
      CHAMADA FINAL
      ------------------------------------------------------------------------ */
   .finale {
-    padding-block: 40px 64px;
+    padding-block: var(--section);
   }
   .finale__foot {
     justify-items: stretch;
@@ -619,7 +631,7 @@
      RODAPÉ
      ------------------------------------------------------------------------ */
   .footer {
-    padding-top: 40px;
+    padding-top: var(--section);
   }
   .footer__grid {
     gap: 28px 20px;

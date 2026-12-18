@@ -26,7 +26,7 @@
 - **Atenção farmacêutica:** orientação sobre dose, horário e interação entre medicamentos no balcão ou pelo WhatsApp.
 - **Programa Farmácia Popular do Brasil:** unidade credenciada com retirada gratuita de medicamentos para 11 indicações (hipertensão, diabetes, asma, colesterol, anticoncepção, Parkinson, glaucoma, rinite, osteoporose, absorventes do Dignidade Menstrual e fraldas geriátricas a partir de 60 anos).
 - **Principais laboratórios disponíveis:** EMS, Medley, Aché, Cimed, Neo Química, Bayer, Sanofi, Pfizer, Novartis e Germed.
-- **Formas de pagamento:** dinheiro e cartões de crédito e débito nas principais bandeiras.
+- **Formas de pagamento:** crédito, débito (nas principais bandeiras), dinheiro e PIX.
 
 ## Dados legais (ANVISA / RDC 44/2009)
 

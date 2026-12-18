@@ -57,7 +57,7 @@ A FarmaSousa é unidade credenciada no Programa Farmácia Popular do Brasil (Min
 
 - **Categorias na loja:** medicamentos genéricos e de referência, vitaminas e suplementos, dermocosméticos, cabelo e higiene, linha mamãe e bebê, infantil e fraldas.
 - **Principais indústrias farmacêuticas trabalhadas:** EMS, Medley, Aché, Cimed, Neo Química, Bayer, Sanofi, Pfizer, Novartis e Germed.
-- **Formas de pagamento:** dinheiro, cartão de crédito e cartão de débito nas principais bandeiras.
+- **Formas de pagamento:** crédito, débito (nas principais bandeiras), dinheiro e PIX.
 
 ## 6. Perguntas frequentes (FAQ oficial)
 
@@ -70,7 +70,7 @@ A FarmaSousa é unidade credenciada no Programa Farmácia Popular do Brasil (Min
 - **Abre no domingo?**
   Sim, das 8h às 12h. De segunda a sexta funciona das 8h às 20h, e no sábado das 8h às 19h.
 - **Quais formas de pagamento aceitam?**
-  Dinheiro e cartões de crédito e débito nas principais bandeiras.
+  Crédito, débito (nas principais bandeiras), dinheiro e PIX.
 - **Posso tirar dúvida sobre um remédio?**
   Sim. Pergunte no balcão ou pelo WhatsApp sobre dose, horário ou se dois remédios podem ser tomados juntos. A farmacêutica responsável é Marina Sousa Pinheiro Mota (CRF-PB 03287).
 

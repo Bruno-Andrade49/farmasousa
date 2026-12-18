@@ -510,12 +510,23 @@ export function finale() {
 }
 
 /* ---------------------------------------------------------------
-   Fundo da página que muda de cor com a rolagem.
-   Cada seção com data-bg define a cor; entre uma e outra a cor se mistura
-   enquanto a borda entre elas sobe pela tela (de 95% a 50% da altura): quando o texto
-   da seção nova aparece, o fundo já está quase todo na cor dela. O vermelho começa antes (130%).
-   Só mexe em opacidade de camadas fixas: roda no compositor, sem repintar a página.
+   Fundo da página que muda de cor com a rolagem de forma fluida.
+   Cada seção com data-bg define a cor; entre uma e outra a cor interpola
+   com curva suave (smootherstep) numa faixa ampla da tela, sem saltos nem
+   cortes bruscos. O vermelho começa antes (130%), mas só depois que a hero saiu.
 ---------------------------------------------------------------- */
+function parseHexColor(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '').trim();
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  const n = parseInt(full, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function smootherstep(t: number): number {
+  const x = Math.max(0, Math.min(1, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+}
+
 export function pageColors() {
   const secs = $$<HTMLElement>('[data-bg]');
   if (secs.length < 2) return;
@@ -526,17 +537,12 @@ export function pageColors() {
   document.body.prepend(host);
   const root = document.documentElement;
   const meta = $<HTMLMetaElement>('meta[name="theme-color"]');
-  const paper = css.getPropertyValue('--paper').trim();
   const segs = secs.map((el) => {
     const name = el.dataset.bg || 'paper';
-    const color = css.getPropertyValue(`--${name}`).trim();
-    if (name === 'paper') return { el, name, color, layer: null as HTMLElement | null };
-    const layer = document.createElement('div');
-    layer.className = 'bgfx__layer';
-    layer.style.backgroundColor = color;
-    host.appendChild(layer);
-    return { el, name, color, layer };
+    const color = css.getPropertyValue(`--${name}`).trim() || '#f6f7f4';
+    return { el, name, color, rgb: parseHexColor(color) };
   });
+  host.style.backgroundColor = segs[0].color;
   root.classList.add('has-bgfx');
 
   // o tom da página (html[data-tone]) é a cor que domina a tela; o CSS usa isso para
@@ -554,35 +560,36 @@ export function pageColors() {
     const vh = window.innerHeight;
     const tops = segs.map(({ el }) => el.getBoundingClientRect().top + window.scrollY);
     edges = segs.map(({ name }, i) => {
-      const b = tops[i] - vh * 0.5;
+      const b = tops[i] - vh * 0.28;
       // o vermelho é o maior salto de cor: começa antes e entra mais devagar, mas só depois que a hero saiu
-      if (name === 'red-600' && i > 0) return { a: Math.min(Math.max(tops[i] - vh * 1.3, tops[i - 1] + vh * HERO_GONE), b - vh * 0.2), b };
-      return { a: tops[i] - vh * 0.95, b };
+      if (name === 'red-600' && i > 0) return { a: Math.min(Math.max(tops[i] - vh * 1.25, tops[i - 1] + vh * HERO_GONE), b - vh * 0.25), b };
+      return { a: tops[i] - vh * 0.9, b };
     });
   };
-  const ramp = (y: number, e: { a: number; b: number }) => gsap.utils.clamp(0, 1, (y - e.a) / (e.b - e.a));
+
   const update = () => {
     const y = window.scrollY;
-    const half = gsap.utils.clamp(0, 1);
-    let top = { name: 'paper', color: paper, o: 0.5 };
-    segs.forEach((s, i) => {
-      if (!s.layer) return;
-      // entre duas cores fortes (vermelho → menta) o fundo passa pelo papel no meio,
-      // em vez de misturar as duas num rosa acinzentado
-      let enter = ramp(y, edges[i]);
-      if (i > 0 && segs[i - 1].layer) enter = half((enter - 0.5) * 2);
-      const next = segs[i + 1];
-      let leave = 0;
-      if (next) {
-        const p = ramp(y, edges[i + 1]);
-        leave = next.layer ? half(p * 2) : p;
-      }
-      const o = enter * (1 - leave);
-      s.layer.style.opacity = String(o);
-      if (o > top.o) top = { name: s.name, color: s.color, o };
-    });
-    setTone(top.name, top.color);
+    let r = segs[0].rgb[0];
+    let g = segs[0].rgb[1];
+    let b = segs[0].rgb[2];
+    let activeIdx = 0;
+
+    for (let i = 1; i < segs.length; i++) {
+      const e = edges[i];
+      if (!e) continue;
+      const raw = (y - e.a) / Math.max(1, e.b - e.a);
+      if (raw <= 0) break;
+      const t = smootherstep(raw);
+      r = r + (segs[i].rgb[0] - r) * t;
+      g = g + (segs[i].rgb[1] - g) * t;
+      b = b + (segs[i].rgb[2] - b) * t;
+      if (t >= 0.45) activeIdx = i;
+    }
+
+    host.style.backgroundColor = `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+    setTone(segs[activeIdx].name, segs[activeIdx].color);
   };
+
   const sync = () => {
     measure();
     update();

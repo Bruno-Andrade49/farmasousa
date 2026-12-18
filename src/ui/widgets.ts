@@ -135,15 +135,56 @@ export function initGallery() {
   });
 }
 
-/** Faixa de laboratórios: duplica o grupo para o loop sem emenda. */
+/** Faixa de laboratórios: repete os itens o bastante para nunca faltar logo em qualquer tela. */
 export function initMarquee() {
   $$('[data-marquee]').forEach((m) => {
-    const group = $('.marquee__group', m);
-    if (!group) return;
-    const clone = group.cloneNode(true) as HTMLElement;
-    clone.setAttribute('aria-hidden', 'true');
-    $$('img', clone).forEach((img) => img.setAttribute('alt', ''));
-    group.after(clone);
+    const track = $<HTMLElement>('.marquee__track', m);
+    const baseGroup = $<HTMLElement>('.marquee__group', m);
+    if (!track || !baseGroup) return;
+
+    $$('img', baseGroup).forEach((img) => img.removeAttribute('loading'));
+    const baseItems = Array.from(baseGroup.children).map((li) => li.cloneNode(true) as HTMLElement);
+    const BASE_DURATION_S = 36;
+
+    const build = () => {
+      track.innerHTML = '';
+      const half = document.createElement('ul');
+      half.className = 'marquee__group';
+      baseItems.forEach((li) => half.appendChild(li.cloneNode(true)));
+      track.appendChild(half);
+
+      const singleWidth = Math.max(half.getBoundingClientRect().width, 600);
+      const viewportWidth = Math.max(m.clientWidth || window.innerWidth, 1280);
+      // Cada metade sempre ultrapassa a largura da tela com folga, garantindo loop infinito sem vazios
+      const repeatsPerHalf = Math.max(2, Math.ceil((viewportWidth + 480) / singleWidth));
+
+      for (let r = 1; r < repeatsPerHalf; r++) {
+        baseItems.forEach((li) => {
+          const cloneLi = li.cloneNode(true) as HTMLElement;
+          cloneLi.setAttribute('aria-hidden', 'true');
+          $$('img', cloneLi).forEach((img) => img.setAttribute('alt', ''));
+          half.appendChild(cloneLi);
+        });
+      }
+
+      const secondHalf = half.cloneNode(true) as HTMLElement;
+      secondHalf.setAttribute('aria-hidden', 'true');
+      $$('img', secondHalf).forEach((img) => img.setAttribute('alt', ''));
+      track.appendChild(secondHalf);
+
+      track.style.animationDuration = `${BASE_DURATION_S * repeatsPerHalf}s`;
+    };
+
+    build();
+
+    let lastWidth = m.clientWidth;
+    new ResizeObserver(() => {
+      const w = m.clientWidth;
+      if (Math.abs(w - lastWidth) > 80) {
+        lastWidth = w;
+        build();
+      }
+    }).observe(m);
   });
 }
 
