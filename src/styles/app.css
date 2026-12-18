@@ -1168,6 +1168,23 @@ html:not(.js) .preloader,
   max-height: 560px;
   pointer-events: none;
 }
+/* mesma sombra de contato desenhada pelo shader da cena 3D (uShadow em hero3d.ts),
+   sumindo no mesmo ritmo em que o canvas aparece por baixo */
+.hero__art::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: clamp(190px, 28%, 360px);
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(11, 31, 58, 0.095) 0%, rgba(11, 31, 58, 0.04) 45%, transparent 72%);
+  pointer-events: none;
+  transition: opacity 900ms var(--ease-out);
+}
+.hero.is-3d .hero__art::after {
+  opacity: 0;
+}
 /* O pôster é o primeiro quadro da cena 3D, já girado e no tamanho que ela usa (contain na mesma caixa).
    Quando a cena chega, o canvas aparece por baixo (900 ms) e só então o pôster sai (400 ms): sem salto. */
 .hero__poster {
