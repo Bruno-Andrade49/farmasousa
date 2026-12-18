@@ -17,7 +17,7 @@ function seo(): Plugin {
     name: 'farmasousa-seo',
     // %SITE_URL% in index.html / 404.html becomes the absolute address; injects strict CSP meta in production builds
     transformIndexHtml: (html, ctx) => {
-      let out = html.replaceAll('%SITE_URL%', SITE_URL);
+      let out = html.replaceAll('%SITE_URL%', SITE_URL).replaceAll('%BUILD_DATE%', today);
       if (ctx.bundle) {
         out = out.replace(
           '<meta name="viewport"',
@@ -34,6 +34,8 @@ function seo(): Plugin {
           '# Search engines & AI search crawlers',
           'User-agent: *',
           'Allow: /',
+          'Disallow: /design-system',
+          'Disallow: /design-system.html',
           '',
           'User-agent: OAI-SearchBot',
           'Allow: /',
@@ -66,18 +68,29 @@ function seo(): Plugin {
         type: 'asset',
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${SITE_URL}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${SITE_URL}llms.txt</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <image:image>
+      <image:loc>${SITE_URL}og.jpg</image:loc>
+      <image:title>FarmaSousa — Farmácia em Cabaceiras (PB)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${SITE_URL}photos/fachada-900.webp</image:loc>
+      <image:title>Fachada da FarmaSousa no Centro de Cabaceiras (PB)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${SITE_URL}photos/medicamentos-900.webp</image:loc>
+      <image:title>Corredor de medicamentos na FarmaSousa em Cabaceiras</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>${SITE_URL}photos/gondola-900.webp</image:loc>
+      <image:title>Prateleiras de cosméticos e beleza na FarmaSousa</image:title>
+    </image:image>
   </url>
 </urlset>
 `,
