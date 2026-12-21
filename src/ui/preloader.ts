@@ -5,9 +5,10 @@
  *    que mostra o próprio site ao vivo, um pouco afastado, dentro da cápsula.
  * 3. A janela cresce até cobrir a tela, as metades saem pelas bordas e o site volta a 100%.
  *
- * Clique, toque ou tecla pula. Uma vez por sessão (preinit.js põe no-intro nas outras) e nunca
- * com movimento reduzido. No fim limpa o transform do site, para o sticky e o ScrollTrigger.
- * Devolve uma promessa que resolve no fim: a cena 3D só sobe depois, para não disputar a GPU.
+ * A contagem só chega a 100% quando `ready` resolve (a cena 3D do hero pronta, ver app.ts), com teto de
+ * SCENE_MAX: quem entra encontra a cápsula já montada. Durante a carga não há como pular; clique, toque
+ * ou tecla só aceleram a abertura depois que ela começou. Uma vez por sessão (preinit.js põe no-intro
+ * nas outras) e nunca com movimento reduzido. No fim limpa o transform do site, para o sticky e o ScrollTrigger.
  */
 
 // medidas das metades renderizadas (public/preloader/capsule-*-1000.webp), em fração do comprimento
@@ -23,15 +24,16 @@ const easeInOutQuart = (x: number) => (x < 0.5 ? 8 * x * x * x * x : 1 - Math.po
 /** lado do canto da cortina no app.css (.preloader__curtain b) */
 const CORNER = 384;
 
-/** contagem mínima e espera máxima pelos arquivos (ms) */
+/** contagem mínima, espera máxima pelos arquivos e espera máxima pela cena 3D (ms) */
 const MIN_LOAD = 820;
 const MAX_WAIT = 2000;
+const SCENE_MAX = 9000;
 // coreografia da abertura (ms): metades abrem | respiro com o site lá dentro | mergulho até a tela inteira
 const SPLIT_END = 800;
 const HOLD_END = 1120;
 const DIVE_END = 1860;
 
-export function initPreloader(onOpen: () => void): Promise<void> {
+export function initPreloader(onOpen: () => void, ready: Promise<unknown> = Promise.resolve()): Promise<void> {
   const root = document.documentElement;
   const el = document.querySelector<HTMLElement>('[data-preloader]');
   let opened = false;
@@ -93,7 +95,10 @@ export function initPreloader(onOpen: () => void): Promise<void> {
         imgWait(document.querySelector('[data-hero-poster]')),
       ]),
       new Promise<void>((res) => window.setTimeout(res, MAX_WAIT)),
-    ]).then(() => (assetsReady = true));
+    ])
+      .then(() => Promise.race([ready, new Promise<void>((res) => window.setTimeout(res, SCENE_MAX - MAX_WAIT))]))
+      .catch(() => undefined)
+      .then(() => (assetsReady = true));
 
     const startW = view().vw;
     const onResize = () => {
@@ -142,6 +147,7 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       window.cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('keydown', skip);
+      el.removeEventListener('click', skip);
       if (shell) {
         shell.style.transform = '';
         shell.style.transformOrigin = '';
@@ -152,7 +158,8 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       resolve();
     };
     const skip = () => {
-      if (finished) return;
+      // pular só vale com a abertura já em curso: antes disso o site ainda não está pronto
+      if (finished || phase !== 'opening') return;
       el.classList.add('is-skipping');
       open();
       window.setTimeout(cleanup, 160);
@@ -256,19 +263,23 @@ export function initPreloader(onOpen: () => void): Promise<void> {
       raf = window.requestAnimationFrame(opening);
     };
 
+    // a contagem anda sozinha até perto do fim (mais devagar quanto mais perto) e só fecha com tudo pronto
+    let shown = 0;
     const loading = (now: number) => {
       if (finished || phase !== 'loading') return;
-      const raw = clamp01((now - start) / MIN_LOAD);
-      const p = assetsReady ? easeOutCubic(raw) : Math.min(easeOutCubic(raw), 0.92);
-      if (countEl) countEl.textContent = `${String(Math.round(p * 100)).padStart(2, '0')}%`;
-      if (barEl) barEl.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (assetsReady && raw >= 1) return startOpening();
+      const elapsed = now - start;
+      const target = assetsReady ? 1 : Math.min(easeOutCubic(clamp01(elapsed / MIN_LOAD)) * 0.7, 0.7) + 0.25 * (1 - Math.exp(-elapsed / 2200));
+      shown += (target - shown) * (assetsReady ? 0.16 : 0.08);
+      if (assetsReady && target - shown < 0.004) shown = 1;
+      if (countEl) countEl.textContent = `${String(Math.round(shown * 100)).padStart(2, '0')}%`;
+      if (barEl) barEl.style.transform = `scaleX(${shown.toFixed(4)})`;
+      if (shown >= 1 && elapsed >= MIN_LOAD) return startOpening();
       raf = window.requestAnimationFrame(loading);
     };
 
-    el.addEventListener('click', skip, { once: true });
-    window.addEventListener('keydown', skip, { once: true });
-    window.setTimeout(() => phase === 'loading' && startOpening(), MAX_WAIT + 350);
+    el.addEventListener('click', skip);
+    window.addEventListener('keydown', skip);
+    window.setTimeout(() => phase === 'loading' && startOpening(), SCENE_MAX + 600);
     raf = window.requestAnimationFrame(loading);
   });
 }
