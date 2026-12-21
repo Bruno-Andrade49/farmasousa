@@ -101,7 +101,8 @@ Sem framework de interface: HTML semântico, CSS com tokens e TypeScript em mód
 ## Segurança e desempenho
 
 - **Nada externo em tempo de execução:** fontes, imagens, SVGs e scripts saem do próprio domínio.
-- **CSP sem `unsafe-inline` em scripts:** a pré-inicialização fica em `public/preinit.js`, e o `vite.config.ts` injeta a CSP como `<meta>` no build de produção.
+- **CSP sem `unsafe-inline` em scripts:** a pré-inicialização fica em `public/preinit.js`, e o `vite.config.ts` injeta a CSP como `<meta>` no build de produção. A única origem de fora liberada é a do Google Analytics (`googletagmanager.com` para o script, `google-analytics.com` para o envio).
+- **Google Analytics 4 (`G-142MT3S5WQ`):** em `src/lib/googleAnalytics.ts`, sem script inline. Só conta em `farmasousacab.com.br` e `farmasousa.vercel.app` (nunca em localhost ou prévia), baixa o `gtag.js` depois do `load` e desliga os sinais do Google e a personalização de anúncios.
 - **Cabeçalhos HTTP (`vercel.json`):** `Content-Security-Policy` com `frame-ancestors 'none'`, HSTS de 2 anos com `preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Referrer-Policy` e `Permissions-Policy`, além de cache imutável para os arquivos com hash.
 - **Medido sem placa de vídeo**, como o PageSpeed mede. No Lighthouse 12 local com `--disable-gpu`, o celular ficou em 93 de desempenho (LCP 2,7 s, CLS 0) e o computador em 99. Acessibilidade, boas práticas e SEO ficaram em 100.
 - **Imagens:** WebP com `srcset` e `sizes`, largura e altura explícitas. O pôster do topo é a imagem do LCP, com `fetchpriority="high"`.

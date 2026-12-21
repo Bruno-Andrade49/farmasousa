@@ -9,9 +9,11 @@ import { initPreloader } from './ui/preloader';
 import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, initTabs } from './ui/widgets';
 import { bentoLife, finale, heroIntro, heroJourney, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
+import { initGoogleAnalytics } from './lib/googleAnalytics';
 
 inject();
 injectSpeedInsights();
+initGoogleAnalytics();
 initSmoothScroll();
 initLinks();
 initStatus();
