@@ -43,6 +43,8 @@ export function mountHeroLite(art: HTMLElement, poster: HTMLElement, stage: HTML
       raf = requestAnimationFrame(frame);
     },
     wake: () => {},
+    hold: () => {},
+    relayout: draw,
     dispose: () => {
       cancelAnimationFrame(raf);
       ro.disconnect();

@@ -1,7 +1,7 @@
 import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { $, isLightDevice, isPhone, reducedMotion } from './lib/dom';
-import { initSmoothScroll, jumpTo } from './lib/scroll';
+import { initSmoothScroll, jumpTo, lockScroll } from './lib/scroll';
 import { initStatus } from './ui/status';
 import { initNav } from './ui/nav';
 import { initProgress } from './ui/progress';
@@ -34,8 +34,14 @@ const startJourney = () => {
   refreshScroll(); // a página ficou mais alta
 };
 
+/* A abertura só termina com a cena 3D do hero pronta (ou sem 3D neste aparelho): sceneReady resolve
+   em boot3d. Até lá a página não rola, para ninguém descer antes de a cápsula existir. */
+let sceneDone = () => {};
+const sceneReady = new Promise<void>((res) => (sceneDone = res));
+lockScroll(true);
 // a abertura recalcula os gatilhos de scroll no fim: durante ela o site estava em escala 0,85
-const introDone = initPreloader(heroIntro).then(() => {
+const introDone = initPreloader(heroIntro, sceneReady).then(() => {
+  lockScroll(false);
   refreshScroll();
   // quem chegou por um link com #âncora: o navegador rolou com o site ainda em escala 0,84; agora acerta o lugar
   const id = decodeURIComponent(location.hash.slice(1));
@@ -90,6 +96,7 @@ function handOff(s: HeroScene, shown: HTMLElement, poster: HTMLElement | null, m
 /* ---------- Hero em aparelho com pouca memória: o pôster faz o caminho, sem WebGL ---------- */
 
 async function bootLite(art: HTMLElement, poster: HTMLElement, stage: HTMLElement) {
+  sceneDone(); // o pôster já é a imagem: nada a esperar
   await introDone;
   startJourney();
   const { mountHeroLite } = await import('./fx/heroLite');
@@ -124,28 +131,39 @@ const HANDOFF_MS = 1300;
 async function boot3d() {
   const hero = $('[data-hero]');
   const canvas = $<HTMLCanvasElement>('[data-hero-canvas]');
-  if (!hero || !canvas) return;
+  if (!hero || !canvas) return sceneDone();
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (reducedMotion() || conn?.saveData) return;
+  if (reducedMotion() || conn?.saveData) return sceneDone();
   if (isLightDevice()) {
     const art = $('[data-hero-art]');
     const poster = $('[data-hero-poster]');
     const stage = $('.hero__sticky');
     if (art && poster && stage) await bootLite(art, poster, stage);
+    else sceneDone();
     return;
   }
-  if (!(await hasRealGpu())) return;
-  // a cena 3D só sobe depois que a cápsula da entrada pousou (não disputa a GPU com o voo)
-  await introDone;
-  startJourney(); // só agora: durante a abertura o site está reduzido e a seção de baixo apareceria pulando
-  const { mountHero } = await import('./fx/hero3d');
+  if (!(await hasRealGpu())) return sceneDone();
+  // a cena monta já durante a abertura (é ela que segura os 100%), desenha o primeiro quadro para
+  // compilar tudo e fica parada até a abertura acabar: não disputa a GPU com a cápsula da entrada
+  let intro = true;
+  introDone.then(() => (intro = false));
+  const { mountHero } = await import('./fx/hero3d').catch(() => ({ mountHero: null }));
+  if (!mountHero) return sceneDone();
   const s = mountHero(canvas, {
     phone: isPhone(),
     anchor: $<HTMLElement>('[data-hero-art]'),
     onReady: () => {
-      // o canvas aparece por baixo do pôster (os dois são a mesma imagem), o pôster sai e só então a cápsula ganha vida
-      hero.classList.add('is-3d');
-      handOff(s, canvas, $('[data-hero-poster]'), HANDOFF_MS);
+      if (intro) s.hold(true);
+      sceneDone();
+      introDone.then(() => {
+        // só agora: durante a abertura o site está reduzido e a seção de baixo apareceria pulando
+        startJourney();
+        s.relayout();
+        s.hold(false);
+        // o canvas aparece por baixo do pôster (os dois são a mesma imagem), o pôster sai e só então a cápsula ganha vida
+        hero.classList.add('is-3d');
+        handOff(s, canvas, $('[data-hero-poster]'), HANDOFF_MS);
+      });
     },
   });
 }
@@ -153,7 +171,9 @@ async function boot3d() {
 const idle = (fn: () => void) =>
   'requestIdleCallback' in window ? (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300);
 
-if (document.readyState === 'complete') idle(boot3d);
-else window.addEventListener('load', () => idle(boot3d), { once: true });
+// com a abertura na tela a cena é a prioridade (a abertura espera por ela); sem abertura, entra quando sobrar tempo
+const kick = () => (document.querySelector('.preloader.is-live') ? void boot3d() : idle(boot3d));
+if (document.readyState === 'complete') kick();
+else window.addEventListener('load', kick, { once: true });
 
 document.fonts?.ready.then(() => refreshScroll());

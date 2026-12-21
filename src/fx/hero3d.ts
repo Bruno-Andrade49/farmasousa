@@ -12,6 +12,10 @@ export interface HeroScene {
   setProgress: (p: number) => void;
   /** solta a cápsula: até aqui ela fica parada no primeiro quadro, igual ao pôster (public/3d/hero-pill-*) */
   wake: () => void;
+  /** pausa o desenho (a cena monta durante a abertura e espera ela terminar sem disputar a GPU) */
+  hold: (on: boolean) => void;
+  /** mede de novo a âncora: durante a abertura o site estava em escala reduzida */
+  relayout: () => void;
   dispose: () => void;
 }
 
@@ -339,6 +343,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
   let prog = 0;
   let visible = true;
   let running = true;
+  let held = false;
   const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
   io.observe(canvas);
   const onVis = () => (running = !document.hidden);
@@ -359,7 +364,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
 
   const frame = () => {
     raf = requestAnimationFrame(frame);
-    if (!visible || !running || (settled && target >= 1)) {
+    if (!visible || !running || held || (settled && target >= 1)) {
       clock.getDelta();
       return;
     }
@@ -468,6 +473,10 @@ export function mountHero(canvas: HTMLCanvasElement, opts: { phone: boolean; anc
     wake: () => {
       waking = true;
     },
+    hold: (on) => {
+      held = on;
+    },
+    relayout: resize,
     dispose: () => {
       alive = false;
       cancelAnimationFrame(raf);
