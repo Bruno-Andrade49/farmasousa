@@ -9,6 +9,7 @@ import { initPreloader } from './ui/preloader';
 import { initFab, initFaq, initGallery, initLinks, initMagnetic, initMarquee, initTabs } from './ui/widgets';
 import { bentoLife, finale, heroIntro, heroJourney, orderStory, pageColors, readingHighlight, refreshScroll, reveals, wordFlip } from './fx/motion';
 import type { HeroScene } from './fx/hero3d';
+import { initConsent } from './ui/consent';
 
 inject();
 injectSpeedInsights();
@@ -57,6 +58,7 @@ pageColors();
 finale();
 initProgress();
 document.documentElement.classList.add('is-ready');
+initConsent(introDone);
 
 /* ---------- Troca do pôster pela cena ----------
    O pôster fica por cima da cena até ela aparecer, e os dois são a mesma imagem. Enquanto ele não sai,
