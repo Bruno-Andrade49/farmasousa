@@ -1,8 +1,9 @@
 import { disableAnalytics, enableAnalytics } from '../lib/googleAnalytics';
 
 /**
- * Aviso de cookies (LGPD). O texto pergunta em vez de avisar e deixa claro que ninguém é identificado
- * (o Analytics só vê números gerais). Só liga depois de "Pode usar"; "Agora não" não liga nada.
+ * Aviso de cookies (LGPD). Separa os essenciais (o site guarda só a escolha e se a abertura já tocou)
+ * dos de medição (Google Analytics), que só ligam depois de "Aceitar"; "Recusar" não liga nada.
+ * Não há cookie de publicidade no site, então o aviso não fala em publicidade.
  * A escolha fica no aparelho por um ano. O link "Cookies" do rodapé ([data-consent-open]) abre o
  * aviso de novo para mudar de ideia. Aparece depois da abertura, para não disputar a entrada.
  */
@@ -54,10 +55,10 @@ export function initConsent(introDone: Promise<unknown>) {
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Aviso de cookies');
     box.innerHTML = `
-      <p class="consent__text"><b>Podemos usar cookies para melhorar o site?</b> Vemos só números gerais das visitas, nunca quem você é. <span class="nowrap">Nada de anúncios.</span></p>
+      <p class="consent__text">Usamos cookies essenciais para o site funcionar e, se você permitir, cookies de medição para melhorar o site. Você pode mudar isso em “Cookies”, no rodapé.</p>
       <div class="consent__actions">
-        <button type="button" class="consent__btn consent__btn--ghost" data-c="denied">Agora não</button>
-        <button type="button" class="consent__btn" data-c="granted">Pode usar</button>
+        <button type="button" class="consent__btn consent__btn--ghost" data-c="denied">Recusar</button>
+        <button type="button" class="consent__btn" data-c="granted">Aceitar</button>
       </div>`;
     box.querySelectorAll<HTMLButtonElement>('[data-c]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.c as Choice)));
     document.body.appendChild(box);
