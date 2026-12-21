@@ -55,7 +55,7 @@ export function initConsent(introDone: Promise<unknown>) {
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Aviso de cookies');
     box.innerHTML = `
-      <p class="consent__text">Usamos cookies essenciais para o site funcionar e, se você permitir, cookies de medição para melhorar o site. Você pode mudar isso em “Cookies”, no rodapé.</p>
+      <p class="consent__text">Usamos cookies essenciais para o site funcionar e, se você permitir, cookies de medição para melhorar o site. Você pode mudar isso em “Cookies”, no rodapé. <a href="/privacidade">Saiba mais</a></p>
       <div class="consent__actions">
         <button type="button" class="consent__btn consent__btn--ghost" data-c="denied">Recusar</button>
         <button type="button" class="consent__btn" data-c="granted">Aceitar</button>

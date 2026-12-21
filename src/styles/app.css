@@ -3209,6 +3209,11 @@ html:not(.js) .facade .awn {
   line-height: 1.5;
   text-wrap: pretty;
 }
+.consent__text a {
+  color: var(--green-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .consent__actions {
   display: flex;
   justify-content: flex-end;

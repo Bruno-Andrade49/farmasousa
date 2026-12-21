@@ -92,6 +92,12 @@ function seo(): Plugin {
       <image:title>Prateleiras de cosméticos e beleza na FarmaSousa</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>${SITE_URL}privacidade</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
 </urlset>
 `,
       });
@@ -105,6 +111,6 @@ export default defineConfig({
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 900,
-    rollupOptions: { input: { main: 'index.html', notFound: '404.html', designSystem: 'design-system.html' } },
+    rollupOptions: { input: { main: 'index.html', privacy: 'privacidade.html', notFound: '404.html', designSystem: 'design-system.html' } },
   },
 });
