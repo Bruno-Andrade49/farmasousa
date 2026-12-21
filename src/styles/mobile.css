@@ -799,3 +799,13 @@
     display: none;
   }
 }
+
+/* aviso de cookies no celular: largura da tela, logo acima da barra do WhatsApp */
+@media (max-width: 767px) {
+  .consent {
+    left: var(--edge);
+    right: var(--edge);
+    width: auto;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
