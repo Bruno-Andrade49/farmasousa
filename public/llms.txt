@@ -15,8 +15,7 @@
 
 ## Horário de funcionamento (fuso America/Fortaleza)
 
-- **Segunda a sexta:** 08h às 19h
-- **Sábado:** 08h às 19h
+- **Segunda a sábado:** 08h às 19h
 - **Domingo:** 08h às 12h
 
 ## Serviços e diferenciais
