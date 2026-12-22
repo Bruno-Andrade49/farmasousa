@@ -16,18 +16,18 @@ export const waLink = (msg = 'Olá, FarmaSousa! Vim pelo site e gostaria de aten
 /** Opening hours as published by the pharmacy on Instagram. 0 = domingo. [open, close] in minutes. */
 export const HOURS: Record<number, [number, number]> = {
   0: [8 * 60, 12 * 60],
-  1: [8 * 60, 20 * 60],
-  2: [8 * 60, 20 * 60],
-  3: [8 * 60, 20 * 60],
-  4: [8 * 60, 20 * 60],
-  5: [8 * 60, 20 * 60],
+  1: [8 * 60, 19 * 60],
+  2: [8 * 60, 19 * 60],
+  3: [8 * 60, 19 * 60],
+  4: [8 * 60, 19 * 60],
+  5: [8 * 60, 19 * 60],
   6: [8 * 60, 19 * 60],
 };
 
 export const DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
 const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
-/** Compact hour for the nav status: 8h, 20h, 19h30. */
+/** Compact hour for the nav status: 8h, 19h, 19h30. */
 const fmtShort = (m: number) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 export const fmtRange = (d: number) => `${fmt(HOURS[d][0])} às ${fmt(HOURS[d][1])}`;
 

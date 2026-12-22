@@ -413,7 +413,7 @@ const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const ADDRESS = 'Av. 04 de Junho, 237 · Centro, Cabaceiras-PB';
 const DEFAULT_CFG = {
   status: 'Aberta normalmente',
-  horario: 'Seg a Sex: 8h às 20h · Sáb: 8h às 19h · Dom: 8h às 12h',
+  horario: 'Seg a Sex: 8h às 19h · Sáb: 8h às 19h · Dom: 8h às 12h',
   entrega: 'Entrega grátis em Cabaceiras',
   welcome: 'Olá! 😊 Bem-vindo à *FarmaSousa*.',
   receita: 'Mande a foto da receita aqui 📷\nA equipe confere e responde em seguida.',
@@ -440,7 +440,7 @@ function todayLine(c) {
   if (c.status.startsWith('Fechada')) return 'Hoje estamos *fechados* por causa do feriado.';
   if (c.horario !== DEFAULT_CFG.horario) return `🕗 ${c.horario}`;
   const d = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Fortaleza', weekday: 'short' }).format(new Date());
-  return `Hoje funcionamos até *${d === 'Sun' ? '12h' : d === 'Sat' ? '19h' : '20h'}* (Av. 04 de Junho, 237 · Centro).`;
+  return `Hoje funcionamos até *${d === 'Sun' ? '12h' : '19h'}* (Av. 04 de Junho, 237 · Centro).`;
 }
 const greeting = c => `${c.welcome}\n${todayLine(c)}\n\nComo posso ajudar agora?`;
 
