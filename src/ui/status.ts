@@ -1,4 +1,4 @@
-import { BUSINESS, DAY_NAMES, HOURS, SPECIAL_NOTICE, addDays, fmtHoursOn, fmtRange, hoursOn, nowInCabaceiras, openStatus, weekdayOf } from '../data';
+import { BUSINESS, DAY_NAMES, HOURS, addDays, fmtHoursOn, fmtRange, hoursOn, nowInCabaceiras, openStatus } from '../data';
 import { $, $$ } from '../lib/dom';
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -9,7 +9,6 @@ const clockFmt = new Intl.DateTimeFormat('pt-BR', { timeZone: BUSINESS.timeZone,
 /** Status aberto/fechado no fuso de Cabaceiras: rótulos, relógio, semana, linha do dia, lista de horários e fachada. */
 export function initStatus() {
   const hoursList = $('[data-hours]');
-  const special = $('[data-special]');
   const week = $('[data-week]');
   const scene = $('[data-scene]');
   const dayOpen = $('[data-dayline-open]');
@@ -39,18 +38,6 @@ export function initStatus() {
           (d) =>
             `<li class="${d === day ? 'is-today' : ''}"${d === day ? ' aria-current="date"' : ''}><span>${DAY_NAMES[d]}</span><span>${fmtHoursOn(addDays(iso, (d - day + 7) % 7))}</span></li>`,
         ).join('');
-      }
-      if (special) {
-        const { title, dates, until } = SPECIAL_NOTICE;
-        special.hidden = iso > until;
-        special.innerHTML = special.hidden
-          ? ''
-          : `<h3 class="special__title">${title}</h3><ul class="special__list">${dates
-              .map((d) => {
-                const [, m, dd] = d.split('-');
-                return `<li><span>${DAY_NAMES[weekdayOf(d)]}, ${dd}/${m}</span><b>${fmtHoursOn(d)}</b></li>`;
-              })
-              .join('')}</ul>`;
       }
       if (week) {
         week.innerHTML = WEEK.map(

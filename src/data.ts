@@ -26,15 +26,10 @@ export const HOURS: Record<number, [number, number]> = {
 
 /**
  * Datas com horário especial (AAAA-MM-DD). `null` = fechado o dia todo.
- * O aviso da seção de horário aparece até o fim de `until` e some sozinho.
+ * A tabela e o status ao vivo mudam sozinhos na semana da data.
  */
 export const SPECIAL_HOURS: Record<string, [number, number] | null> = {
   '2026-12-25': null,
-};
-export const SPECIAL_NOTICE = {
-  title: 'Horário de Natal',
-  dates: ['2026-12-25', '2026-12-26'],
-  until: '2026-12-26',
 };
 
 export const DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
