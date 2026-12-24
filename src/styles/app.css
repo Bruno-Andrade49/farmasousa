@@ -2826,12 +2826,6 @@ html:not(.js) .facade .awn {
 .special__list b {
   font-weight: 600;
 }
-.special__closing {
-  margin-top: 10px;
-  font-size: var(--fs-16);
-  font-weight: 500;
-  color: var(--green-700);
-}
 .dayline {
   position: relative;
   height: 10px;

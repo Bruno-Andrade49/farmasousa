@@ -34,7 +34,6 @@ export const SPECIAL_HOURS: Record<string, [number, number] | null> = {
 export const SPECIAL_NOTICE = {
   title: 'Horário de Natal',
   dates: ['2026-12-25', '2026-12-26'],
-  closing: 'Feliz Natal!',
   until: '2026-12-26',
 };
 

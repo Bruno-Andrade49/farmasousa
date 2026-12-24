@@ -41,7 +41,7 @@ export function initStatus() {
         ).join('');
       }
       if (special) {
-        const { title, dates, closing, until } = SPECIAL_NOTICE;
+        const { title, dates, until } = SPECIAL_NOTICE;
         special.hidden = iso > until;
         special.innerHTML = special.hidden
           ? ''
@@ -50,7 +50,7 @@ export function initStatus() {
                 const [, m, dd] = d.split('-');
                 return `<li><span>${DAY_NAMES[weekdayOf(d)]}, ${dd}/${m}</span><b>${fmtHoursOn(d)}</b></li>`;
               })
-              .join('')}</ul><p class="special__closing">${closing}</p>`;
+              .join('')}</ul>`;
       }
       if (week) {
         week.innerHTML = WEEK.map(
