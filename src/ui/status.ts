@@ -1,4 +1,4 @@
-import { BUSINESS, DAY_NAMES, HOURS, fmtRange, nowInCabaceiras, openStatus } from '../data';
+import { BUSINESS, DAY_NAMES, HOURS, addDays, fmtHoursOn, fmtRange, hoursOn, nowInCabaceiras, openStatus } from '../data';
 import { $, $$ } from '../lib/dom';
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -14,11 +14,11 @@ export function initStatus() {
   const dayOpen = $('[data-dayline-open]');
   const dayNow = $('[data-dayline-now]');
   let lastLabel = '';
-  let lastDay = -1;
+  let lastDay = '';
 
   const render = () => {
     const st = openStatus();
-    const { day, minutes } = nowInCabaceiras();
+    const { iso, day, minutes } = nowInCabaceiras();
     $$('[data-clock-time]').forEach((el) => (el.textContent = clockFmt.format(new Date())));
 
     if (st.label !== lastLabel) {
@@ -30,11 +30,13 @@ export function initStatus() {
       $$('[data-sign]').forEach((el) => (el.textContent = st.open ? 'ABERTO' : 'FECHADO'));
     }
 
-    if (day !== lastDay) {
-      lastDay = day;
+    if (iso !== lastDay) {
+      lastDay = iso;
       if (hoursList) {
+        // Cada linha vale para a próxima vez que aquele dia cai, então o feriado aparece na semana certa
         hoursList.innerHTML = WEEK.map(
-          (d) => `<li class="${d === day ? 'is-today' : ''}"${d === day ? ' aria-current="date"' : ''}><span>${DAY_NAMES[d]}</span><span>${fmtRange(d)}</span></li>`,
+          (d) =>
+            `<li class="${d === day ? 'is-today' : ''}"${d === day ? ' aria-current="date"' : ''}><span>${DAY_NAMES[d]}</span><span>${fmtHoursOn(addDays(iso, (d - day + 7) % 7))}</span></li>`,
         ).join('');
       }
       if (week) {
@@ -44,7 +46,7 @@ export function initStatus() {
         ).join('');
       }
       if (dayOpen) {
-        const [o, c] = HOURS[day];
+        const [o, c] = hoursOn(iso) ?? [0, 0];
         dayOpen.style.left = `${(o / 1440) * 100}%`;
         dayOpen.style.width = `${((c - o) / 1440) * 100}%`;
       }
