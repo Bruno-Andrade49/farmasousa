@@ -11,7 +11,7 @@ Tudo nasce da cápsula do logo: uma metade verde, uma metade de vidro e os grân
 | **Cápsula** | Botões, chips, status, abas, navegação. O botão principal (`.cap-btn`) tem duas metades: ícone num círculo e rótulo. |
 | **A cruz** | O "+" do logo (`.plus`) aparece em ícones e vira o "x" do acordeão. Os rótulos de seção são só texto. |
 | **Grânulos** | Textura de pontos nos fundos de cor (Farmácia Popular, CTA final) e na cena 3D do hero. |
-| **Ao vivo** | Status aberto/fechado, relógio de Cabaceiras, régua do dia e fachada de dia ou de noite seguem o horário real (`src/data.ts`). |
+| **Ao vivo** | Status aberto/fechado, relógio de Cabaceiras, régua do dia e fachada de dia ou de noite seguem o horário real (`src/data.ts`). Feriados entram em `SPECIAL_HOURS` e o aviso da seção de horário em `SPECIAL_NOTICE`, que some sozinho depois da data `until`. |
 
 ## Cores
 

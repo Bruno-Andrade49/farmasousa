@@ -24,6 +24,20 @@ export const HOURS: Record<number, [number, number]> = {
   6: [8 * 60, 19 * 60],
 };
 
+/**
+ * Datas com horário especial (AAAA-MM-DD). `null` = fechado o dia todo.
+ * O aviso da seção de horário aparece até o fim de `until` e some sozinho.
+ */
+export const SPECIAL_HOURS: Record<string, [number, number] | null> = {
+  '2026-12-25': null,
+};
+export const SPECIAL_NOTICE = {
+  title: 'Horário de Natal',
+  dates: ['2026-12-25', '2026-12-26'],
+  closing: 'Feliz Natal!',
+  until: '2026-12-26',
+};
+
 export const DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
 const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
@@ -31,34 +45,55 @@ const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}h${m %
 const fmtShort = (m: number) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 export const fmtRange = (d: number) => `${fmt(HOURS[d][0])} às ${fmt(HOURS[d][1])}`;
 
-/** Current day/minute in Cabaceiras, independent of the visitor's timezone. */
+export const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+export const weekdayOf = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDay();
+/** Horário que vale numa data, já com as exceções. `null` = fechado. */
+export const hoursOn = (iso: string) => (iso in SPECIAL_HOURS ? SPECIAL_HOURS[iso] : HOURS[weekdayOf(iso)]);
+export const fmtHoursOn = (iso: string) => {
+  const h = hoursOn(iso);
+  return h ? `${fmt(h[0])} às ${fmt(h[1])}` : 'Fechado';
+};
+
+/** Current date/day/minute in Cabaceiras, independent of the visitor's timezone. */
 export function nowInCabaceiras(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: BUSINESS.timeZone,
-    weekday: 'short',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
   }).formatToParts(date);
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '0';
-  const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  const day = idx >= 0 ? idx : date.getDay(); // defensive fallback, never index HOURS with -1
+  const iso = `${get('year')}-${get('month')}-${get('day')}`;
+  const day = weekdayOf(iso);
   const minutes = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
-  return { day, minutes };
+  return { iso, day, minutes };
 }
 
 export function openStatus(date = new Date()) {
-  const { day, minutes } = nowInCabaceiras(date);
-  const [o, c] = HOURS[day];
-  if (minutes >= o && minutes < c) {
-    return { open: true, label: `Aberto agora | fecha às ${fmt(c)}`, short: `Aberto | fecha ${fmtShort(c)}`, day };
+  const { iso, day, minutes } = nowInCabaceiras(date);
+  const today = hoursOn(iso);
+  if (today && minutes >= today[0] && minutes < today[1]) {
+    return { open: true, label: `Aberto agora | fecha às ${fmt(today[1])}`, short: `Aberto | fecha ${fmtShort(today[1])}`, day };
   }
-  if (minutes < o) return { open: false, label: `Fechado | abre hoje às ${fmt(o)}`, short: `Fechado | abre ${fmtShort(o)}`, day };
-  const next = (day + 1) % 7;
+  if (today && minutes < today[0]) {
+    return { open: false, label: `Fechado | abre hoje às ${fmt(today[0])}`, short: `Fechado | abre ${fmtShort(today[0])}`, day };
+  }
+  // Próximo dia que abre, pulando feriados fechados
+  let ahead = 1;
+  while (ahead < 14 && !hoursOn(addDays(iso, ahead))) ahead++;
+  const nextIso = addDays(iso, ahead);
+  const next = weekdayOf(nextIso);
+  const [o] = hoursOn(nextIso) ?? HOURS[next];
+  const name = DAY_NAMES[next].toLowerCase();
+  // Na versão curta, o dia só entra quando "abre 8h" daria a entender o dia errado
+  const shortDay = !today || ahead > 1 ? `${name.slice(0, 3)} ` : '';
   return {
     open: false,
-    label: `Fechado | abre ${next === 0 ? 'domingo' : 'amanhã'} às ${fmt(HOURS[next][0])}`,
-    short: `Fechado | abre ${fmtShort(HOURS[next][0])}`,
+    label: `Fechado | abre ${ahead > 1 || next === 0 ? name : 'amanhã'} às ${fmt(o)}`,
+    short: `Fechado | abre ${shortDay}${fmtShort(o)}`,
     day,
   };
 }
