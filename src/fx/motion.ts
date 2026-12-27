@@ -420,7 +420,8 @@ export function finale() {
   let last = 0;
   let live = false;
   const draw = () => {
-    const f = ((now.y + 1) / 2) * (ROLL.frames - 1);
+    // preso à folha: um quadro que não existe faria o drawImage falhar e a cápsula sumiria de vez
+    const f = gsap.utils.clamp(0, ROLL.frames - 1, ((now.y + 1) / 2) * (ROLL.frames - 1));
     const i = Math.min(ROLL.frames - 2, Math.floor(f));
     const at = (k: number, alpha: number) => {
       ctx.globalAlpha = alpha;
@@ -433,7 +434,8 @@ export function finale() {
     cap.style.setProperty('--sx', `${(-now.x * 12).toFixed(1)}px`);
   };
   const frame = (t: number) => {
-    const k = 1 - Math.exp(-Math.min((t - last) / 1000, 0.05) * 5);
+    // o horário do quadro pode ser anterior ao do evento que o pediu: nunca andar para trás
+    const k = 1 - Math.exp(-gsap.utils.clamp(0, 0.05, (t - last) / 1000) * 5);
     last = t;
     now.x += (goal.x - now.x) * k;
     now.y += (goal.y - now.y) * k;
