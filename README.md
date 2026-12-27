@@ -55,7 +55,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 - **Serviços em blocos:** pedido pelo WhatsApp com uma conversa de exemplo, Farmácia Popular, atenção farmacêutica, mapa e prateleira. Abaixo, um carrossel com os 10 laboratórios (`public/labs/`).
 - **Farmácia Popular:** bloco vermelho em que o texto se acende conforme a leitura. Traz as indicações gratuitas e abas acessíveis com os documentos para medicamentos, fraldas, absorventes e procuração.
 - **Como pedir:** três passos que avançam junto com uma conversa de WhatsApp de exemplo.
-- **A loja:** fotos reais em carrossel com arrasto e as avaliações do Google ao vivo (nota, total e até 5 comentários).
+- **A loja:** fotos reais em carrossel com arrasto e a média e três comentários reais do Google, com link para todas as avaliações (o total fica de fora, porque muda sempre).
 - **Horário e endereço:** a fachada em SVG muda entre dia e noite conforme a hora em Cabaceiras. Ao lado ficam uma linha do dia com o "agora" e a tabela da semana com o dia atual destacado.
 - **Dúvidas, chamada final e rodapé:** na chamada final a cápsula fica dentro da própria frase e gira acompanhando o mouse (`finale` em `src/fx/motion.ts`). O rodapé traz a farmacêutica responsável (CRF-PB), a razão social, o CNPJ e o CNES.
 - **Transição de cor:** o fundo muda aos poucos de uma seção para outra durante a rolagem, sem corte seco (`pageColors` em `src/fx/motion.ts`).
@@ -100,8 +100,7 @@ Sem framework de interface: HTML semântico, CSS com tokens e TypeScript em mód
 
 ## Segurança e desempenho
 
-- **Quase nada externo em tempo de execução:** fontes, imagens, SVGs e scripts saem do próprio domínio. As exceções são o Google Analytics, com consentimento, e as fotos de quem avaliou a farmácia no Google (`lh3.googleusercontent.com`).
-- **Avaliações do Google ao vivo:** `src/ui/reviews.ts` chama a função da Vercel `api/reviews.ts`, que consulta a Places API (New) com a chave da variável `GOOGLE_PLACES_API_KEY`. A chave nunca vai para o navegador. Não há cache, porque as regras do Google não permitem guardar nota nem comentários. Sem chave ou sem resposta, a seção mostra só o convite para ver no Google Maps, sem números. A função só roda na Vercel: na prévia local aparece esse convite.
+- **Nada externo em tempo de execução:** fontes, imagens, SVGs e scripts saem do próprio domínio.
 - **CSP sem `unsafe-inline` em scripts:** a pré-inicialização fica em `public/preinit.js`, e o `vite.config.ts` injeta a CSP como `<meta>` no build de produção. A única origem de fora liberada é a do Google Analytics (`googletagmanager.com` para o script, `google-analytics.com` para o envio).
 - **Google Analytics 4 (`G-142MT3S5WQ`) com aviso de cookies (LGPD):** o Analytics (`src/lib/googleAnalytics.ts`, sem script inline) só liga depois de "Aceitar" no aviso (`src/ui/consent.ts`), que separa os cookies essenciais dos de medição; "Recusar" não liga nada. A escolha vale por um ano no aparelho, e o link "Cookies" do rodapé reabre o aviso. A página `/privacidade` (`privacidade.html`, `src/privacy.ts`, `src/styles/privacy.css`) é a Política de Privacidade e Cookies, linkada no rodapé e no aviso: se o site ganhar outro cookie ou serviço, atualize a tabela e a data dela (recusar depois apaga os cookies `_ga`). Só conta em `farmasousacab.com.br` e `farmasousa.vercel.app` (nunca em localhost ou prévia), com os sinais do Google e a personalização de anúncios desligados.
 - **Cabeçalhos HTTP (`vercel.json`):** `Content-Security-Policy` com `frame-ancestors 'none'`, HSTS de 2 anos com `preload`, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `Referrer-Policy` e `Permissions-Policy`, além de cache imutável para os arquivos com hash.
@@ -128,7 +127,6 @@ farmasousa-site/
 ├── vite.config.ts             # SITE_URL, CSP de produção, sitemap.xml e robots.txt
 ├── vercel.json                # Cabeçalhos de segurança e cache
 ├── .github/workflows/deploy.yml  # Build e publicação alternativa no GitHub Pages
-├── api/reviews.ts             # Função da Vercel: nota e avaliações do Google
 ├── src/
 │   ├── app.ts                 # Liga tudo: status, menu, abertura, 3D, animações e widgets
 │   ├── ds.ts                  # Script da vitrine do design system
@@ -141,7 +139,6 @@ farmasousa-site/
 │   │   ├── preloader.ts       # Abertura em cápsula com máscara SVG
 │   │   ├── nav.ts             # Header flutuante e menu do celular
 │   │   ├── status.ts          # Aberto/fechado ao vivo, linha do dia e tabela
-│   │   ├── reviews.ts         # Avaliações do Google ao vivo
 │   │   ├── progress.ts        # Barra de progresso e botão de voltar ao topo
 │   │   └── widgets.ts         # Abas, FAQ, galeria, carrossel, botão do WhatsApp
 │   ├── scene/gpuProbe.worker.ts  # Detecta GPU real num worker
@@ -182,6 +179,7 @@ npm run preview   # prévia do build em http://localhost:4173
 | Telefone, WhatsApp, links e horários | `src/data.ts` (e o horário também no rodapé, no FAQ, no JSON-LD e no `llms.txt`) |
 | Textos das seções, FAQ, rodapé e dados legais | `index.html` |
 | Dados estruturados (JSON-LD) | `<script type="application/ld+json">` no `index.html`. O FAQ precisa ser igual ao da página |
+| Média e comentários do Google | `index.html`, bloco `.review` da seção "A loja" (copiados à mão) |
 | Fotos da loja | `public/photos/` (versões `-560` e `-900`) e as tags `<img>` no `index.html` |
 | Cores, fontes e espaçamentos | `src/styles/tokens.css`; no celular, `src/styles/mobile.css` |
 

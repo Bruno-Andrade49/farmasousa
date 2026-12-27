@@ -666,20 +666,35 @@
           </ul>
         </div>
         <div class="wrap">
-          <!-- Preenchido por src/ui/reviews.ts com o que o Google responde na hora. Não escreva nota nem total aqui: ficam velhos. -->
-          <div class="review" data-reviews data-reveal role="group" aria-label="Avaliações da FarmaSousa no Google Maps">
+          <!-- Média e comentários copiados do Google em 27/12/2026. Se a média mudar lá, troque aqui. O total de avaliações não entra de propósito. -->
+          <div class="review" data-reveal>
             <div class="review__top">
-              <p class="review__intro" data-reviews-intro>Veja o que os clientes falam da gente no <span translate="no" class="nowrap">Google Maps</span>.</p>
-              <div class="review__score" data-reviews-score hidden>
-                <b data-reviews-rating></b>
-                <div><span data-reviews-stars></span><span class="review__src"><span data-reviews-total></span><span translate="no" class="nowrap">Google Maps</span></span></div>
+              <div class="review__score">
+                <b>5,0</b>
+                <div><span class="stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span><span class="review__src">Média no Google</span></div>
               </div>
-              <a class="link" data-reviews-all href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver todas as avaliações ↗</a>
+              <a class="link" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver todas as avaliações ↗</a>
             </div>
-            <div class="review__more" data-reviews-more hidden>
-              <ul class="review__list" data-reviews-list></ul>
-              <p class="review__note" data-reviews-note></p>
-            </div>
+            <ul class="review__list" aria-label="O que os clientes dizem no Google">
+              <li>
+                <figure class="rev">
+                  <blockquote class="rev__q">“Pequenininha, mas bem sortida. Atendimento nota dez. Os preços estão na média.”</blockquote>
+                  <figcaption class="rev__who">Viviane X.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="rev">
+                  <blockquote class="rev__q">“Preço justo. Atendimento nota 10. Recomendo.”</blockquote>
+                  <figcaption class="rev__who">Jailton B.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <figure class="rev">
+                  <blockquote class="rev__q">“Excelente atendimento! Equipe atenciosa, educada e prestativa. Produtos de qualidade e profissionais sempre dispostos a ajudar.”</blockquote>
+                  <figcaption class="rev__who">Yasmim M.</figcaption>
+                </figure>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

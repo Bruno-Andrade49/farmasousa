@@ -2645,27 +2645,19 @@ html:not(.js) .msg--typing {
 }
 .review {
   display: grid;
-  gap: clamp(20px, 2.4vw, 32px);
+  gap: clamp(22px, 2.4vw, 32px);
   margin-top: clamp(40px, 5vw, 72px);
   padding: clamp(22px, 3vw, 36px);
   border-radius: var(--r-lg);
   background: var(--white);
   box-shadow: 0 0 0 1px var(--line);
 }
-.review [hidden] {
-  display: none;
-}
 .review__top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 40px;
-}
-.review__intro {
-  font-size: var(--fs-24);
-  letter-spacing: var(--track-head);
-  line-height: 1.3;
+  gap: 16px 40px;
 }
 .review__score {
   display: flex;
@@ -2682,70 +2674,34 @@ html:not(.js) .msg--typing {
   display: grid;
 }
 .review__src {
-  font-size: var(--fs-14);
+  font-size: var(--fs-12);
   color: var(--ink-3);
-}
-.stars__off {
-  color: var(--line-strong);
-}
-.review__more {
-  display: grid;
-  gap: 20px;
 }
 .review__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 0 40px;
+  gap: 20px 40px;
+}
+.review__list li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
 .rev {
   display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 10px;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
-}
-.rev__who {
-  display: flex;
-  align-items: center;
   gap: 12px;
 }
-.rev__who > div {
-  display: grid;
+.rev__q {
+  font-size: var(--fs-18);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
-.rev__photo {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-.rev__name {
-  font-size: var(--fs-16);
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.rev__when {
-  font-size: var(--fs-12);
-  color: var(--ink-3);
-}
-.rev__text {
-  font-size: var(--fs-16);
-  line-height: 1.5;
-  color: var(--ink-2);
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-.rev__link,
-.review__note a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.rev__link {
+.rev__who {
   font-size: var(--fs-14);
-}
-.review__note {
-  max-width: 76ch;
-  font-size: var(--fs-12);
   color: var(--ink-3);
+}
+@media (min-width: 900px) {
+  .review__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---------- Horário e fachada ---------- */
