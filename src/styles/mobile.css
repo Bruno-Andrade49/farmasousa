@@ -570,8 +570,8 @@
   .review__score > b {
     font-size: 2rem;
   }
-  .review__q {
-    font-size: 0.9375rem;
+  .review__intro {
+    font-size: 1.125rem;
   }
 
   /* ------------------------------------------------------------------------

@@ -156,13 +156,6 @@
               { "@type": "Brand", "name": "Novartis" },
               { "@type": "Brand", "name": "Germed" }
             ],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "5.0",
-              "reviewCount": "2",
-              "bestRating": "5",
-              "worstRating": "1"
-            },
             "amenityFeature": [
               { "@type": "LocationFeatureSpecification", "name": "Programa Farmácia Popular do Brasil", "value": true },
               { "@type": "LocationFeatureSpecification", "name": "Entrega gratuita", "value": true },
@@ -673,14 +666,21 @@
           </ul>
         </div>
         <div class="wrap">
-          <figure class="review" data-reveal>
-            <div class="review__score">
-              <b>5,0</b>
-              <div><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><span class="review__src">Google | 2 avaliações</span></div>
+          <!-- Preenchido por src/ui/reviews.ts com o que o Google responde na hora. Não escreva nota nem total aqui: ficam velhos. -->
+          <div class="review" data-reviews data-reveal role="group" aria-label="Avaliações da FarmaSousa no Google Maps">
+            <div class="review__top">
+              <p class="review__intro" data-reviews-intro>Veja o que os clientes falam da gente no <span translate="no" class="nowrap">Google Maps</span>.</p>
+              <div class="review__score" data-reviews-score hidden>
+                <b data-reviews-rating></b>
+                <div><span data-reviews-stars></span><span class="review__src"><span data-reviews-total></span><span translate="no" class="nowrap">Google Maps</span></span></div>
+              </div>
+              <a class="link" data-reviews-all href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver todas as avaliações ↗</a>
             </div>
-            <blockquote class="review__q">“Preço justo. Atendimento nota 10. Recomendo.”</blockquote>
-            <a class="link" data-maps href="https://www.google.com/maps/place/FarmaSousa+cabaceiras/data=!4m2!3m1!1s0x7a935c3059298b5:0x651428010d13a42e" target="_blank" rel="noopener noreferrer">Ver no Google ↗</a>
-          </figure>
+            <div class="review__more" data-reviews-more hidden>
+              <ul class="review__list" data-reviews-list></ul>
+              <p class="review__note" data-reviews-note></p>
+            </div>
+          </div>
         </div>
       </section>
 
