@@ -55,7 +55,7 @@ Quem chega ao site está quase sempre no celular e quer saber três coisas: se a
 - **Serviços em blocos:** pedido pelo WhatsApp com uma conversa de exemplo, Farmácia Popular, atenção farmacêutica, mapa e prateleira. Abaixo, um carrossel com os 10 laboratórios (`public/labs/`).
 - **Farmácia Popular:** bloco vermelho em que o texto se acende conforme a leitura. Traz as indicações gratuitas e abas acessíveis com os documentos para medicamentos, fraldas, absorventes e procuração.
 - **Como pedir:** três passos que avançam junto com uma conversa de WhatsApp de exemplo.
-- **A loja:** fotos reais em carrossel com arrasto e a nota 5,0 do Google, deixando claro que são 2 avaliações.
+- **A loja:** fotos reais em carrossel com arrasto e a média e três comentários reais do Google, com link para todas as avaliações (o total fica de fora, porque muda sempre).
 - **Horário e endereço:** a fachada em SVG muda entre dia e noite conforme a hora em Cabaceiras. Ao lado ficam uma linha do dia com o "agora" e a tabela da semana com o dia atual destacado.
 - **Dúvidas, chamada final e rodapé:** na chamada final a cápsula fica dentro da própria frase e gira acompanhando o mouse (`finale` em `src/fx/motion.ts`). O rodapé traz a farmacêutica responsável (CRF-PB), a razão social, o CNPJ e o CNES.
 - **Transição de cor:** o fundo muda aos poucos de uma seção para outra durante a rolagem, sem corte seco (`pageColors` em `src/fx/motion.ts`).
@@ -112,7 +112,7 @@ Sem framework de interface: HTML semântico, CSS com tokens e TypeScript em mód
 
 - Título com até 65 caracteres, descrição, `canonical`, `hreflang` e metas de geolocalização.
 - **Open Graph e Twitter:** `public/og.jpg` (1200×630) e `public/og-square.jpg` (1200×1200), gerados por `scripts/render-og.mjs`.
-- **JSON-LD** no `index.html`: `WebSite`, `WebPage` com `speakable`, `BreadcrumbList`, `Pharmacy` (endereço, geo, horário, telefone, CNPJ, CNES, farmacêutica, laboratórios, nota do Google e `OrderAction` pelo WhatsApp) e `FAQPage` com as mesmas perguntas e respostas mostradas na página.
+- **JSON-LD** no `index.html`: `WebSite`, `WebPage` com `speakable`, `BreadcrumbList`, `Pharmacy` (endereço, geo, horário, telefone, CNPJ, CNES, farmacêutica, laboratórios e `OrderAction` pelo WhatsApp) e `FAQPage` com as mesmas perguntas e respostas mostradas na página.
 - `sitemap.xml` e `robots.txt` gerados no build. O `robots.txt` libera os buscadores e os robôs de IA (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`).
 - `public/llms.txt` e `public/llms-full.txt` trazem um resumo factual da farmácia para assistentes de IA.
 - A `404.html` e o `/design-system.html` ficam fora do índice (`noindex`).
@@ -179,6 +179,7 @@ npm run preview   # prévia do build em http://localhost:4173
 | Telefone, WhatsApp, links e horários | `src/data.ts` (e o horário também no rodapé, no FAQ, no JSON-LD e no `llms.txt`) |
 | Textos das seções, FAQ, rodapé e dados legais | `index.html` |
 | Dados estruturados (JSON-LD) | `<script type="application/ld+json">` no `index.html`. O FAQ precisa ser igual ao da página |
+| Média e comentários do Google | `index.html`, bloco `.review` da seção "A loja" (copiados à mão) |
 | Fotos da loja | `public/photos/` (versões `-560` e `-900`) e as tags `<img>` no `index.html` |
 | Cores, fontes e espaçamentos | `src/styles/tokens.css`; no celular, `src/styles/mobile.css` |
 
